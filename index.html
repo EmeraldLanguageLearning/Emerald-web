@@ -46,6 +46,7 @@ h1{font-family:var(--font-head);font-weight:300;text-transform:uppercase;color:v
 .sec h2{font-family:var(--font-head);font-weight:400;text-transform:uppercase;color:var(--emerald-dark);font-size:clamp(1.3rem,4vw,1.9rem);letter-spacing:.03em;line-height:1.3;margin:24px 0 8px}
 .sec p{margin:0 auto;max-width:56ch}
 footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:var(--line-strong);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-space:nowrap;margin-left:6px}footer a svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 /* Explainer tree (history of English) */
 .xtree svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;overflow:visible}
@@ -161,7 +162,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:
     </div>
   </section>
 </main>
-<footer>Emerald Language Learning</footer>
+<footer>Emerald Language Learning<span id="trainerLink" hidden> · <a href="trainer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trainer">Trainer area</span></a></span></footer>
 <script>(function () {
     var STR = {
         fr: { langGroup: "Langue", title: "Outils de pratique de l'anglais", open: "Ouvrir →",
@@ -181,7 +182,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:
             sc_t: "Les consonnes muettes", sc_d: "Pourquoi knee, doubt et hour ont des lettres muettes, les cas à connaître, et un quiz.",
             tt_t: "Générateur de virelangues", tt_d: "Choisissez un son ou une graphie (th, ea, /iː/…) et obtenez un virelangue pour le travailler, avec sa transcription phonétique.",
             pr_t: "Prompteur", pr_d: "Faites défiler votre texte ou vos notes de présentation (Google Slides, PowerPoint) au rythme choisi, en suivant les mots surlignés.",
-            pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct." },
+            pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct.", trainer: "Espace formateur" },
         en: { langGroup: "Language", title: "English Practise Tools", open: "Open →",
             intro: "Choose a tool to practise pronunciation, rhythm and listening.",
             ws_t: "Word Stress", ws_d: "Find the stressed syllable in each word and practise hearing it.",
@@ -199,7 +200,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:
             sc_t: "Silent consonants", sc_d: "Why knee, doubt and hour have silent letters, the common ones to know, and a quiz.",
             tt_t: "Tongue Twister Generator", tt_d: "Choose a sound or a spelling (th, ea, /iː/…) and get a tongue twister to practise it, with its phonetic transcription.",
             pr_t: "Prompter", pr_d: "Scroll your script or presentation notes (Google Slides, PowerPoint) at the pace you choose, following the highlighted words.",
-            pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio." }
+            pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio.", trainer: "Trainer area" }
     };
     var LANG = "en";
     try {
@@ -232,6 +233,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:
         document.getElementById("installIos").style.display = "block";
     if (!inApp && /Android/.test(ua) && location.protocol.indexOf("http") === 0)
         document.getElementById("installAndroid").style.display = "block";
+    if (!inApp) document.getElementById("trainerLink").hidden = false;
 })();
 </script>
 <script>// Explainer tree: one bubble per figure. To move a figure, change its branch; order = position down the branch.
