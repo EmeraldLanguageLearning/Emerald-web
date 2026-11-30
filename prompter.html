@@ -28,6 +28,13 @@ button,select,input,textarea{font:inherit}
 .site-in{max-width:1080px;width:90%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
 .brand-home{display:block;line-height:0;border-radius:6px}
 .brand-logo{height:60px;width:auto;display:block}
+.vgrid{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;font-size:.9rem;margin:6px 0 10px}
+.vgrid label{color:var(--text-strong)}
+.vgrid .chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;color:var(--text)}
+#vPrev{display:block;margin:4px auto 6px;max-width:100%;max-height:190px;width:auto;border:1px solid var(--line);border-radius:4px;background:var(--stage)}
+.vprog{height:6px;background:var(--bg-soft);border-radius:3px;overflow:hidden;margin-top:6px}
+#vBar{height:100%;width:0;background:var(--brand);transition:width .2s}
+.dialog{overflow:auto}
 @media (max-width:640px){.brand-logo{height:44px}.site-in{width:auto;padding:12px 16px}}
 .lang{display:inline-flex;flex:none;border:1px solid var(--brand);border-radius:4px;overflow:hidden}
 .lang button{border:0;background:var(--surface);color:var(--brand-dark);padding:7px 13px;cursor:pointer;font-weight:600;font-size:.85rem}
@@ -255,6 +262,7 @@ body.prompting footer{display:none}
       <button class="ibtn" id="bBigger" data-i18n-aria="aBigger" data-i18n-title="aBigger"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="ibtn" id="bMirror" aria-pressed="false" data-i18n-aria="aMirror" data-i18n-title="aMirror"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></button>
       <button class="ibtn" id="bCount" aria-pressed="true" data-i18n-aria="aCount" data-i18n-title="aCount"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></button>
+      <button class="ibtn" id="bVideo" data-i18n-aria="aVideo" data-i18n-title="aVideo"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></button>
       <button class="ibtn" id="bFull" data-i18n-aria="aFull" data-i18n-title="aFull"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
   </div>
@@ -263,6 +271,34 @@ body.prompting footer{display:none}
 </main>
 <footer>Emerald Language Learning</footer>
 
+<div class="modal" id="videoModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2 data-i18n="vT">Export a video</h2>
+    <p class="msg" data-i18n="vP">The video uses your current cadence, speed, highlighting, text size, mirror and slide-pause settings.</p>
+    <div class="vgrid">
+      <label for="vFmt" data-i18n="vFmtL">Format</label>
+      <select id="vFmt"><option value="land" data-i18n="vLand">Landscape 1920×1080</option><option value="port" data-i18n="vPort">Portrait 1080×1920 (phone)</option><option value="square" data-i18n="vSquare">Square 1080×1080</option><option value="small" data-i18n="vSmall">Small 1280×720</option></select>
+      <label for="vTheme" data-i18n="vThemeL">Colours</label>
+      <select id="vTheme"><option value="light" data-i18n="vLight">Light</option><option value="dark" data-i18n="vDark">Dark</option></select>
+      <label for="vSize" data-i18n="vSizeL">Text size</label>
+      <div class="grp"><input type="range" id="vSize" min="0.6" max="1.6" step="0.05"><span class="val" id="vSizeVal"></span></div>
+      <label for="vReps" data-i18n="vRepsL">Repeats</label>
+      <select id="vReps"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option></select>
+      <label class="chk"><input type="checkbox" id="vLoop"> <span data-i18n="vLoopL">Seamless loop (fades back to the start)</span></label>
+      <label class="chk"><input type="checkbox" id="vCount"> <span data-i18n="vCountL">Start with a 3-2-1 countdown</span></label>
+    </div>
+    <canvas id="vPrev" width="320" height="180"></canvas>
+    <div class="msg" id="vInfo"></div>
+    <div class="vprog"><div id="vBar"></div></div>
+    <div class="msg" id="vMsg"></div>
+    <div class="foot">
+      <button class="btn out" data-close data-i18n="close">Close</button>
+      <button class="btn out" id="vCancel" hidden data-i18n="vStop">Stop</button>
+      <button class="btn out" id="vSave" hidden data-i18n="vSaveB">Save video</button>
+      <button class="btn" id="vGo" data-i18n="vGo">Create video</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="linkModal" role="dialog" aria-modal="true">
   <div class="dialog">
     <h2 data-i18n="linkT">Paste a Google link</h2>
@@ -334,12 +370,30 @@ var __values = (this && this.__values) || function(o) {
     };
     throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
 };
+var __read = (this && this.__read) || function (o, n) {
+    var m = typeof Symbol === "function" && o[Symbol.iterator];
+    if (!m) return o;
+    var i = m.call(o), r, ar = [], e;
+    try {
+        while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+    }
+    catch (error) { e = { error: error }; }
+    finally {
+        try {
+            if (r && !r.done && (m = i["return"])) m.call(i);
+        }
+        finally { if (e) throw e.error; }
+    }
+    return ar;
+};
 (function () {
     "use strict";
     var _this = this;
     /* ---------- i18n ---------- */
     var STR = {
-        en: { tabScript: "Script", tabPrompt: "Prompter", title: "Your script, at your pace",
+        en: { aVideo: "Export a video", vT: "Export a video", vP: "The video uses your current cadence, speed, highlighting, text size, mirror and slide-pause settings.", vFmtL: "Format", vLand: "Landscape 1920×1080", vPort: "Portrait 1080×1920 (phone)", vSquare: "Square 1080×1080", vSmall: "Small 1280×720", vThemeL: "Colours", vLight: "Light", vDark: "Dark", vSizeL: "Text size", vRepsL: "Repeats", vLoopL: "Seamless loop (fades back to the start)", vCountL: "Start with a 3-2-1 countdown", vStop: "Stop", vSaveB: "Save video", vGo: "Create video",
+            vInfo: "{w}×{h} · {d} · {cad} cadence at {sp}×", vWorking: "Preparing…", vWorkingP: "Creating the video: {p}%", vLive: "This device records the video in real time: keep this screen open.", vLiveP: "Recording in real time: {p}% ({d} left). Keep this screen open.",
+            vNoSupport: "This browser can't create videos. Try Chrome on a computer or Android.", vCancelled: "Stopped.", vReady: "Video ready ({mb} MB). Press Save video.", vSaved: "Saved.", vError: "The video could not be created: {e}", vDeclined: "Not saved.", vHost: "This app can't save files: open the page in a browser to save the video.", vShare: "Save or share the video", tabScript: "Script", tabPrompt: "Prompter", title: "Your script, at your pace",
             subtitle: "Paste or import your text, choose a speaking cadence, then follow the highlighted words as the script scrolls.",
             cFileT: "Open a file", cFileP: "Text, Word (.docx) or PowerPoint (.pptx). On Android you can pick straight from Google Drive.", cFileB: "Choose file",
             cDriveT: "Google Docs & Slides", cDrivePapp: "Paste the sharing link of a Google Doc or Slides deck, or use Choose file and pick Google Drive.", cDrivePweb: "In Google Docs or Slides, choose File → Download → .docx or .pptx, then use Choose file.", cLinkB: "Paste link",
@@ -366,7 +420,9 @@ var __values = (this && this.__values) || function(o) {
             badLink: "That doesn't look like a Google Docs, Slides or Drive link.", linkErr: "Could not download that link. Check it is shared with \"Anyone with the link\", or use Choose file.",
             readErr: "Could not read that file: {e}", unsupported: "Unsupported file type. Use .txt, .docx or .pptx.", noZip: "This device can't open .docx or .pptx files. Use a .txt file or paste the text.",
             noNotes: "(no speaker notes)", confirmClear: "Click again to clear", sampleTitle: "sample" },
-        fr: { tabScript: "Texte", tabPrompt: "Prompteur", title: "Votre texte, à votre rythme",
+        fr: { aVideo: "Exporter une vidéo", vT: "Exporter une vidéo", vP: "La vidéo reprend votre cadence, votre vitesse, le surlignage, la taille du texte, le miroir et les pauses aux diapositives.", vFmtL: "Format", vLand: "Paysage 1920×1080", vPort: "Portrait 1080×1920 (téléphone)", vSquare: "Carré 1080×1080", vSmall: "Petit 1280×720", vThemeL: "Couleurs", vLight: "Clair", vDark: "Sombre", vSizeL: "Taille du texte", vRepsL: "Répétitions", vLoopL: "Boucle continue (fondu vers le début)", vCountL: "Commencer par un compte à rebours 3-2-1", vStop: "Arrêter", vSaveB: "Enregistrer la vidéo", vGo: "Créer la vidéo",
+            vInfo: "{w}×{h} · {d} · cadence {cad} à {sp}×", vWorking: "Préparation…", vWorkingP: "Création de la vidéo : {p} %", vLive: "Cet appareil enregistre la vidéo en temps réel : gardez cet écran ouvert.", vLiveP: "Enregistrement en temps réel : {p} % (encore {d}). Gardez cet écran ouvert.",
+            vNoSupport: "Ce navigateur ne peut pas créer de vidéos. Essayez Chrome sur ordinateur ou sur Android.", vCancelled: "Arrêté.", vReady: "Vidéo prête ({mb} Mo). Appuyez sur Enregistrer la vidéo.", vSaved: "Enregistrée.", vError: "Impossible de créer la vidéo : {e}", vDeclined: "Non enregistrée.", vHost: "Cette application ne peut pas enregistrer de fichiers : ouvrez la page dans un navigateur pour enregistrer la vidéo.", vShare: "Enregistrer ou partager la vidéo", tabScript: "Texte", tabPrompt: "Prompteur", title: "Votre texte, à votre rythme",
             subtitle: "Collez ou importez votre texte, choisissez une cadence d'élocution, puis suivez les mots surlignés pendant le défilement.",
             cFileT: "Ouvrir un fichier", cFileP: "Texte, Word (.docx) ou PowerPoint (.pptx). Sur Android, vous pouvez choisir directement dans Google Drive.", cFileB: "Choisir un fichier",
             cDriveT: "Google Docs et Slides", cDrivePapp: "Collez le lien de partage d'un Google Doc ou d'une présentation Slides, ou utilisez Choisir un fichier puis Google Drive.", cDrivePweb: "Dans Google Docs ou Slides, choisissez Fichier → Télécharger → .docx ou .pptx, puis utilisez Choisir un fichier.", cLinkB: "Coller un lien",
@@ -1459,6 +1515,648 @@ var __values = (this && this.__values) || function(o) {
             }
         });
     }); };
+    var VFONT = "'Open Sans', sans-serif", VHEAD = "Montserrat, sans-serif";
+    /* ---------- video export ---------- */
+    // The prompter is redrawn frame by frame on a canvas with the current settings, then encoded
+    // to MP4 with WebCodecs (faster than real time) or, where that is missing, recorded live.
+    var VPAL = { light: { bg: "#FCFDFC", text: "#1F2A26", dim: "#B4C4BD", hl: "#FFC857", onhl: "#1d1a12", phrase: "#2E7D63", brand: "#49B190", soft: "#72B1A0", hud: "rgba(30,46,40,.08)", hudText: "#3f5a50", overlay: "rgba(13,19,17,.55)" }, dark: { bg: "#0D1311", text: "#F1F6F4", dim: "#5D6F68", hl: "#FFC857", onhl: "#1d1a12", phrase: "#8FDDBF", brand: "#49B190", soft: "#72B1A0", hud: "rgba(255,255,255,.1)", hudText: "#cfe0d9", overlay: "rgba(13,19,17,.55)" } };
+    var VFMT = { land: [1920, 1080], port: [1080, 1920], square: [1080, 1080], small: [1280, 720] };
+    var vOpt = { fmt: "land", theme: (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light", size: 1, reps: 1, loop: true, count: false };
+    try {
+        Object.assign(vOpt, JSON.parse(localStorage.getItem(KEY + "-video") || "{}"));
+    }
+    catch (e) { }
+    var vBusy = false, vCancel = false, vBlob = null, vName = "";
+    var vcv = document.createElement("canvas");
+    function vLayout(ctx, W, H, fs) {
+        var e_10, _a;
+        var maxW = Math.min(W * 0.86, fs * 26), x0 = (W - maxW) / 2, lh = fs * 1.55;
+        var items = [];
+        var x = 0, y = fs * 0.2, lineOpen = false;
+        var font = function (k) { return (k && k.emph ? "700 " : "600 ") + fs + "px " + VFONT; };
+        var sp = (ctx.font = font(), ctx.measureText(" ").width);
+        for (var i = 0; i < toks.length; i++) {
+            var k = toks[i];
+            if (k.type === "br") {
+                if (lineOpen) {
+                    y += lh + fs * 0.9;
+                    x = 0;
+                    lineOpen = false;
+                }
+                continue;
+            }
+            if (k.type === "slide") {
+                if (lineOpen) {
+                    y += lh;
+                    x = 0;
+                    lineOpen = false;
+                }
+                var cf = fs * 0.42;
+                ctx.font = "700 " + cf + "px " + VHEAD;
+                var label = ("Slide " + k.n).toUpperCase().split("").join(String.fromCharCode(8202));
+                var cw = ctx.measureText(label).width + cf * 1.6, chH = cf * 1.9;
+                y += cf * 0.4;
+                items.push({ i: i, kind: "chip", x: x0, y: y, w: cw, h: chH, label: label, cf: cf });
+                y += chH + cf * 0.8;
+                continue;
+            }
+            ctx.font = k.type === "pause" ? "400 " + fs + "px " + VFONT : font(k);
+            var w = ctx.measureText(k.text).width;
+            if (lineOpen && x + w > maxW) {
+                y += lh;
+                x = 0;
+            }
+            items.push({ i: i, kind: k.type, x: x0 + x, y: y, w: w, h: lh });
+            x += w + sp;
+            lineOpen = true;
+        }
+        var vl = [];
+        try {
+            for (var items_1 = __values(items), items_1_1 = items_1.next(); !items_1_1.done; items_1_1 = items_1.next()) {
+                var it = items_1_1.value;
+                var c = it.y + it.h / 2, L = vl[vl.length - 1];
+                if (!L || Math.abs(c - L.y) > fs * 0.4)
+                    vl.push({ y: c, start: start[it.i] });
+            }
+        }
+        catch (e_10_1) { e_10 = { error: e_10_1 }; }
+        finally {
+            try {
+                if (items_1_1 && !items_1_1.done && (_a = items_1.return)) _a.call(items_1);
+            }
+            finally { if (e_10) throw e_10.error; }
+        }
+        if (!vl.length)
+            vl.push({ y: 0, start: 0 });
+        return { items: items, lines: vl, lh: lh, fs: fs };
+    }
+    function vYAt(L, t) {
+        var lo = 0, hi = L.length - 1;
+        while (lo < hi) {
+            var m = (lo + hi + 1) >> 1;
+            if (L[m].start <= t)
+                lo = m;
+            else
+                hi = m - 1;
+        }
+        var A = L[lo], B = L[lo + 1];
+        if (!B)
+            return A.y;
+        var f = Math.max(0, Math.min(1, (t - A.start) / ((B.start - A.start) || 1)));
+        return A.y + (B.y - A.y) * f;
+    }
+    function vRound(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function vDraw(ctx, W, H, lay, t, P, extra) {
+        var e_11, _a;
+        var fs = lay.fs, readY = H * 0.36, off = readY - vYAt(lay.lines, t);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = P.bg;
+        ctx.fillRect(0, 0, W, H);
+        if (S.mirror)
+            ctx.setTransform(-1, 0, 0, 1, W, 0);
+        var cur = idxAt(t), pa = phraseA[cur], pb = phraseB[cur];
+        ctx.textBaseline = "middle";
+        try {
+            for (var _b = __values(lay.items), _c = _b.next(); !_c.done; _c = _b.next()) {
+                var it = _c.value;
+                var yy = it.y + off;
+                if (yy > H + it.h || yy + it.h < -it.h)
+                    continue;
+                var k = toks[it.i];
+                if (it.kind === "chip") {
+                    ctx.fillStyle = P.brand;
+                    vRound(ctx, it.x, yy, it.w, it.h, it.cf * 0.4);
+                    ctx.fill();
+                    ctx.fillStyle = "#fff";
+                    ctx.font = "700 " + it.cf + "px " + VHEAD;
+                    ctx.textAlign = "left";
+                    ctx.fillText(it.label, it.x + it.cf * 0.8, yy + it.h / 2);
+                    continue;
+                }
+                var cy = yy + it.h / 2;
+                var col = P.text;
+                var past = it.i < cur, now = it.i === cur;
+                if (S.hl === "word") {
+                    if (past)
+                        col = P.dim;
+                    if (now) {
+                        ctx.fillStyle = P.hl;
+                        vRound(ctx, it.x - fs * 0.06, cy - fs * 0.62, it.w + fs * 0.12, fs * 1.24, fs * 0.15);
+                        ctx.fill();
+                        col = P.onhl;
+                    }
+                }
+                else if (S.hl === "phrase") {
+                    if (past && k.type === "w")
+                        col = P.dim;
+                    if (it.i >= pa && it.i <= pb && k.type === "w")
+                        col = P.phrase;
+                }
+                if (k.type === "pause") {
+                    ctx.font = "400 " + fs + "px " + VFONT;
+                    ctx.fillStyle = P.soft;
+                }
+                else {
+                    ctx.font = (k.emph ? "700 " : "600 ") + fs + "px " + VFONT;
+                    ctx.fillStyle = col;
+                }
+                ctx.textAlign = "left";
+                ctx.fillText(k.text, it.x, cy);
+                if (k.type === "w" && (k.emph || (S.hl === "phrase" && now))) {
+                    ctx.fillStyle = k.emph && !(S.hl === "phrase" && now) ? P.soft : P.phrase;
+                    ctx.fillRect(it.x, cy + fs * 0.5, it.w, Math.max(2, fs * 0.06));
+                }
+            }
+        }
+        catch (e_11_1) { e_11 = { error: e_11_1 }; }
+        finally {
+            try {
+                if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+            }
+            finally { if (e_11) throw e_11.error; }
+        }
+        // reading line
+        ctx.strokeStyle = P.soft;
+        ctx.globalAlpha = .6;
+        ctx.lineWidth = Math.max(2, H / 540);
+        ctx.setLineDash([fs * 0.25, fs * 0.2]);
+        ctx.beginPath();
+        ctx.moveTo(0, readY);
+        ctx.lineTo(W, readY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        var a = fs * 0.32;
+        ctx.fillStyle = P.soft;
+        ctx.beginPath();
+        ctx.moveTo(a * 0.6, readY - a);
+        ctx.lineTo(a * 1.8, readY);
+        ctx.lineTo(a * 0.6, readY + a);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(W - a * 0.6, readY - a);
+        ctx.lineTo(W - a * 1.8, readY);
+        ctx.lineTo(W - a * 0.6, readY + a);
+        ctx.fill();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        // progress + slide label
+        ctx.fillStyle = P.brand;
+        ctx.fillRect(0, H - Math.max(4, H / 200), W * (total ? t / total : 0), Math.max(4, H / 200));
+        if (slideIdx.length) {
+            var si = Math.max(0, slideOf[cur]);
+            var lab = T("slideN", { n: toks[slideIdx[si]].n, t: slideIdx.length });
+            var lf = Math.round(Math.min(W, H) / 45);
+            ctx.font = "600 " + lf + "px " + VFONT;
+            var lw = ctx.measureText(lab).width + lf * 1.2;
+            ctx.fillStyle = P.hud;
+            vRound(ctx, W - lw - lf, lf, lw, lf * 1.7, lf * 0.3);
+            ctx.fill();
+            ctx.fillStyle = P.hudText;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillText(lab, W - lw - lf + lf * 0.6, lf * 1.85);
+        }
+        if (extra && extra.count) {
+            ctx.fillStyle = P.overlay;
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = "#fff";
+            ctx.font = "700 " + Math.round(Math.min(W, H) * 0.3) + "px " + VHEAD;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(extra.count), W / 2, H / 2);
+        }
+    }
+    // real seconds -> script time, with the slide pauses and loop holds
+    function vTimeline() {
+        var e_12, _a;
+        var sp = S.speed, hold = 2, pre = 0.8, post = 1.4, fade = vOpt.loop ? 0.7 : 0, count = vOpt.count ? 3 : 0;
+        var segs = [];
+        var cursor = 0, tS = 0;
+        var stops = S.pauseSlides ? slideIdx.filter(function (i) { return i > 0; }).map(function (i) { return start[i]; }) : [];
+        try {
+            for (var stops_1 = __values(stops), stops_1_1 = stops_1.next(); !stops_1_1.done; stops_1_1 = stops_1.next()) {
+                var st = stops_1_1.value;
+                segs.push({ from: tS, to: st, len: (st - tS) / sp / 1000 });
+                segs.push({ hold: st, len: hold });
+                tS = st;
+            }
+        }
+        catch (e_12_1) { e_12 = { error: e_12_1 }; }
+        finally {
+            try {
+                if (stops_1_1 && !stops_1_1.done && (_a = stops_1.return)) _a.call(stops_1);
+            }
+            finally { if (e_12) throw e_12.error; }
+        }
+        segs.push({ from: tS, to: total, len: (total - tS) / sp / 1000 });
+        var run = segs.reduce(function (a, s) { return a + s.len; }, 0);
+        var loopLen = pre + run + post + fade;
+        return { count: count, pre: pre, run: run, post: post, fade: fade, loopLen: loopLen, dur: count + loopLen * vOpt.reps, segs: segs };
+    }
+    function vStateAt(tl, sec) {
+        var e_13, _a;
+        if (sec < tl.count)
+            return { t: 0, count: Math.ceil(tl.count - sec) };
+        sec -= tl.count;
+        var r = sec % tl.loopLen;
+        if (sec >= tl.loopLen * vOpt.reps)
+            r = tl.loopLen - 1e-6;
+        if (r < tl.pre)
+            return { t: 0 };
+        r -= tl.pre;
+        if (r < tl.run) {
+            try {
+                for (var _b = __values(tl.segs), _c = _b.next(); !_c.done; _c = _b.next()) {
+                    var s = _c.value;
+                    if (r < s.len)
+                        return { t: s.hold !== undefined ? s.hold : s.from + (s.to - s.from) * (r / s.len || 0) };
+                    r -= s.len;
+                }
+            }
+            catch (e_13_1) { e_13 = { error: e_13_1 }; }
+            finally {
+                try {
+                    if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+                }
+                finally { if (e_13) throw e_13.error; }
+            }
+            return { t: total };
+        }
+        r -= tl.run;
+        if (r < tl.post)
+            return { t: total };
+        r -= tl.post;
+        return { t: total, fade: Math.min(1, r / (tl.fade || 1)) };
+    }
+    function vPrepare() {
+        var _a = __read(VFMT[vOpt.fmt] || VFMT.land, 2), W = _a[0], H = _a[1];
+        vcv.width = W;
+        vcv.height = H;
+        var ctx = vcv.getContext("2d");
+        var fs = Math.round(S.font * vOpt.size * Math.min(W, H) / 720);
+        var lay = vLayout(ctx, W, H, fs);
+        return { W: W, H: H, ctx: ctx, lay: lay, P: VPAL[vOpt.theme] || VPAL.light, tl: vTimeline() };
+    }
+    function vRender(J, sec) {
+        var st = vStateAt(J.tl, sec);
+        vDraw(J.ctx, J.W, J.H, J.lay, st.t, J.P, st);
+        if (st.fade) { // cross-fade back to the first frame so the loop is seamless
+            if (!J.first) {
+                J.first = document.createElement("canvas");
+                J.first.width = J.W;
+                J.first.height = J.H;
+                vDraw(J.first.getContext("2d"), J.W, J.H, J.lay, 0, J.P, null);
+            }
+            J.ctx.globalAlpha = st.fade;
+            J.ctx.drawImage(J.first, 0, 0);
+            J.ctx.globalAlpha = 1;
+        }
+    }
+    function vLoadMuxer() {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                if (window.Mp4Muxer)
+                    return [2 /*return*/, true];
+                return [2 /*return*/, new Promise(function (res) { var s = document.createElement("script"); s.src = "mp4-muxer.js"; s.onload = function () { return res(!!window.Mp4Muxer); }; s.onerror = function () { return res(false); }; document.head.appendChild(s); })];
+            });
+        });
+    }
+    function vPickAvc(W, H, br) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, _b, codec, cfg, r, e_14, e_15_1;
+            var e_15, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        if (typeof VideoEncoder === "undefined")
+                            return [2 /*return*/, null];
+                        _d.label = 1;
+                    case 1:
+                        _d.trys.push([1, 8, 9, 10]);
+                        _a = __values(["avc1.640028", "avc1.4d0028", "avc1.42e028", "avc1.640033"]), _b = _a.next();
+                        _d.label = 2;
+                    case 2:
+                        if (!!_b.done) return [3 /*break*/, 7];
+                        codec = _b.value;
+                        cfg = { codec: codec, width: W, height: H, bitrate: br, framerate: 30, avc: { format: "avc" } };
+                        _d.label = 3;
+                    case 3:
+                        _d.trys.push([3, 5, , 6]);
+                        return [4 /*yield*/, VideoEncoder.isConfigSupported(cfg)];
+                    case 4:
+                        r = _d.sent();
+                        if (r && r.supported)
+                            return [2 /*return*/, cfg];
+                        return [3 /*break*/, 6];
+                    case 5:
+                        e_14 = _d.sent();
+                        return [3 /*break*/, 6];
+                    case 6:
+                        _b = _a.next();
+                        return [3 /*break*/, 2];
+                    case 7: return [3 /*break*/, 10];
+                    case 8:
+                        e_15_1 = _d.sent();
+                        e_15 = { error: e_15_1 };
+                        return [3 /*break*/, 10];
+                    case 9:
+                        try {
+                            if (_b && !_b.done && (_c = _a.return)) _c.call(_a);
+                        }
+                        finally { if (e_15) throw e_15.error; }
+                        return [7 /*endfinally*/];
+                    case 10: return [2 /*return*/, null];
+                }
+            });
+        });
+    }
+    var vWait = function (ms) { return new Promise(function (r) { return setTimeout(r, ms); }); };
+    function vEncodeFast(J, onProg) {
+        return __awaiter(this, void 0, void 0, function () {
+            var fps, br, cfg, _a, M, muxer, err, enc, n, f, fr;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        fps = 30, br = Math.round(J.W * J.H * fps * 0.025);
+                        return [4 /*yield*/, vPickAvc(J.W, J.H, br)];
+                    case 1:
+                        cfg = _b.sent();
+                        _a = !cfg;
+                        if (_a) return [3 /*break*/, 3];
+                        return [4 /*yield*/, vLoadMuxer()];
+                    case 2:
+                        _a = !(_b.sent());
+                        _b.label = 3;
+                    case 3:
+                        if (_a)
+                            return [2 /*return*/, null];
+                        M = window.Mp4Muxer;
+                        muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: "avc", width: J.W, height: J.H, frameRate: fps }, fastStart: "in-memory" });
+                        err = null;
+                        enc = new VideoEncoder({ output: function (c, m) { return muxer.addVideoChunk(c, m); }, error: function (e) { err = e; } });
+                        enc.configure(cfg);
+                        n = Math.ceil(J.tl.dur * fps);
+                        f = 0;
+                        _b.label = 4;
+                    case 4:
+                        if (!(f < n)) return [3 /*break*/, 10];
+                        if (vCancel || err)
+                            return [3 /*break*/, 10];
+                        vRender(J, f / fps);
+                        fr = new VideoFrame(vcv, { timestamp: Math.round(f * 1e6 / fps), duration: Math.round(1e6 / fps) });
+                        enc.encode(fr, { keyFrame: f % (fps * 2) === 0 });
+                        fr.close();
+                        _b.label = 5;
+                    case 5:
+                        if (!(enc.encodeQueueSize > 6)) return [3 /*break*/, 7];
+                        return [4 /*yield*/, vWait(2)];
+                    case 6:
+                        _b.sent();
+                        return [3 /*break*/, 5];
+                    case 7:
+                        if (!(f % 10 === 0)) return [3 /*break*/, 9];
+                        onProg(f / n);
+                        return [4 /*yield*/, vWait(0)];
+                    case 8:
+                        _b.sent();
+                        _b.label = 9;
+                    case 9:
+                        f++;
+                        return [3 /*break*/, 4];
+                    case 10:
+                        if (vCancel) {
+                            try {
+                                enc.close();
+                            }
+                            catch (e) { }
+                            return [2 /*return*/, "cancel"];
+                        }
+                        return [4 /*yield*/, enc.flush()];
+                    case 11:
+                        _b.sent();
+                        enc.close();
+                        if (err)
+                            throw err;
+                        muxer.finalize();
+                        return [2 /*return*/, { blob: new Blob([muxer.target.buffer], { type: "video/mp4" }), ext: "mp4" }];
+                }
+            });
+        });
+    }
+    function vEncodeLive(J, onProg) {
+        return new Promise(function (resolve, reject) {
+            if (!vcv.captureStream || typeof MediaRecorder === "undefined") {
+                resolve(null);
+                return;
+            }
+            var types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+            var mime = types.find(function (m) { try {
+                return MediaRecorder.isTypeSupported(m);
+            }
+            catch (e) {
+                return false;
+            } });
+            if (!mime) {
+                resolve(null);
+                return;
+            }
+            var rec = new MediaRecorder(vcv.captureStream(30), { mimeType: mime, videoBitsPerSecond: Math.round(J.W * J.H * 30 * 0.03) });
+            var chunks = [];
+            rec.ondataavailable = function (e) { if (e.data && e.data.size)
+                chunks.push(e.data); };
+            rec.onstop = function () { return resolve(vCancel ? "cancel" : { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.indexOf("mp4") >= 0 ? "mp4" : "webm" }); };
+            rec.onerror = function (e) { return reject(e.error || e); };
+            vRender(J, 0);
+            rec.start(1000);
+            var t0 = performance.now();
+            var step = function () {
+                var s = (performance.now() - t0) / 1000;
+                if (vCancel || s >= J.tl.dur) {
+                    vRender(J, J.tl.dur);
+                    setTimeout(function () { return rec.stop(); }, 120);
+                    return;
+                }
+                vRender(J, s);
+                onProg(s / J.tl.dur, true);
+                requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+    function vSyncForm() {
+        $("vFmt").value = vOpt.fmt;
+        $("vTheme").value = vOpt.theme;
+        $("vSize").value = vOpt.size;
+        $("vSizeVal").textContent = Math.round(vOpt.size * 100) + "%";
+        $("vReps").value = String(vOpt.reps);
+        $("vLoop").checked = vOpt.loop;
+        $("vCount").checked = vOpt.count;
+        try {
+            localStorage.setItem(KEY + "-video", JSON.stringify(vOpt));
+        }
+        catch (e) { }
+        if (!toks.length)
+            return;
+        var J = vPrepare();
+        $("vInfo").textContent = T("vInfo", { d: fmt(J.tl.dur * 1000), w: J.W, h: J.H, cad: T("cad_" + S.cadence).toLowerCase(), sp: S.speed.toFixed(2) });
+        vRender(J, J.tl.count + J.tl.pre + Math.min(J.tl.run * 0.15, 4));
+        var pv = $("vPrev"), pc = pv.getContext("2d");
+        pv.width = Math.round(320 * J.W / Math.max(J.W, J.H));
+        pv.height = Math.round(320 * J.H / Math.max(J.W, J.H));
+        pc.drawImage(vcv, 0, 0, pv.width, pv.height);
+    }
+    function vSetBusy(b) { vBusy = b; $("vGo").disabled = b; $("vCancel").hidden = !b; ["vFmt", "vTheme", "vSize", "vReps", "vLoop", "vCount"].forEach(function (id) { return $(id).disabled = b; }); }
+    function vMake() {
+        return __awaiter(this, void 0, void 0, function () {
+            var bar, msg, e_16, J_1, r, e_17;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (vBusy || !toks.length)
+                            return [2 /*return*/];
+                        vCancel = false;
+                        vBlob = null;
+                        $("vSave").hidden = true;
+                        vSetBusy(true);
+                        bar = $("vBar"), msg = $("vMsg");
+                        bar.style.width = "0%";
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, 11, 12, 13]);
+                        _a.label = 2;
+                    case 2:
+                        _a.trys.push([2, 6, , 7]);
+                        if (!(document.fonts && document.fonts.load)) return [3 /*break*/, 5];
+                        return [4 /*yield*/, document.fonts.load("600 40px " + VFONT)];
+                    case 3:
+                        _a.sent();
+                        return [4 /*yield*/, document.fonts.load("700 40px " + VFONT)];
+                    case 4:
+                        _a.sent();
+                        _a.label = 5;
+                    case 5: return [3 /*break*/, 7];
+                    case 6:
+                        e_16 = _a.sent();
+                        return [3 /*break*/, 7];
+                    case 7:
+                        J_1 = vPrepare();
+                        msg.textContent = T("vWorking");
+                        return [4 /*yield*/, vEncodeFast(J_1, function (p) { bar.style.width = (100 * p).toFixed(1) + "%"; msg.textContent = T("vWorkingP", { p: Math.round(100 * p) }); })];
+                    case 8:
+                        r = _a.sent();
+                        if (!(r === null)) return [3 /*break*/, 10];
+                        msg.textContent = T("vLive");
+                        return [4 /*yield*/, vEncodeLive(J_1, function (p) { bar.style.width = (100 * p).toFixed(1) + "%"; msg.textContent = T("vLiveP", { p: Math.round(100 * p), d: fmt((1 - p) * J_1.tl.dur * 1000) }); })];
+                    case 9:
+                        r = _a.sent();
+                        _a.label = 10;
+                    case 10:
+                        if (r === null) {
+                            msg.textContent = T("vNoSupport");
+                            return [2 /*return*/];
+                        }
+                        if (r === "cancel") {
+                            msg.textContent = T("vCancelled");
+                            bar.style.width = "0%";
+                            return [2 /*return*/];
+                        }
+                        vBlob = r.blob;
+                        vName = "prompter-" + vOpt.fmt + "-" + S.cadence + "." + r.ext;
+                        bar.style.width = "100%";
+                        msg.textContent = T("vReady", { mb: (vBlob.size / 1048576).toFixed(1) });
+                        $("vSave").hidden = false;
+                        return [3 /*break*/, 13];
+                    case 11:
+                        e_17 = _a.sent();
+                        msg.textContent = T("vError", { e: (e_17 && e_17.message) || e_17 });
+                        return [3 /*break*/, 13];
+                    case 12:
+                        vSetBusy(false);
+                        return [7 /*endfinally*/];
+                    case 13: return [2 /*return*/];
+                }
+            });
+        });
+    }
+    function vToB64(blob) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { return res(String(fr.result).split(",")[1]); }; fr.onerror = rej; fr.readAsDataURL(blob); }); }
+    var vDl = null;
+    if (window.claude && typeof window.claude.use === "function") {
+        window.claude.use("downloads").then(function (d) { vDl = d; }).catch(function () { });
+    }
+    function vSave() {
+        return __awaiter(this, void 0, void 0, function () {
+            var msg, _a, _b, _c, C, FS, SH, w, _d, _e, a_1, e_18, c;
+            var _f;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        if (!vBlob)
+                            return [2 /*return*/];
+                        msg = $("vMsg");
+                        _g.label = 1;
+                    case 1:
+                        _g.trys.push([1, 11, , 12]);
+                        if (!vDl) return [3 /*break*/, 3];
+                        return [4 /*yield*/, vDl.save({ filename: vName, data: vBlob })];
+                    case 2:
+                        _g.sent();
+                        msg.textContent = T("vSaved");
+                        return [2 /*return*/];
+                    case 3:
+                        if (!(window.EmeraldAndroid && window.EmeraldAndroid.saveFile)) return [3 /*break*/, 5];
+                        _b = (_a = window.EmeraldAndroid).saveFile;
+                        _c = [vName, vBlob.type];
+                        return [4 /*yield*/, vToB64(vBlob)];
+                    case 4:
+                        _b.apply(_a, _c.concat([_g.sent()]));
+                        return [2 /*return*/];
+                    case 5:
+                        C = window.Capacitor, FS = C && C.Plugins && C.Plugins.Filesystem, SH = C && C.Plugins && C.Plugins.Share;
+                        if (!(C && C.isNativePlatform && C.isNativePlatform() && FS)) return [3 /*break*/, 10];
+                        _e = (_d = FS).writeFile;
+                        _f = { path: vName };
+                        return [4 /*yield*/, vToB64(vBlob)];
+                    case 6: return [4 /*yield*/, _e.apply(_d, [(_f.data = _g.sent(), _f.directory = "CACHE", _f)])];
+                    case 7:
+                        w = _g.sent();
+                        if (!SH) return [3 /*break*/, 9];
+                        return [4 /*yield*/, SH.share({ title: vName, files: [w.uri], dialogTitle: T("vShare") })];
+                    case 8:
+                        _g.sent();
+                        _g.label = 9;
+                    case 9: return [2 /*return*/];
+                    case 10:
+                        a_1 = document.createElement("a");
+                        a_1.href = URL.createObjectURL(vBlob);
+                        a_1.download = vName;
+                        document.body.appendChild(a_1);
+                        a_1.click();
+                        setTimeout(function () { URL.revokeObjectURL(a_1.href); a_1.remove(); }, 4000);
+                        return [3 /*break*/, 12];
+                    case 11:
+                        e_18 = _g.sent();
+                        c = e_18 && e_18.code;
+                        msg.textContent = c === "declined" ? T("vDeclined") : c === "host_unavailable" ? T("vHost") : T("vError", { e: (e_18 && e_18.message) || c || e_18 });
+                        return [3 /*break*/, 12];
+                    case 12: return [2 /*return*/];
+                }
+            });
+        });
+    }
+    $("bVideo").onclick = function () { if (playing)
+        pause(); openModal("videoModal"); vSyncForm(); };
+    $("vFmt").onchange = function (e) { vOpt.fmt = e.target.value; vSyncForm(); };
+    $("vTheme").onchange = function (e) { vOpt.theme = e.target.value; vSyncForm(); };
+    $("vSize").oninput = function (e) { vOpt.size = +e.target.value; vSyncForm(); };
+    $("vReps").onchange = function (e) { vOpt.reps = +e.target.value; vSyncForm(); };
+    $("vLoop").onchange = function (e) { vOpt.loop = e.target.checked; vSyncForm(); };
+    $("vCount").onchange = function (e) { vOpt.count = e.target.checked; vSyncForm(); };
+    $("vGo").onclick = vMake;
+    $("vCancel").onclick = function () { vCancel = true; };
+    $("vSave").onclick = vSave;
+    $("videoModal").querySelector("[data-close]").addEventListener("click", function () { if (vBusy)
+        vCancel = true; });
     /* ---------- init ---------- */
     Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) { return b.onclick = function () { return setLang(b.dataset.lang); }; });
     try {
