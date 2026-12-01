@@ -48,43 +48,121 @@ h1{font-family:var(--font-head);font-weight:300;text-transform:uppercase;color:v
 footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;color:var(--line-strong);padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
 footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-space:nowrap;margin-left:6px}footer a svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
-/* Explainer tree */
-.xtree svg{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;overflow:visible}
-.xtree{--c-hist:var(--emerald-dark);--c-lang:var(--emerald);--c-skills:#b08a4a;padding:8px 0 56px}
-.xtree .trunk,.xtree .branch{fill:none;stroke-linecap:round}
-.xtree .trunk{stroke:var(--emerald-dark);stroke-width:9}
-.xtree .branch{stroke-width:6}
-.xtree .grow{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:xgrow 1.1s ease-out forwards}
-@keyframes xgrow{to{stroke-dashoffset:0}}
-.xtree .bub{cursor:pointer;opacity:0;animation:xpop .45s ease-out forwards}
-@keyframes xpop{from{opacity:0}to{opacity:1}}
-.xtree .bub circle.b{fill:var(--bg);stroke-width:4;transition:fill .2s}
-.xtree .bub:hover circle.b,.xtree .bub.sel circle.b{fill:var(--bg-soft)}
-.xtree .bub.sel circle.b{stroke-width:6}
-.xtree .bub text{pointer-events:none;text-anchor:middle}
-.xtree .bub:focus{outline:none}
-.xtree .bub:focus-visible circle.b{stroke-width:7;fill:var(--bg-soft)}
-.xtree .nm{font-family:var(--font-body);font-weight:600;font-size:calc(13.5px * var(--k,1));fill:var(--text-strong)}
-.xtree .bub.soon{cursor:default}
-.xtree .bub.soon circle.b{stroke-dasharray:6 7;fill:var(--bg)}
-.xtree .bub.soon .nm{fill:var(--text);font-weight:400;font-style:italic}
-.xtree .cat{font-family:var(--font-head);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:calc(17px * var(--k,1));text-anchor:middle}
-.xtree .treewrap{position:relative;max-width:900px;margin:0 auto}
-.xtree .preview{position:absolute;z-index:5;width:340px;max-width:100%;background:var(--bg-soft);border:1px solid var(--line);border-top:4px solid var(--emerald);border-radius:4px;padding:18px 20px 20px;line-height:1.7;text-align:left;box-shadow:0 10px 28px rgba(0,0,0,.14)}
-.xtree .preview[hidden]{display:none}
-.xtree .preview .x{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--text);font-size:1.5rem;line-height:1;padding:4px 8px;cursor:pointer;border-radius:4px}
-.xtree .preview .x:hover{color:var(--text-strong);background:#eee}
-.xtree .preview .arrow{position:absolute;bottom:-9px;width:16px;height:16px;background:var(--bg-soft);border-right:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-transform:rotate(45deg);transform:rotate(45deg)}
-.xtree .preview.below .arrow{bottom:auto;top:-11px;background:var(--emerald);border:0}
-.xtree .preview .meta{font-family:var(--font-head);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
-.xtree .preview h3{font-family:var(--font-head);font-weight:700;color:var(--text-strong);font-size:1.1rem;margin:4px 24px 2px 0;line-height:1.35}
-.xtree .preview .per{font-size:.85rem;margin-bottom:8px}
-.xtree .preview p{margin:0 0 14px;color:var(--text-strong);font-size:.95rem}
-.xtree .preview .empty{text-align:center;padding-top:22px}
-.xtree .btn{display:inline-block;background:var(--emerald);color:#fff;border:0;border-radius:4px;padding:8px 16px;font:600 .9rem var(--font-body);text-decoration:none;cursor:pointer}
-.xtree .btn:hover{background:#3f9c7e}
-.xtree .btn.outline{background:transparent;color:var(--emerald-dark);border:1px solid var(--emerald);margin-left:8px}
-@media (prefers-reduced-motion:reduce){.xtree .grow{animation:none;stroke-dashoffset:0}.xtree .bub{animation:none;opacity:1}}
+/* Understanding English: solar system of explainers (three.js, three.min.js) */
+.xsolar{--emerald:#49B190; --emerald-link:#53AC90; --emerald-dark:#457865; --emerald-soft:#72B1A0;
+  --btn:#3B8F74; --btn-hover:#327a63;
+  --text-strong:#323232; --text:#6E6E6E; --bg:#FFFFFF; --bg-soft:#F9F9F9; --surface:#FFFFFF;
+  --line:#DADADA; --line-strong:#BBBBBB;
+  --orbit:#B9CCC4; --stars:0;
+  --c-hist:#457865; --c-lang:#2F8A6C; --c-skills:#8A6A33;
+  --p-hist:#457865; --p-lang:#49B190; --p-skills:#B08A4A;
+  --font-head:'Montserrat',sans-serif; --font-body:'Open Sans',sans-serif;}
+@media (prefers-color-scheme:dark){.xsolar{--emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --emerald-soft:#7FC2AF;
+  --text-strong:#ECEFEE; --text:#A9B3AF; --bg:#121614; --bg-soft:#1B201E; --surface:#181D1B;
+  --line:#2C3330; --line-strong:#46504C; --orbit:#46524D; --stars:1;
+  --c-hist:#6FB39A; --c-lang:#49B190; --c-skills:#D1A862;
+  --p-hist:#6FB39A; --p-lang:#49B190; --p-skills:#D1A862;}}
+html[data-theme=dark] .xsolar{--emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --emerald-soft:#7FC2AF;
+  --text-strong:#ECEFEE; --text:#A9B3AF; --bg:#121614; --bg-soft:#1B201E; --surface:#181D1B;
+  --line:#2C3330; --line-strong:#46504C; --orbit:#46524D; --stars:1;
+  --c-hist:#6FB39A; --c-lang:#49B190; --c-skills:#D1A862;
+  --p-hist:#6FB39A; --p-lang:#49B190; --p-skills:#D1A862;}
+.xsolar :focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+@media (prefers-color-scheme:dark){.xsolar .logo{background:#fff;padding:4px 8px}}
+.xsolar .xs-side{position:absolute;left:0;top:0;width:min(340px,30%);padding:44px 8px 24px 5%;display:flex;flex-direction:column;gap:16px;z-index:3;pointer-events:none}
+.xsolar .xs-side>*{pointer-events:auto}
+.xsolar .xs-legend{display:flex;flex-direction:column;gap:10px}
+.xsolar .lg{display:flex;align-items:center;gap:14px;min-height:56px;width:100%;padding:8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:4px;text-align:left;cursor:pointer;color:var(--text);transition:border-color .2s,background .2s}
+.xsolar .lg:hover{border-color:var(--emerald);background:var(--bg-soft)}
+.xsolar .lg[aria-pressed="true"]{border-color:currentColor;background:var(--bg-soft)}
+.xsolar .lg .dot{width:22px;height:22px;border-radius:50%;flex:none}
+.xsolar .lg .t{display:flex;flex-direction:column;line-height:1.35}
+.xsolar .lg .n{font:700 .8rem var(--font-head);letter-spacing:.1em;text-transform:uppercase}
+.xsolar .lg .c{font-size:.88rem;color:var(--text)}
+.xsolar .xs-stage{flex:1;position:relative;min-height:560px;overflow:hidden;touch-action:manipulation}
+.xsolar .xs-stage canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
+.xsolar #xs-ov{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
+.xsolar #xs-ring{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.xsolar .xs-sun{position:absolute;margin:0;transform:translate(-50%,-50%);text-align:center;color:#fff;font:700 18px/1.15 var(--font-head);text-transform:uppercase;letter-spacing:.09em;text-shadow:0 1px 6px rgba(0,60,40,.35);transition:opacity .4s;white-space:nowrap}
+.xsolar .xs-sun.dim{opacity:.4}
+.xsolar .xs-sun{pointer-events:none;z-index:2}
+.xsolar #xs-sunBtn{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:0;background:transparent;cursor:pointer;pointer-events:auto;padding:0;z-index:1}
+.xsolar #xs-sunBtn:focus-visible{outline:3px solid var(--emerald);outline-offset:6px}
+.xsolar #xs-sunBtn::after{content:"";position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px;border-radius:50%;border:2px solid var(--emerald);opacity:0;pointer-events:none}
+.xsolar #xs-sunBtn.invite::after{animation:xspulse 2.4s ease-out infinite}
+@keyframes xspulse{0%{transform:scale(.96);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.xsolar .pl.hid{visibility:hidden}
+.xsolar .pl{position:absolute;pointer-events:auto;border:0;background:none;padding:0;cursor:pointer;transform:translate(-50%,-50%);display:block;transition:opacity .4s}
+.xsolar .pl .hit{display:block;border-radius:50%}
+.xsolar .pl .lab{position:absolute;left:50%;top:50%;font:700 13px var(--font-head);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;text-align:center;line-height:1.3}
+.xsolar .pl .lab small{display:block;white-space:nowrap;font:400 12.5px var(--font-body);letter-spacing:0;text-transform:none;color:var(--text)}
+.xsolar .pl:focus-visible{outline:none}
+.xsolar .pl:focus-visible .hit{outline:2px solid var(--emerald);outline-offset:4px}
+.xsolar .pl.dim{opacity:.35}
+.xsolar .pl.open .lab{display:none}
+.xsolar .moon{position:absolute;pointer-events:auto;transform:translate(-50%,-50%) scale(.6);opacity:0;border-radius:50%;background:var(--surface);border:3px solid;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;color:var(--text-strong);line-height:1.2;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;padding:6px;transition:opacity .35s,transform .35s,background .2s,border-width .15s}
+.xsolar .moon.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.xsolar .moon:hover,.xsolar .moon.sel{background:var(--bg-soft)}
+.xsolar .moon.sel{border-width:5px}
+.xsolar .moon.soon{border-style:dashed;color:var(--text);font-weight:400;font-style:italic;cursor:default}
+.xsolar .olab{position:absolute;transform:translate(-50%,0);font:700 13px var(--font-head);letter-spacing:.12em;text-transform:uppercase;text-align:center;line-height:1.3;white-space:nowrap;opacity:0;transition:opacity .35s}
+.xsolar .olab.in{opacity:1}
+.xsolar .olab small{display:block;font:400 12.5px var(--font-body);letter-spacing:0;text-transform:none;color:var(--text)}
+.xsolar .xs-crumb{position:absolute;left:20px;top:18px;display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:0 16px 0 4px;min-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:4;transition:opacity .3s,transform .3s}
+.xsolar .xs-crumb[hidden]{display:flex;opacity:0;transform:translateY(-8px);pointer-events:none}
+.xsolar .xs-crumb button{display:flex;align-items:center;gap:4px;border:0;background:none;color:var(--emerald-dark);font-weight:600;font-size:.9rem;min-height:44px;padding:0 8px;cursor:pointer;border-radius:22px}
+.xsolar .xs-crumb button:hover{background:var(--bg-soft)}
+.xsolar .xs-crumb .sep{color:var(--text)}
+.xsolar .xs-crumb .cur{font:700 .8rem var(--font-head);letter-spacing:.1em;text-transform:uppercase}
+.xsolar .xs-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:.9rem;pointer-events:none;padding:0 16px;transition:opacity .3s}
+.xsolar .xs-hint.off{opacity:0}
+.xsolar .xs-card{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:min(390px,calc(100% - 40px));background:var(--bg-soft);border:1px solid var(--line);border-top:4px solid var(--emerald);border-radius:4px;padding:20px 22px 22px;box-shadow:0 18px 40px rgba(0,0,0,.22);z-index:5;animation:xscin .2s ease-out}
+.xsolar .xs-card[hidden]{display:none}
+@keyframes xscin{from{opacity:0;transform:translateY(calc(-50% + 8px))}to{opacity:1;transform:translateY(-50%)}}
+.xsolar .xs-card .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;color:var(--text);display:flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer}
+.xsolar .xs-card .x:hover{color:var(--text-strong);background:var(--bg)}
+.xsolar .xs-card .meta{font:700 .75rem var(--font-head);letter-spacing:.1em;text-transform:uppercase}
+.xsolar .xs-card h2{font:700 1.15rem/1.35 var(--font-head);color:var(--text-strong);margin:6px 40px 2px 0}
+.xsolar .xs-card .per{font-size:.88rem;margin-bottom:10px}
+.xsolar .xs-card p{margin:0 0 18px;color:var(--text-strong);font-size:.95rem;line-height:1.7}
+.xsolar .xs-card .grab{display:none}
+.xsolar .xs-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:var(--btn);color:#fff;border-radius:4px;font-weight:600;font-size:.95rem;text-decoration:none}
+.xsolar .xs-btn:hover{background:var(--btn-hover)}
+.xsolar .xs-nogl{position:absolute;left:20px;right:20px;bottom:60px;text-align:center;font-size:.9rem}
+.xsolar .xs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:899px){.xsolar .xs-side{position:static;width:auto;order:2;flex:none;padding:14px 16px 18px}
+.xsolar .xs-legend{flex-direction:row;gap:8px;overflow-x:auto}
+.xsolar .xs-legend{overflow:visible}
+.xsolar .lg{flex:1 1 0;min-width:0;width:auto;min-height:52px;padding:6px 10px;gap:8px}
+.xsolar .lg .n{white-space:normal}
+.xsolar .lg .sn{display:none}
+.xsolar .lg .dot{width:16px;height:16px}
+.xsolar .lg .n{font-size:.68rem;letter-spacing:.05em}
+.xsolar .lg .c{display:none}
+.xsolar .lg .c{font-size:.78rem}
+.xsolar .xs-stage{flex:none;height:calc(100dvh - 66px - 86px);min-height:480px}
+.xsolar .xs-crumb{left:12px;top:12px}
+.xsolar .pl .lab{font-size:10.5px;letter-spacing:.07em;white-space:normal;width:max-content;max-width:120px}
+.xsolar .pl .lab small{font-size:11px}
+.xsolar .xs-card{left:0;right:0;top:auto;bottom:0;width:auto;transform:none;border:0;border-top:0;border-radius:16px 16px 0 0;padding:12px 20px 24px;box-shadow:0 -10px 30px rgba(0,0,0,.18);animation:xssin .22s ease-out}
+.xsolar .xs-card .grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 10px}
+.xsolar .xs-card .x{top:10px}
+@keyframes xssin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}}
+@media (prefers-reduced-motion:reduce){.xsolar #xs-sunBtn.invite::after{animation:none;opacity:.6}
+.xsolar .moon,.xsolar .olab,.xsolar .xs-crumb,.xsolar .xs-hint,.xsolar .xs-sun,.xsolar .pl{transition:none}
+.xsolar .xs-card{animation:none}}
+.xsolar{display:flex;position:relative;margin:4px 0 56px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg);color:var(--text)}
+.xsolar button{font-family:var(--font-body)}
+.xsolar :focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+.xsolar .xs-side{position:absolute;left:0;top:0;width:250px;padding:24px 0 0 24px;display:flex;flex-direction:column;gap:12px;z-index:3;pointer-events:none}
+.xsolar .xs-side>*{pointer-events:auto}
+.xsolar .xs-stage{flex:1;height:min(78vh,700px);min-height:520px}
+.xsolar .xs-card{right:20px}
+@media (max-width:899px){.xsolar{flex-direction:column;border-radius:0;border-left:0;border-right:0;margin-left:-18px;margin-right:-18px}.xsolar .xs-side{position:static;width:auto;padding:12px 14px 14px}.xsolar .xs-stage{flex:none;height:72vh;min-height:460px}}
+.xsolar .xs-nogl{position:static;padding:24px;text-align:left}
+.xsolar .xs-nogl h3{font:700 .8rem var(--font-head);letter-spacing:.1em;text-transform:uppercase;margin:18px 0 6px}
+.xsolar .xs-nogl a{display:block;color:var(--text-strong);padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none}
+
 
 </style>
 <style id="emerald-dark">
@@ -155,10 +233,22 @@ footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-sp
     <h2 id="exH" data-i18n="ex_h"></h2>
     <p data-i18n="ex_d"></p>
   </section>
-  <section class="xtree">
-    <div class="treewrap" id="xwrap">
-      <svg id="xtree" viewBox="90 90 820 990" role="group" data-i18n-aria="treeAria"></svg>
-      <div class="preview" id="xpreview" role="dialog" aria-live="polite" hidden></div>
+  <section class="xsolar" id="xsolar">
+    <div class="xs-side">
+      <div class="xs-legend" id="xs-legend" role="group" data-xs-aria="legendAria"></div>
+    </div>
+    <div class="xs-stage" id="xs-stage">
+      <div id="xs-ov">
+        <svg id="xs-ring" aria-hidden="true"></svg>
+        <div class="xs-sun" id="xs-sunT"></div>
+        <button type="button" id="xs-sunBtn" aria-expanded="false"></button>
+      </div>
+      <nav class="xs-crumb" id="xs-crumb" data-xs-aria="crumbAria" hidden>
+        <button type="button" id="xs-back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-xs="home"></span></button>
+        <span class="sep" aria-hidden="true">/</span><span class="cur" id="xs-crumbCur"></span>
+      </nav>
+      <div class="xs-hint" id="xs-hint"></div>
+      <section class="xs-card" id="xs-card" role="dialog" aria-modal="false" aria-labelledby="xs-cardT" hidden></section>
     </div>
   </section>
 </main>
@@ -172,8 +262,7 @@ footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-sp
             ll_d: "Exercices d'écoute en quatre étapes sur des extraits vidéo (en anglais).",
             installIos: "<b>Sur iPad ou iPhone :</b> touchez Partager <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3v12M8 7l4-4 4 4'/><path d='M5 12v8h14v-8'/></svg> puis <b>Sur l’écran d’accueil</b> pour installer ces outils comme une application.",
             installAndroid: "<b>Sur Android :</b> <a href=\"EmeraldTools.apk\">téléchargez l’application Emerald Tools</a> et ouvrez le fichier pour l’installer.",
-            ex_h: "Comprendre l'anglais", ex_d: "Chaque bulle est une animation interactive. Touchez une bulle pour un aperçu rapide.",
-            treeAria: "Arbre des animations avec trois branches : Histoire, Langue et Compétences linguistiques.",
+            ex_h: "Comprendre l'anglais", ex_d: "Chaque planète regroupe des animations interactives. Touchez le Soleil pour faire apparaître les planètes, puis touchez une planète : ses animations tournent autour comme des lunes.",
             gvs_t: "Le Grand Changement vocalique", gvs_d: "Pourquoi bite, meet et house ne se prononcent plus comme ils s'écrivent.",
             ukus_t: "Anglais britannique et américain", ukus_d: "Qui a changé quoi, et quand, de chaque côté de l'Atlantique.",
             ty_t: "De thou à you", ty_d: "Comment l'anglais a perdu son tutoiement, et qui l'a gardé le plus longtemps.",
@@ -190,8 +279,7 @@ footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-sp
             ll_d: "Four-step listening exercises on video clips.",
             installIos: "<b>On iPad or iPhone:</b> tap Share <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3v12M8 7l4-4 4 4'/><path d='M5 12v8h14v-8'/></svg> then <b>Add to Home Screen</b> to install these tools as an app.",
             installAndroid: "<b>On Android:</b> <a href=\"EmeraldTools.apk\">download the Emerald Tools app</a> and open the file to install it.",
-            ex_h: "Understanding English", ex_d: "Each bubble is one interactive explainer. Tap a bubble for a quick preview.",
-            treeAria: "Tree of explainers with three branches: History, Language and Language skills.",
+            ex_h: "Understanding English", ex_d: "Each planet is a group of interactive explainers. Tap the Sun to bring out the planets, then tap a planet: its explainers circle around it like moons.",
             gvs_t: "The Great Vowel Shift", gvs_d: "Why bite, meet and house no longer sound the way they are spelled.",
             ukus_t: "British and American English", ukus_d: "Who changed what, and when, on each side of the Atlantic.",
             ty_t: "From thou to you", ty_d: "How English lost its familiar “thou”, and who kept it longest.",
@@ -237,253 +325,694 @@ footer a{color:var(--emerald-dark);font-weight:600;text-decoration:none;white-sp
         document.getElementById("trainerLink").hidden = false;
 })();
 </script>
-<script>// Explainer tree: one bubble per figure. To move a figure, change its branch; order = position down the branch.
-(function () {
-    var S = {
-        en: { hist: "History", lang: "Language", skills: ["Language", "skills"], open: "Open the explainer", close: "Close", soon: "Coming soon",
-            soonTitle: "Coming soon", soonText: "More explainers for this branch are on the way.", pick: "Tap a bubble to see a preview." },
-        fr: { hist: "Histoire", lang: "Langue", skills: ["Compétences", "linguistiques"], open: "Ouvrir l’animation", close: "Fermer", soon: "Bientôt",
-            soonTitle: "Bientôt disponible", soonText: "D’autres animations sont en préparation pour cette branche.", pick: "Touchez une bulle pour voir un aperçu." }
+<script src="three.min.js"></script>
+<script>// Understanding English: the Sun opens into planets (one per group); a planet opens into its explainers (moons).
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
     };
-    var XFIGS = [
-        { n: 4, branch: "hist", url: "spread-of-english.html",
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
+(function () {
+    "use strict";
+    var e_1, _a, e_2, _b, e_3, _c;
+    var STR = {
+        en: { title: ["Understanding", "English"], h1: "Understanding English",
+            lede: "Each planet is a group of explainers. Tap the Sun to bring out the planets, then tap a planet and the view flies to it; its explainers circle around it like moons.",
+            legendAria: "Groups of explainers", crumbAria: "Where you are", home: "Understanding English",
+            hint: "Tap a planet to see its explainers.", hintSun: "Tap “Understanding English” to see the groups of explainers.", sunShow: "Understanding English: show the groups of explainers", sunHide: "Understanding English: hide the groups", hintOpen: "Tap a moon for a preview.",
+            hist: "History", lang: "Language", skills: "Language skills",
+            count: "{n} explainers", count1: "1 explainer", soonN: "{n} coming soon",
+            open: "Open the explainer", close: "Close", soon: "Coming soon",
+            soonTitle: "Coming soon", soonText: "More explainers for this group are on the way.",
+            planetAria: "{b}: {c}. Show its explainers.", nogl: "Your browser can’t show the 3D view. Use the buttons to open a group.",
+            footer: "Interactive explainers on the English language." },
+        fr: { title: ["Comprendre", "l’anglais"], h1: "Comprendre l’anglais",
+            lede: "Chaque planète regroupe des animations. Touchez le Soleil pour faire apparaître les planètes, puis touchez une planète et la vue s’en approche ; ses animations tournent autour comme des lunes.",
+            legendAria: "Groupes d’animations", crumbAria: "Vous êtes ici", home: "Comprendre l’anglais",
+            hint: "Touchez une planète pour voir ses animations.", hintSun: "Touchez « Comprendre l’anglais » pour voir les groupes d’animations.", sunShow: "Comprendre l’anglais : afficher les groupes d’animations", sunHide: "Comprendre l’anglais : masquer les groupes", hintOpen: "Touchez une lune pour un aperçu.",
+            hist: "Histoire", lang: "Langue", skills: "Compétences linguistiques",
+            count: "{n} animations", count1: "1 animation", soonN: "{n} bientôt",
+            open: "Ouvrir l’animation", close: "Fermer", soon: "Bientôt",
+            soonTitle: "Bientôt disponible", soonText: "D’autres animations sont en préparation pour ce groupe.",
+            planetAria: "{b} : {c}. Afficher ses animations.", nogl: "Votre navigateur ne peut pas afficher la vue 3D. Utilisez les boutons pour ouvrir un groupe.",
+            footer: "Animations interactives sur la langue anglaise." }
+    };
+    var BASE = "";
+    // One entry per explainer. "branch" decides its planet; order = order of its moons.
+    var FIGS = [
+        { n: 4, branch: "hist", url: BASE + "spread-of-english.html",
             short: { en: ["Spread of", "English"], fr: ["Diffusion", "de l’anglais"] },
             title: { en: "Where English came from, and how it spread", fr: "D’où vient l’anglais, et comment il s’est répandu" },
             per: { en: "450 to today", fr: "De 450 à aujourd’hui" },
             sum: { en: "Over the years, the English language has spread over the world. The - now debated - Kachru’s three circles shows this.",
                 fr: "Au fil des années, l’anglais s’est répandu dans le monde entier. Les trois cercles de Kachru, aujourd’hui débattus, le montrent." } },
-        { n: 5, branch: "hist", url: "french-in-english.html",
+        { n: 5, branch: "hist", url: BASE + "french-in-english.html",
             short: { en: ["French in", "English"], fr: ["Le français", "en anglais"] },
             title: { en: "How French moved into English", fr: "Comment le français est entré dans l’anglais" },
             per: { en: "1066 to 1900", fr: "De 1066 à 1900" },
             sum: { en: "The English language is a mix of Anglo-Saxon, Latin and French. Let’s have a look at the latter’s influence.",
                 fr: "L’anglais est un mélange d’anglo-saxon, de latin et de français. Penchons-nous sur l’influence de ce dernier." } },
-        { n: 2, branch: "hist", url: "british-american-english.html",
+        { n: 2, branch: "hist", url: BASE + "british-american-english.html",
             short: { en: ["UK vs US", "English"], fr: ["Anglais", "UK / US"] },
             title: { en: "Why British and American English differ", fr: "Pourquoi l’anglais britannique et l’anglais américain sont si différents" },
             per: { en: "1600 to 2000", fr: "De 1600 à 2000" },
             sum: { en: "Although they have the same root, UK and US English have changed over time to become very different. Here’s a few examples.",
                 fr: "Bien qu’ils aient la même racine, l’anglais britannique et l’anglais américain ont évolué au fil du temps jusqu’à devenir très différents. En voici quelques exemples." } },
-        { n: 1, branch: "lang", url: "great-vowel-shift.html",
-            short: { en: ["Great Vowel", "Shift"], fr: ["Changement", "vocalique"] },
-            title: { en: "The Great Vowel Shift", fr: "Le Grand Changement vocalique" },
-            per: { en: "1400 to modern", fr: "De 1400 à aujourd’hui" },
-            sum: { en: "English is a difficult language to pronounce, partly because of the Great Vowel Shift. Here’s a short explainer of some contributing elements.",
-                fr: "L’anglais est une langue difficile à prononcer, en partie à cause du Grand Changement vocalique. Voici une courte explication de quelques facteurs qui y ont contribué." } },
-        { n: 3, branch: "lang", url: "thou-to-you.html",
-            short: { en: ["Thou", "to you"], fr: ["De thou", "à you"] },
-            title: { en: "From thou to you", fr: "De thou à you" },
-            per: { en: "1200 to 1800", fr: "De 1200 à 1800" },
-            sum: { en: "Today, Shakespeare’s plays remain very popular. They are all marked by the use of “thee” and “thou”; but why do we not use them today?",
-                fr: "Aujourd’hui, les pièces de Shakespeare restent très populaires. Elles sont toutes marquées par l’emploi de « thee » et « thou » ; mais pourquoi ne les utilise-t-on plus aujourd’hui ?" } },
-        { n: 6, branch: "lang", url: "silent-consonants.html",
-            short: { en: ["Silent", "consonants"], fr: ["Consonnes", "muettes"] },
-            title: { en: "Silent consonants", fr: "Les consonnes muettes" },
-            per: { en: "1200 to today", fr: "De 1200 à aujourd’hui" },
-            sum: { en: "Written but not spoken, silent consonants can be a headache for English learners. Let’s have a look at some and why they changed.",
-                fr: "Écrites mais pas prononcées, les consonnes muettes peuvent être un vrai casse-tête pour les apprenants d’anglais. Découvrons-en quelques-unes et pourquoi elles ont changé." } },
-        { n: 7, branch: "hist", url: "english-around-the-world.html",
+        { n: 7, branch: "hist", url: BASE + "english-around-the-world.html",
             short: { en: ["English around", "the world"], fr: ["L’anglais", "dans le monde"] },
             title: { en: "English around the world", fr: "L’anglais dans le monde" },
             per: { en: "450 to today", fr: "De 450 à aujourd’hui" },
             sum: { en: "Turn the globe and scroll through time to see when English reached each country, and how many people speak it today. Tap a country for its facts and figures.",
                 fr: "Faites tourner le globe et avancez dans le temps pour voir quand l’anglais est arrivé dans chaque pays, et combien de personnes le parlent aujourd’hui. Touchez un pays pour voir ses chiffres." } },
-        { n: 8, branch: "hist", url: "words-that-travelled.html",
+        { n: 8, branch: "hist", url: BASE + "words-that-travelled.html",
             short: { en: ["Words that", "travelled"], fr: ["Les mots", "voyageurs"] },
             title: { en: "Words that travelled", fr: "Les mots voyageurs" },
             per: { en: "1100 to today", fr: "De 1100 à aujourd’hui" },
             sum: { en: "Coffee, robot, kangaroo: English has borrowed words from all over the world, in aviation and space too. Let’s follow them on their journey.",
                 fr: "Coffee, robot, kangaroo : l’anglais a emprunté des mots au monde entier, en aviation et dans l’espace aussi. Suivons-les dans leur voyage." } },
-        { n: 9, branch: "skills", url: "rule-of-three.html",
+        { n: 1, branch: "lang", url: BASE + "great-vowel-shift.html",
+            short: { en: ["Great Vowel", "Shift"], fr: ["Changement", "vocalique"] },
+            title: { en: "The Great Vowel Shift", fr: "Le Grand Changement vocalique" },
+            per: { en: "1400 to modern", fr: "De 1400 à aujourd’hui" },
+            sum: { en: "English is a difficult language to pronounce, partly because of the Great Vowel Shift. Here’s a short explainer of some contributing elements.",
+                fr: "L’anglais est une langue difficile à prononcer, en partie à cause du Grand Changement vocalique. Voici une courte explication de quelques facteurs qui y ont contribué." } },
+        { n: 3, branch: "lang", url: BASE + "thou-to-you.html",
+            short: { en: ["Thou", "to you"], fr: ["De thou", "à you"] },
+            title: { en: "From thou to you", fr: "De thou à you" },
+            per: { en: "1200 to 1800", fr: "De 1200 à 1800" },
+            sum: { en: "Today, Shakespeare’s plays remain very popular. They are all marked by the use of “thee” and “thou”; but why do we not use them today?",
+                fr: "Aujourd’hui, les pièces de Shakespeare restent très populaires. Elles sont toutes marquées par l’emploi de « thee » et « thou » ; mais pourquoi ne les utilise-t-on plus aujourd’hui ?" } },
+        { n: 6, branch: "lang", url: BASE + "silent-consonants.html",
+            short: { en: ["Silent", "consonants"], fr: ["Consonnes", "muettes"] },
+            title: { en: "Silent consonants", fr: "Les consonnes muettes" },
+            per: { en: "1200 to today", fr: "De 1200 à aujourd’hui" },
+            sum: { en: "Written but not spoken, silent consonants can be a headache for English learners. Let’s have a look at some and why they changed.",
+                fr: "Écrites mais pas prononcées, les consonnes muettes peuvent être un vrai casse-tête pour les apprenants d’anglais. Découvrons-en quelques-unes et pourquoi elles ont changé." } },
+        { n: 9, branch: "skills", url: BASE + "rule-of-three.html",
             short: { en: ["Rule of", "Three"], fr: ["La règle", "de trois"] },
             title: { en: "The Rule of Three in debating", fr: "La règle de trois dans le débat" },
             per: { en: "Debating skills", fr: "Techniques de débat" },
             sum: { en: "Why do good speakers always seem to have three reasons? Let’s have a look at one of the oldest tricks in debating.",
                 fr: "Pourquoi les bons orateurs semblent-ils toujours avoir trois raisons ? Découvrons l’une des plus vieilles astuces du débat." } }
     ];
-    var BR = {
-        hist: { col: "var(--c-hist)", pts: [[490, 330], [420, 370], [345, 425], [275, 545], [220, 675], [185, 810], [165, 945]], label: [100, 1060], anchor: "start" },
-        lang: { col: "var(--c-lang)", pts: [[500, 335], [495, 400], [500, 450], [515, 590], [500, 730]], label: [500, 845] },
-        skills: { col: "var(--c-skills)", pts: [[510, 330], [580, 370], [640, 430], [705, 560], [775, 700]], label: [870, 845], anchor: "end" }
-    };
-    // bubbles sit on the branch points from the third one on; a branch holds as many bubbles as it has points left
-    var KEYS = ["hist", "lang", "skills"], SLOTS = 3;
+    // Planets. Orbits are not fixed: the branch with the most explainers gets the outer orbit
+    // (more moons need more room). On a tie, the earlier branch in this list stays further in.
+    var BRANCHES = ["skills", "lang", "hist"];
+    var MIN_MOONS = 3; // a branch shows at least this many moons ("Coming soon" fills the gaps)
+    var START = { hist: 62, lang: -40, skills: 212 }; // starting angles in degrees
+    /* ---------- state ---------- */
     var lang = "en";
     try {
-        var l = localStorage.getItem("ell-lang");
-        if (l === "en" || l === "fr")
-            lang = l;
+        var s = localStorage.getItem("ell-lang");
+        if (s === "en" || s === "fr")
+            lang = s;
     }
     catch (e) { }
-    function T(k) { var v = S[lang][k]; return v === undefined ? S.en[k] : v; }
-    function TN(k) { return [].concat(T(k)).join(" "); }
-    function byN(n) { for (var i = 0; i < XFIGS.length; i++)
-        if (XFIGS[i].n === n)
-            return XFIGS[i]; return null; }
-    var selected = null;
-    var svg = document.getElementById("xtree"), pv = document.getElementById("xpreview"), NS = "http://www.w3.org/2000/svg";
-    function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a)
-        e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
-    function smooth(p) {
-        var d = "M" + p[0][0] + "," + p[0][1];
-        for (var i = 0; i < p.length - 1; i++) {
-            var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
-            d += "C" + (b[0] + (c[0] - a[0]) / 6) + "," + (b[1] + (c[1] - a[1]) / 6) + " " + (c[0] - (e[0] - b[0]) / 6) + "," + (c[1] - (e[1] - b[1]) / 6) + " " + c[0] + "," + c[1];
+    var T = function (k, v) { var _a, _b; var s = (_b = (_a = STR[lang][k]) !== null && _a !== void 0 ? _a : STR.en[k]) !== null && _b !== void 0 ? _b : k; if (v && typeof s === "string")
+        for (var x in v)
+            s = s.replace("{" + x + "}", v[x]); return s; };
+    var reduce = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    var $ = function (id) { return document.getElementById("xs-" + id); };
+    var stage = $("stage"), ov = $("ov"), ringSvg = $("ring"), sunT = $("sunT"), card = $("card"), crumb = $("crumb"), hint = $("hint");
+    var root = document.getElementById("xsolar");
+    var cssv = function (n) { return getComputedStyle(root).getPropertyValue(n).trim(); };
+    var planets = BRANCHES.map(function (k, i) { return ({ k: k, i: i, figs: FIGS.filter(function (f) { return f.branch === k; }) }); })
+        .sort(function (a, b) { return a.figs.length - b.figs.length || a.i - b.i; })
+        .map(function (p, slot) { var _a; return Object.assign(p, { slot: slot, r: 2.45 + slot * 1.0, size: Math.min(.52, .28 + .04 * p.figs.length), a: ((_a = START[p.k]) !== null && _a !== void 0 ? _a : slot * 120) * Math.PI / 180 }); });
+    var legendOrder = planets.slice().reverse();
+    var dep = 0, depT = 0; // 0 = only the Sun, 1 = planets out on their orbits
+    var open = null, sel = null, hover = 0, lastFocus = null, moonsShown = false, moonTimer = 0;
+    /* ---------- three.js ---------- */
+    var gl = true, renderer, scene, cam, sun, glow, shade, stars, orbitLines = {}, light;
+    var FOV = 30, EL = 88 * Math.PI / 180, SUN_R = 1.3;
+    try {
+        if (!window.THREE)
+            throw 0;
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+    }
+    catch (e) {
+        gl = false;
+    }
+    if (gl) {
+        renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        stage.prepend(renderer.domElement);
+        renderer.domElement.setAttribute("aria-hidden", "true");
+        scene = new THREE.Scene();
+        cam = new THREE.PerspectiveCamera(FOV, 1, .1, 200);
+        scene.add(new THREE.AmbientLight(0xffffff, 2));
+        light = new THREE.PointLight(0xffffff, 14, 0, 1.6);
+        scene.add(light);
+        var radial = function (stops) { var c = document.createElement("canvas"); c.width = c.height = 256; var g = c.getContext("2d"); var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(function (s) { return gr.addColorStop(s[0], s[1]); }); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+        sun = new THREE.Mesh(new THREE.SphereGeometry(SUN_R, 96, 64), new THREE.MeshBasicMaterial({ color: 0x49B190 }));
+        scene.add(sun);
+        glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(73,177,144,.55)"], [.45, "rgba(73,177,144,.22)"], [1, "rgba(73,177,144,0)"]]), transparent: true, depthWrite: false }));
+        glow.scale.set(SUN_R * 5.2, SUN_R * 5.2, 1);
+        scene.add(glow);
+        shade = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, "rgba(255,255,255,0)"], [.55, "rgba(20,90,70,0)"], [.98, "rgba(20,80,60,.38)"], [1, "rgba(20,80,60,0)"]]), transparent: true, depthWrite: false }));
+        shade.scale.set(SUN_R * 2.02, SUN_R * 2.02, 1);
+        scene.add(shade);
+        {
+            var g = new THREE.BufferGeometry(), a = [];
+            for (var i = 0; i < 500; i++) {
+                var r = 6 + Math.random() * 16, t = Math.random() * 6.283;
+                a.push(r * Math.cos(t), -3 - Math.random() * 3, r * Math.sin(t));
+            }
+            g.setAttribute("position", new THREE.Float32BufferAttribute(a, 3));
+            stars = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9fb8ae, size: .04, transparent: true, opacity: .7 }));
+            scene.add(stars);
         }
-        return d;
-    }
-    function grow(path, delay) { var L = path.getTotalLength(); path.style.setProperty("--len", L); path.style.animationDelay = delay + "s"; path.setAttribute("class", path.getAttribute("class") + " grow"); }
-    function build() {
-        grow(el("path", { "class": "trunk", d: smooth([[500, 100], [515, 170], [488, 250], [500, 335]]) }), 0);
-        KEYS.forEach(function (key) {
-            var b = BR[key], tail = b.pts[b.pts.length - 1], dx = key === "lang" ? 0 : key === "hist" ? -15 : 15;
-            grow(el("path", { "class": "branch", stroke: b.col, d: smooth(b.pts.concat([[tail[0] + dx, tail[1] + 70]])) }), .8);
-            var lab = el("text", { "class": "cat", x: b.label[0], y: b.label[1], fill: b.col });
-            if (b.anchor)
-                lab.style.textAnchor = b.anchor;
-            lab.setAttribute("data-k", key);
-        });
-        var i = 0;
-        KEYS.forEach(function (key) {
-            var b = BR[key], list = XFIGS.filter(function (f) { return f.branch === key; }), n = Math.min(b.pts.length - 2, Math.max(SLOTS, list.length));
-            for (var s = 0; s < n; s++) {
-                (function (f, p) {
-                    var pos = el("g", { transform: "translate(" + p[0] + "," + p[1] + ")" });
-                    var g = el("g", { "class": "bub" + (f ? "" : " soon") }, pos);
-                    g.style.animationDelay = (1.4 + (i++) * .12) + "s";
-                    el("circle", { "class": "b", r: 62, stroke: b.col }, g);
-                    if (f) {
-                        g.setAttribute("tabindex", "0");
-                        g.setAttribute("role", "button");
-                        g.setAttribute("data-n", f.n);
-                        el("text", { "class": "nm" }, g);
-                        el("text", { "class": "nm" }, g);
-                        g.addEventListener("click", function () { select(f.n, g); });
-                        g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            select(f.n, g);
-                        } });
-                    }
-                    else {
-                        el("text", { "class": "nm" }, g);
-                        g.setAttribute("data-br", key);
-                        var id = "soon:" + key + s;
-                        g.addEventListener("click", function () { select(id, g); });
-                    }
-                })(list[s], b.pts[2 + s]);
+        try {
+            for (var planets_1 = __values(planets), planets_1_1 = planets_1.next(); !planets_1_1.done; planets_1_1 = planets_1.next()) {
+                var p = planets_1_1.value;
+                var pts = [];
+                for (var i = 0; i <= 256; i++) {
+                    var t = i / 256 * Math.PI * 2;
+                    pts.push(new THREE.Vector3(p.r * Math.cos(t), 0, p.r * Math.sin(t)));
+                }
+                var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ transparent: true }));
+                scene.add(line);
+                orbitLines[p.k] = line;
+                p.mesh = new THREE.Mesh(new THREE.SphereGeometry(p.size, 64, 48), new THREE.MeshStandardMaterial({ roughness: .75, metalness: 0, transparent: true }));
+                scene.add(p.mesh);
             }
-        });
-    }
-    function labels() {
-        Array.prototype.forEach.call(svg.querySelectorAll(".cat"), function (t) {
-            t.textContent = "";
-            [].concat(T(t.getAttribute("data-k"))).forEach(function (line, i) { el("tspan", { x: t.getAttribute("x"), dy: i ? "1.2em" : "0" }, t).textContent = line; });
-        });
-        Array.prototype.forEach.call(svg.querySelectorAll(".bub"), function (g) {
-            var ts = g.querySelectorAll("text"), cls = g.getAttribute("class");
-            if (cls.indexOf("soon") >= 0) {
-                ts[0].textContent = T("soon");
-                return;
+        }
+        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        finally {
+            try {
+                if (planets_1_1 && !planets_1_1.done && (_a = planets_1.return)) _a.call(planets_1);
             }
-            var f = byN(+g.getAttribute("data-n"));
-            ts[0].textContent = f.short[lang][0];
-            ts[1].textContent = f.short[lang][1];
-            g.setAttribute("aria-label", f.title[lang]);
-            g.setAttribute("class", "bub" + (selected === f.n ? " sel" : ""));
-        });
+            finally { if (e_1) throw e_1.error; }
+        }
     }
-    var wrap = document.getElementById("xwrap"), anchor = null;
-    function preview() {
-        if (selected === null) {
-            pv.hidden = true;
-            pv.innerHTML = "";
+    else {
+        root.classList.add("xs-flat");
+        stage.style.height = "auto";
+        stage.style.minHeight = "0";
+        root.querySelector(".xs-side").style.display = "none";
+        var d = document.createElement("div");
+        d.className = "xs-nogl";
+        stage.innerHTML = "";
+        stage.appendChild(d);
+        window.__xsFlat = d;
+    }
+    if (!gl) { // no 3D (old browsers): a plain list of the groups and their explainers
+        var flat_1 = function () { window.__xsFlat.innerHTML = legendOrder.map(function (p) { return "<h3 style=\"color:".concat(cssv("--c-" + p.k), "\">").concat(T(p.k), "</h3>") + p.figs.map(function (f) { return "<a href=\"".concat(f.url, "\">").concat(f.title[lang], "</a>"); }).join(""); }).join(""); };
+        hint.style.display = "none";
+        crumb.style.display = "none";
+        flat_1();
+        document.querySelectorAll("[data-lang]").forEach(function (b) { return b.addEventListener("click", function () { lang = b.dataset.lang; flat_1(); }); });
+        return;
+    }
+    var _loop_1 = function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pl";
+        b.innerHTML = '<span class="hit"></span><span class="lab"></span>';
+        b.addEventListener("click", function (e) { e.stopPropagation(); openPlanet(p.k); });
+        b.addEventListener("pointerenter", function () { return hover++; });
+        b.addEventListener("pointerleave", function () { return hover = Math.max(0, hover - 1); });
+        ov.appendChild(b);
+        p.btn = b;
+        var ol = document.createElement("div");
+        ol.className = "olab";
+        ol.setAttribute("aria-hidden", "true");
+        ov.appendChild(ol);
+        p.olab = ol;
+        p.moons = [];
+        var n = Math.max(MIN_MOONS, p.figs.length);
+        var _loop_3 = function (i) {
+            var f = p.figs[i] || null, m = document.createElement("button");
+            m.type = "button";
+            m.className = "moon" + (f ? "" : " soon");
+            m.tabIndex = -1;
+            if (f)
+                m.addEventListener("click", function (e) { e.stopPropagation(); select(f.n); });
+            else {
+                m.setAttribute("aria-disabled", "true");
+                m.addEventListener("click", function (e) { e.stopPropagation(); select("soon"); });
+            }
+            ov.appendChild(m);
+            p.moons.push({ el: m, f: f });
+        };
+        for (var i = 0; i < n; i++) {
+            _loop_3(i);
+        }
+    };
+    try {
+        /* ---------- overlay elements ---------- */
+        for (var planets_2 = __values(planets), planets_2_1 = planets_2.next(); !planets_2_1.done; planets_2_1 = planets_2.next()) {
+            var p = planets_2_1.value;
+            _loop_1(p);
+        }
+    }
+    catch (e_2_1) { e_2 = { error: e_2_1 }; }
+    finally {
+        try {
+            if (planets_2_1 && !planets_2_1.done && (_b = planets_2.return)) _b.call(planets_2);
+        }
+        finally { if (e_2) throw e_2.error; }
+    }
+    var legend = $("legend");
+    var _loop_2 = function (p) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lg";
+        b.dataset.k = p.k;
+        b.innerHTML = '<span class="dot"></span><span class="t"><span class="n"></span><span class="c"></span></span>';
+        b.addEventListener("click", function () { if (open === p.k)
+            closeAll();
+        else
+            openPlanet(p.k); });
+        legend.appendChild(b);
+        p.lg = b;
+    };
+    try {
+        for (var legendOrder_1 = __values(legendOrder), legendOrder_1_1 = legendOrder_1.next(); !legendOrder_1_1.done; legendOrder_1_1 = legendOrder_1.next()) {
+            var p = legendOrder_1_1.value;
+            _loop_2(p);
+        }
+    }
+    catch (e_3_1) { e_3 = { error: e_3_1 }; }
+    finally {
+        try {
+            if (legendOrder_1_1 && !legendOrder_1_1.done && (_c = legendOrder_1.return)) _c.call(legendOrder_1);
+        }
+        finally { if (e_3) throw e_3.error; }
+    }
+    /* ---------- camera ---------- */
+    var W = 1, H = 1, fitD = 20, cur = { x: 0, z: 0, d: 20 }, goal = { x: 0, z: 0, d: 20 }, phone = false;
+    var world = function (p) { var _a; var e = (_a = p.e) !== null && _a !== void 0 ? _a : 1, r = p.r * e, a = p.a - (1 - e) * 1.4; return new THREE.Vector3(r * Math.cos(a), 0, r * Math.sin(a)); };
+    var worldFull = function (p) { return new THREE.Vector3(p.r * Math.cos(p.a), 0, p.r * Math.sin(p.a)); };
+    var ease = function (t) { return 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3); };
+    var sunD = 10;
+    function placeCam(x, z, d) { cam.position.set(x, d * Math.sin(EL), z + d * Math.cos(EL)); cam.lookAt(x, 0, z); cam.updateMatrixWorld(); }
+    var sideW = 0;
+    var upp = function (d) { return 2 * d * Math.tan(FOV * Math.PI / 360) / H; }; // world units per pixel at distance d
+    function computeFit() {
+        var R = planets[planets.length - 1].r + planets[planets.length - 1].size + .9; // room for the outer planet's label
+        var half = Math.tan(FOV * Math.PI / 360), asp = (W - sideW) / H;
+        var need = R / Math.min(half * .92, half * asp * .92);
+        fitD = need + 0.4;
+        sunD = SUN_R * H / (2 * half * Math.min(W - sideW, H) * .2); // Sun alone: about 40% of the free space
+    }
+    function resize() {
+        var r = stage.getBoundingClientRect();
+        W = Math.max(1, r.width);
+        H = Math.max(1, r.height);
+        phone = W < 600;
+        sideW = window.innerWidth >= 900 ? root.querySelector(".xs-side").getBoundingClientRect().width : 0;
+        crumb.style.left = sideW ? (sideW + 12) + "px" : "";
+        if (!gl)
             return;
-        }
-        var x = '<button type="button" class="x" id="xpvClose" aria-label="' + T("close") + '" title="' + T("close") + '">\u00d7</button><span class="arrow" aria-hidden="true"></span>';
-        if (String(selected).indexOf("soon") === 0) {
-            var sb = BR[anchor.getAttribute("data-br")];
-            pv.style.borderTopColor = sb.col;
-            pv.innerHTML = x + '<div class="meta" style="color:' + sb.col + '">' + TN(anchor.getAttribute("data-br")) + '</div><h3>' + T("soonTitle") + '</h3><p style="margin:0">' + T("soonText") + '</p>';
+        renderer.setSize(W, H, false);
+        cam.aspect = W / H;
+        cam.updateProjectionMatrix();
+        computeFit();
+        setGoal(true);
+    }
+    function zoomDist(p) { var prTarget = phone ? 34 : 46; return p.size * H / (2 * Math.tan(FOV * Math.PI / 360) * prTarget); }
+    function setGoal() {
+        if (!gl)
+            return;
+        if (open) {
+            var p = planets.find(function (q) { return q.k === open; }), w = worldFull(p), d = zoomDist(p);
+            var z = w.z;
+            if (phone && sel !== null)
+                z += upp(d) * H * .2; // planet moves up, above the bottom sheet
+            var cardW = (sideW && sel !== null) ? card.getBoundingClientRect().width + 40 : 0;
+            goal.x = w.x - upp(d) * (sideW - cardW) / 2; // centre it in the free space between panel and card
+            goal.z = z;
+            goal.d = d;
         }
         else {
-            var f = byN(selected), b = BR[f.branch];
-            pv.style.borderTopColor = b.col;
-            pv.innerHTML = x + '<div class="meta" style="color:' + b.col + '">' + TN(f.branch) + '</div><h3>' + f.title[lang] + '</h3><div class="per">' + f.per[lang] + '</div><p>' + f.sum[lang] + '</p>' +
-                '<a class="btn" href="' + f.url + '">' + T("open") + ' \u2192</a>';
+            goal.d = depT ? fitD : sunD;
+            goal.x = -upp(goal.d) * sideW / 2;
+            goal.z = 0;
         }
-        pv.hidden = false;
-        document.getElementById("xpvClose").addEventListener("click", close);
-        place();
-    }
-    /* card above the tapped bubble (below if no room), arrow pointing at the bubble */
-    function place() {
-        if (selected === null || !anchor)
-            return;
-        var wr = wrap.getBoundingClientRect(), r = anchor.querySelector("circle").getBoundingClientRect();
-        var pw = pv.offsetWidth, ph = pv.offsetHeight, cx = r.left + r.width / 2 - wr.left;
-        var left = Math.max(0, Math.min(wr.width - pw, cx - pw / 2)), top = r.top - wr.top - ph - 14, below = false;
-        if (top < 0) {
-            top = r.bottom - wr.top + 14;
-            below = true;
+        if (reduce.matches) {
+            cur.x = goal.x;
+            cur.z = goal.z;
+            cur.d = goal.d;
         }
-        pv.style.left = left + "px";
-        pv.style.top = top + "px";
-        pv.className = "preview" + (below ? " below" : "");
-        var ar = pv.querySelector(".arrow");
-        if (ar)
-            ar.style.left = Math.max(12, Math.min(pw - 28, cx - left - 8)) + "px";
     }
-    function close() { var a = anchor; selected = null; anchor = null; labels(); preview(); if (a && a.getAttribute("tabindex") && a.focus)
-        a.focus(); }
-    function select(n, g) {
-        if (selected === n) {
-            close();
+    var scr = function (v) { var p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+    var pxPer = function (v, u) { var a = scr(v), b = scr(v.clone().add(new THREE.Vector3(u, 0, 0))); return Math.hypot(b[0] - a[0], b[1] - a[1]); };
+    /* ---------- theme ---------- */
+    function applyTheme() {
+        var e_4, _a;
+        if (!gl)
             return;
-        }
-        selected = n;
-        anchor = g;
-        labels();
-        preview();
-        if (pv.scrollIntoView)
-            pv.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    function inside(node, test) { while (node && node !== document) {
-        if (test(node))
-            return true;
-        node = node.parentNode;
-    } return false; }
-    document.addEventListener("click", function (e) {
-        if (selected === null)
-            return;
-        if (inside(e.target, function (n) { return n === pv; }))
-            return;
-        if (inside(e.target, function (n) { var c = n.getAttribute && n.getAttribute("class"); return c && (" " + c + " ").indexOf(" bub ") >= 0; }))
-            return;
-        close();
-    });
-    document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc") && selected !== null)
-        close(); });
-    function rescale() {
-        var w = svg.getBoundingClientRect().width || 720, K = Math.max(1, Math.min(1.3, 0.85 * 720 / w));
-        svg.style.setProperty("--k", K);
-        Array.prototype.forEach.call(svg.querySelectorAll(".bub"), function (g) {
-            var t = g.querySelectorAll("text");
-            if (g.getAttribute("class").indexOf("soon") >= 0) {
-                t[0].setAttribute("y", 5 * K);
-                return;
+        var bg = cssv("--bg") || "#fff";
+        renderer.setClearColor(bg);
+        var dark = cssv("--stars") === "1";
+        stars.visible = dark;
+        light.intensity = dark ? 20 : 14;
+        scene.children.find(function (o) { return o.isAmbientLight; }).intensity = dark ? 1.6 : 2.1;
+        try {
+            for (var planets_3 = __values(planets), planets_3_1 = planets_3.next(); !planets_3_1.done; planets_3_1 = planets_3.next()) {
+                var p = planets_3_1.value;
+                p.col = cssv("--c-" + p.k) || "#49B190";
+                p.mesh.material.color.set(cssv("--p-" + p.k) || p.col);
             }
-            t[0].setAttribute("y", -4 * K);
-            t[1].setAttribute("y", 14 * K);
-        });
+        }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
+        finally {
+            try {
+                if (planets_3_1 && !planets_3_1.done && (_a = planets_3.return)) _a.call(planets_3);
+            }
+            finally { if (e_4) throw e_4.error; }
+        }
+        restyle();
     }
-    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
-        b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); labels(); preview(); });
-    });
-    window.addEventListener("resize", function () { rescale(); place(); });
-    build();
-    labels();
-    rescale();
-    preview();
+    function restyle() {
+        var e_5, _a;
+        var _loop_4 = function (p) {
+            var isOpen = open === p.k, dim = open && !isOpen;
+            if (gl) {
+                orbitLines[p.k].material.color.set(isOpen ? p.col : (cssv("--orbit") || "#B9CCC4"));
+                p.mesh.material.opacity = dim ? .38 : 1;
+            }
+            p.btn.classList.toggle("dim", !!dim);
+            p.btn.classList.toggle("open", isOpen);
+            p.btn.querySelector(".lab").style.color = p.col;
+            p.olab.style.color = p.col;
+            p.moons.forEach(function (m) { return m.el.style.borderColor = p.col; });
+            p.lg.style.color = p.col;
+            p.lg.querySelector(".dot").style.background = cssv("--p-" + p.k) || p.col;
+            p.lg.querySelector(".n").style.color = p.col;
+            p.lg.setAttribute("aria-pressed", String(isOpen));
+        };
+        try {
+            for (var planets_4 = __values(planets), planets_4_1 = planets_4.next(); !planets_4_1.done; planets_4_1 = planets_4.next()) {
+                var p = planets_4_1.value;
+                _loop_4(p);
+            }
+        }
+        catch (e_5_1) { e_5 = { error: e_5_1 }; }
+        finally {
+            try {
+                if (planets_4_1 && !planets_4_1.done && (_a = planets_4.return)) _a.call(planets_4);
+            }
+            finally { if (e_5) throw e_5.error; }
+        }
+        sunT.classList.toggle("dim", !!open);
+    }
+    /* ---------- text ---------- */
+    var countTxt = function (p) { var n = p.figs.length; return n === 1 ? T("count1") : T("count", { n: n }); };
+    function texts() {
+        var e_6, _a;
+        root.querySelectorAll("[data-xs]").forEach(function (e) { return e.textContent = T(e.dataset.xs); });
+        root.querySelectorAll("[data-xs-aria]").forEach(function (e) { return e.setAttribute("aria-label", T(e.dataset.xsAria)); });
+        sunT.innerHTML = T("title").join("<br>");
+        try {
+            for (var planets_5 = __values(planets), planets_5_1 = planets_5.next(); !planets_5_1.done; planets_5_1 = planets_5.next()) {
+                var p = planets_5_1.value;
+                p.btn.querySelector(".lab").innerHTML = "".concat(T(p.k), "<small>").concat(countTxt(p), "</small>");
+                p.btn.setAttribute("aria-label", T("planetAria", { b: T(p.k), c: countTxt(p) }));
+                p.btn.setAttribute("aria-expanded", String(open === p.k));
+                p.olab.innerHTML = "".concat(T(p.k), "<small>").concat(countTxt(p), "</small>");
+                p.moons.forEach(function (m) { if (m.f) {
+                    m.el.innerHTML = m.f.short[lang].join("<br>");
+                    m.el.setAttribute("aria-label", m.f.title[lang]);
+                }
+                else
+                    m.el.textContent = T("soon"); });
+                var soon = Math.max(0, MIN_MOONS - p.figs.length);
+                p.lg.querySelector(".n").textContent = T(p.k);
+                p.lg.querySelector(".c").innerHTML = countTxt(p) + (soon ? "<span class=\"sn\"> \u00B7 ".concat(T("soonN", { n: soon }), "</span>") : "");
+            }
+        }
+        catch (e_6_1) { e_6 = { error: e_6_1 }; }
+        finally {
+            try {
+                if (planets_5_1 && !planets_5_1.done && (_a = planets_5.return)) _a.call(planets_5);
+            }
+            finally { if (e_6) throw e_6.error; }
+        }
+        if (open)
+            $("crumbCur").textContent = T(open);
+        sunState();
+        renderCard();
+    }
+    /* ---------- actions ---------- */
+    function sunState() {
+        var sb = $("sunBtn");
+        sb.setAttribute("aria-expanded", String(!!depT));
+        sb.setAttribute("aria-label", depT ? T("sunHide") : T("sunShow"));
+        sb.classList.toggle("invite", !depT);
+        hint.textContent = open ? T("hintOpen") : depT ? T("hint") : T("hintSun");
+    }
+    function toggleSun() {
+        if (open) {
+            closeAll();
+            return;
+        }
+        depT = depT ? 0 : 1;
+        hover = 0;
+        setGoal();
+        sunState();
+    }
+    $("sunBtn").addEventListener("click", function (e) { e.stopPropagation(); toggleSun(); });
+    function openPlanet(k) {
+        if (open === k)
+            return;
+        if (!depT) {
+            depT = 1;
+            if (!gl)
+                dep = 1;
+        }
+        lastFocus = document.activeElement;
+        open = k;
+        sel = null;
+        card.hidden = true;
+        moonsShown = false;
+        planets.forEach(function (p) { return p.moons.forEach(function (m) { m.el.classList.remove("in", "sel"); m.el.tabIndex = -1; }); });
+        clearTimeout(moonTimer);
+        moonTimer = setTimeout(showMoons, reduce.matches ? 0 : 520);
+        crumb.hidden = false;
+        $("crumbCur").textContent = T(k);
+        setGoal();
+        restyle();
+        texts();
+    }
+    function showMoons() {
+        var p = planets.find(function (q) { return q.k === open; });
+        if (!p)
+            return;
+        moonsShown = true;
+        p.moons.forEach(function (m, i) { m.el.tabIndex = 0; setTimeout(function () { return m.el.classList.add("in"); }, reduce.matches ? 0 : i * 45); });
+        var first = p.moons[0];
+        if (first && lastFocus && lastFocus.closest && (lastFocus.closest(".lg") || lastFocus.closest(".pl")))
+            first.el.focus({ preventScroll: true });
+    }
+    function closeAll() {
+        var k = open;
+        open = null;
+        sel = null;
+        card.hidden = true;
+        clearTimeout(moonTimer);
+        moonsShown = false;
+        planets.forEach(function (p) { p.olab.classList.remove("in"); p.moons.forEach(function (m) { m.el.classList.remove("in", "sel"); m.el.tabIndex = -1; }); });
+        ringSvg.innerHTML = "";
+        crumb.hidden = true;
+        sunState();
+        setGoal();
+        restyle();
+        texts();
+        var p = planets.find(function (q) { return q.k === k; });
+        if (p)
+            (window.innerWidth < 900 ? p.btn : p.lg).focus({ preventScroll: true });
+    }
+    function select(n) {
+        sel = (sel === n) ? null : n;
+        var p = planets.find(function (q) { return q.k === open; });
+        p.moons.forEach(function (m) { return m.el.classList.toggle("sel", sel !== null && (m.f ? m.f.n === sel : false)); });
+        renderCard();
+        setGoal();
+        if (sel !== null)
+            setTimeout(function () { return card.querySelector(".x") && card.querySelector(".x").focus({ preventScroll: true }); }, 30);
+    }
+    function closeCard() {
+        var prev = sel;
+        sel = null;
+        renderCard();
+        setGoal();
+        var p = planets.find(function (q) { return q.k === open; });
+        if (p) {
+            p.moons.forEach(function (m) { return m.el.classList.remove("sel"); });
+            var m = p.moons.find(function (m) { return m.f && m.f.n === prev; }) || p.moons[0];
+            m && m.el.focus({ preventScroll: true });
+        }
+    }
+    var X = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    function renderCard() {
+        if (sel === null || !open) {
+            card.hidden = true;
+            card.innerHTML = "";
+            return;
+        }
+        var p = planets.find(function (q) { return q.k === open; }), c = p.col;
+        card.style.borderTopColor = c;
+        var head = "<span class=\"grab\" aria-hidden=\"true\"></span><button type=\"button\" class=\"x\" aria-label=\"".concat(T("close"), "\" title=\"").concat(T("close"), "\">").concat(X, "</button>");
+        if (sel === "soon")
+            card.innerHTML = head + "<div class=\"meta\" style=\"color:".concat(c, "\">").concat(T(p.k), "</div><h2 id=\"xs-cardT\">").concat(T("soonTitle"), "</h2><p style=\"margin:0\">").concat(T("soonText"), "</p>");
+        else {
+            var f = FIGS.find(function (x) { return x.n === sel; });
+            card.innerHTML = head + "<div class=\"meta\" style=\"color:".concat(c, "\">").concat(T(p.k), "</div><h2 id=\"xs-cardT\">").concat(f.title[lang], "</h2><div class=\"per\">").concat(f.per[lang], "</div><p>").concat(f.sum[lang], "</p><a class=\"xs-btn\" href=\"").concat(f.url, "\" >").concat(T("open"), " ").concat(ARR, "</a>");
+        }
+        card.hidden = false;
+        card.querySelector(".x").addEventListener("click", function (e) { e.stopPropagation(); closeCard(); });
+    }
+    $("back").addEventListener("click", function (e) { e.stopPropagation(); closeAll(); });
+    card.addEventListener("click", function (e) { return e.stopPropagation(); });
+    stage.addEventListener("click", function (e) { if (e.target.closest(".pl,.moon,.xs-crumb,.xs-card"))
+        return; if (sel !== null)
+        closeCard();
+    else if (open)
+        closeAll(); });
+    document.addEventListener("keydown", function (e) { if (e.key !== "Escape")
+        return; if (sel !== null)
+        closeCard();
+    else if (open)
+        closeAll(); });
+    // the page header has the EN/FR buttons; follow them
+    document.querySelectorAll("[data-lang]").forEach(function (b) { return b.addEventListener("click", function () { lang = b.dataset.lang; texts(); }); });
+    /* ---------- frame ---------- */
+    var last = performance.now();
+    function frame(now) {
+        var e_7, _a;
+        var dt = Math.min(.05, (now - last) / 1000);
+        last = now;
+        if (!gl)
+            return;
+        var moving = !open && !hover && !reduce.matches && !document.hidden;
+        var step = reduce.matches ? 1 : dt / 1.3;
+        dep = depT > dep ? Math.min(depT, dep + step) : Math.max(depT, dep - step);
+        try {
+            for (var planets_6 = __values(planets), planets_6_1 = planets_6.next(); !planets_6_1.done; planets_6_1 = planets_6.next()) {
+                var p = planets_6_1.value;
+                if (moving)
+                    p.a += dt * 0.12 / Math.pow(p.r, 1.5);
+                p.e = ease(dep * 1.45 - p.slot * .22); // inner planets leave the Sun first
+                p.mesh.position.copy(world(p));
+                p.mesh.scale.setScalar(Math.max(.001, .25 + .75 * p.e));
+                p.mesh.visible = p.e > .01;
+                var L = orbitLines[p.k];
+                L.scale.setScalar(Math.max(.001, p.e));
+                L.visible = p.e > .01;
+                L.material.opacity = (open && open !== p.k ? .45 : 1) * p.e;
+            }
+        }
+        catch (e_7_1) { e_7 = { error: e_7_1 }; }
+        finally {
+            try {
+                if (planets_6_1 && !planets_6_1.done && (_a = planets_6.return)) _a.call(planets_6);
+            }
+            finally { if (e_7) throw e_7.error; }
+        }
+        if (!open)
+            setGoal();
+        var k = reduce.matches ? 1 : 1 - Math.pow(.0015, dt);
+        cur.x += (goal.x - cur.x) * k;
+        cur.z += (goal.z - cur.z) * k;
+        cur.d += (goal.d - cur.d) * k;
+        placeCam(cur.x, cur.z, cur.d);
+        renderer.render(scene, cam);
+        layout();
+        requestAnimationFrame(frame);
+    }
+    function layout() {
+        var e_8, _a;
+        var o = new THREE.Vector3(), sc = scr(o), sp = pxPer(o, SUN_R);
+        sunT.style.left = sc[0] + "px";
+        sunT.style.top = sc[1] + "px";
+        sunT.style.fontSize = Math.max(9, Math.min(26, sp * .15)) + "px";
+        sunT.style.visibility = (sc[0] < -200 || sc[0] > W + 200 || sc[1] < -100 || sc[1] > H + 100) ? "hidden" : "visible";
+        var sb = $("sunBtn");
+        sb.style.left = sc[0] + "px";
+        sb.style.top = sc[1] + "px";
+        sb.style.width = sb.style.height = Math.max(64, sp * 2) + "px";
+        var ringHtml = "";
+        var _loop_5 = function (p) {
+            var w = world(p), c = scr(w), pr = pxPer(w, p.size), hit = Math.max(44, pr * 2);
+            var h = p.btn.querySelector(".hit");
+            h.style.width = hit + "px";
+            h.style.height = hit + "px";
+            p.btn.style.left = c[0] + "px";
+            p.btn.style.top = c[1] + "px";
+            p.btn.classList.toggle("hid", p.e < .85);
+            p.btn.tabIndex = p.e < .85 ? -1 : 0;
+            p.btn.style.opacity = open && open !== p.k ? "" : Math.max(0, (p.e - .85) / .15).toFixed(2);
+            { // label sits on the side of the planet away from the Sun, so it never covers the Sun or an inner orbit
+                var dx = c[0] - sc[0], dy = c[1] - sc[1];
+                var L = Math.hypot(dx, dy) || 1;
+                dx /= L;
+                dy /= L;
+                var lab = p.btn.querySelector(".lab"), g = pr + 8;
+                lab.style.left = "calc(50% + ".concat(dx * g, "px)");
+                lab.style.top = "calc(50% + ".concat(dy * g, "px)");
+                lab.style.transform = "translate(".concat(-50 + 50 * dx, "%,").concat(-50 + 50 * dy, "%)");
+                lab.style.textAlign = Math.abs(dx) < .35 ? "center" : (dx > 0 ? "left" : "right");
+            }
+            if (open === p.k && moonsShown) {
+                var n_1 = p.moons.length, mr_1 = phone ? 40 : 48;
+                var ring_1 = Math.max(pr + mr_1 + (phone ? 20 : 26), n_1 * (2 * mr_1 + 14) / (2 * Math.PI));
+                ringHtml += "<circle cx=\"".concat(c[0], "\" cy=\"").concat(c[1], "\" r=\"").concat(ring_1, "\" fill=\"none\" stroke=\"").concat(p.col, "\" stroke-width=\"1.5\" stroke-dasharray=\"4 6\" opacity=\".8\"/>");
+                p.moons.forEach(function (m, i) {
+                    var a = -Math.PI / 2 + i * 2 * Math.PI / n_1, s = m.el.style;
+                    s.left = (c[0] + ring_1 * Math.cos(a)) + "px";
+                    s.top = (c[1] + ring_1 * Math.sin(a)) + "px";
+                    s.width = s.height = mr_1 * 2 + "px";
+                    s.fontSize = (phone ? 11.5 : 13) + "px";
+                });
+                p.olab.style.left = c[0] + "px";
+                p.olab.style.top = (c[1] + pr + 8) + "px";
+            }
+        };
+        try {
+            for (var planets_7 = __values(planets), planets_7_1 = planets_7.next(); !planets_7_1.done; planets_7_1 = planets_7.next()) {
+                var p = planets_7_1.value;
+                _loop_5(p);
+            }
+        }
+        catch (e_8_1) { e_8 = { error: e_8_1 }; }
+        finally {
+            try {
+                if (planets_7_1 && !planets_7_1.done && (_a = planets_7.return)) _a.call(planets_7);
+            }
+            finally { if (e_8) throw e_8.error; }
+        }
+        if (ringSvg.dataset.h !== ringHtml) {
+            ringSvg.innerHTML = ringHtml;
+            ringSvg.dataset.h = ringHtml;
+        }
+    }
+    /* ---------- start ---------- */
+    if (window.ResizeObserver)
+        new ResizeObserver(resize).observe(stage);
+    else
+        window.addEventListener("resize", resize);
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    (mq.addEventListener ? mq.addEventListener("change", applyTheme) : mq.addListener(applyTheme));
+    texts();
+    resize();
+    applyTheme();
+    restyle();
+    if (gl) {
+        cur = { x: goal.x, z: goal.z, d: goal.d };
+        requestAnimationFrame(frame);
+    }
+    if (document.fonts)
+        document.fonts.ready.then(function () { if (gl)
+            layout(); });
 })();
 </script>
 </body>
