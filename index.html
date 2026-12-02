@@ -217,7 +217,7 @@ html{-webkit-tap-highlight-color:transparent}
 .to-pause:hover{border-color:var(--emerald)}.to-pause svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .to-pause .ic-play{display:none;fill:currentColor;stroke:none}.to-pause[aria-pressed="true"] .ic-play{display:inline}.to-pause[aria-pressed="true"] .ic-pause{display:none}
 .to-stage.still .to-moonr,.to-stage.still .to-bub::before{animation-play-state:paused}.to-stage.flying #toPlanets .to-ob{transition:width .75s,height .75s,opacity .5s}
-.comet-cv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.comet-cv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .comet-labs{position:absolute;left:0;top:0;width:0;height:0}
 .comet-lab{position:absolute;left:0;top:0;will-change:transform}
 .comet-lab{pointer-events:auto;cursor:pointer;min-height:36px}.comet-lab:hover{border-color:#B08A4A}
@@ -243,7 +243,7 @@ html{-webkit-tap-highlight-color:transparent}
 .to-hint{position:absolute;left:0;right:0;bottom:-34px;margin:0;text-align:center;font-size:.9rem;pointer-events:none}
 .to-world{position:absolute;top:0;right:0;bottom:0;left:0;transition:transform .95s cubic-bezier(.65,0,.35,1),opacity .7s ease}
 .to-world.dive{opacity:0;pointer-events:none}
-.to-stage.flying #toPlanets .to-ob{will-change:transform}
+#toPlanets .to-ob{will-change:transform}
 .to-ob[data-on="0"] .to-moonr,.to-bub:not(.on)::before{animation-play-state:paused}
 .to-stage .xsolar{position:absolute;top:0;right:0;bottom:0;left:0;margin:0;border:0;border-radius:12px;z-index:5;opacity:0;visibility:hidden;transform:scale(.35);
   transition:opacity .55s ease,transform .95s cubic-bezier(.65,0,.35,1),visibility 0s linear .95s}
@@ -1381,9 +1381,9 @@ var __values = (this && this.__values) || function(o) {
         cv.setAttribute("aria-hidden", "true");
         labs.className = "comet-labs";
         if (host === stage) {
-            $("to").insertBefore(cv, $("to").firstChild);
-            world.insertBefore(labs, world.firstChild);
-        }
+            $("to").appendChild(cv);
+            world.appendChild(labs);
+        } // on top: nothing moves underneath the globes, so phones keep their layers stable
         else {
             var ov = document.getElementById("xs-ov");
             host.insertBefore(cv, ov);
@@ -1601,7 +1601,7 @@ var __values = (this && this.__values) || function(o) {
                     return Math.hypot(b.x - o.x, b.y - o.y) < b.r * 1.15 || Math.hypot(b.x - cx, b.y - cy) < b.r;
                 });
                 o.l.style.transform = "translate(" + o.x + "px," + o.y + "px)";
-                o.l.style.opacity = near && o.L.key === "x" ? 0 : Math.min(1, o.t / .5);
+                o.l.style.opacity = near ? 0 : Math.min(1, o.t / .5); // over a globe, tool or bubble: hide the tag (comets pass behind bodies)
             }
         }
     }
@@ -1652,7 +1652,7 @@ var __values = (this && this.__values) || function(o) {
             Ly.dirty = true;
             ctx.save();
             ctx.translate(ox, oy);
-            if (key === "x") { // cut the bodies out, so comets pass behind the 3D Sun, planets and moons
+            if (M0.bodies.length) { // cut the bodies out, so comets pass behind the Sun, globes, tools and bubble (and the 3D planets)
                 var bs = M0.bodies;
                 ctx.beginPath();
                 ctx.rect(-ox, -oy, w, hgt);
