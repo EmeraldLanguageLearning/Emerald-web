@@ -178,6 +178,8 @@ html[data-theme=dark] .xsolar{--emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --
 @keyframes toglow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @keyframes topulse{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.45);opacity:0}}
 #srcCards[hidden]{display:none}
+.to-world.dive *,.to-world.dive *::before,.to-world.dive *::after,
+.xsolar[data-sleep="1"] *,.xsolar[data-sleep="1"] *::before,.xsolar[data-sleep="1"] *::after{animation-play-state:paused!important}
 /* no grey/blue square flash when a globe, tool, comet or button is tapped (focus rings stay for keyboard users) */
 html{-webkit-tap-highlight-color:transparent}
 .to button:focus:not(:focus-visible),.to a:focus:not(:focus-visible),.xsolar button:focus:not(:focus-visible){outline:none}
@@ -575,7 +577,7 @@ var __values = (this && this.__values) || function(o) {
         gl = false;
     }
     if (gl) {
-        renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+        renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1)); // 1.5 is plenty with antialiasing, and far lighter on tablets
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         stage.prepend(renderer.domElement);
         renderer.domElement.setAttribute("aria-hidden", "true");
@@ -1573,7 +1575,7 @@ var __values = (this && this.__values) || function(o) {
                 if (o.hist.length > 72)
                     o.hist.pop();
                 var sp2 = Math.hypot(o.vx, o.vy) || 1;
-                for (var q = 0; q < 2; q++) { // particles shed from the head drift out slowly and fade
+                for (var q = 0; q < 1; q++) { // particles shed from the head drift out slowly and fade
                     var spread = (Math.random() - .5) * 70, ang = Math.random() * 6.283;
                     o.parts.push({ x: o.x, y: o.y, vx: -o.vx / sp2 * 25 + Math.cos(ang) * 18 + -o.vy / sp2 * spread * .3, vy: -o.vy / sp2 * 25 + Math.sin(ang) * 18 + o.vx / sp2 * spread * .3,
                         life: 0, max: .7 + Math.random() * .9, r: .8 + Math.random() * 1.8, gold: Math.random() < .45 });
@@ -1614,18 +1616,40 @@ var __values = (this && this.__values) || function(o) {
                     Ly.ctx.setTransform(1, 0, 0, 1, 0, 0);
                     Ly.ctx.clearRect(0, 0, Ly.cv.width, Ly.cv.height);
                     Ly.dirty = false;
+                    Ly.prev = null;
                 }
                 return;
             }
-            var cv = Ly.cv, ctx = Ly.ctx, dpr = Math.min(2, window.devicePixelRatio || 1), w = M0.bw, hgt = M0.bh;
+            var cv = Ly.cv, ctx = Ly.ctx, dpr = 1, w = M0.bw, hgt = M0.bh;
+            var ox = M0.ox, oy = M0.oy;
             if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hgt * dpr)) {
                 cv.width = Math.round(w * dpr);
                 cv.height = Math.round(hgt * dpr);
+                Ly.prev = null;
             }
+            // only clear and redraw the area the comets cover (last frame's box), not the whole canvas
+            var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+            mine.forEach(function (o) {
+                var pts = o.hist.concat(o.gone ? [] : [[o.x, o.y]]);
+                pts.forEach(function (q) { if (q[0] < x0)
+                    x0 = q[0]; if (q[0] > x1)
+                    x1 = q[0]; if (q[1] < y0)
+                    y0 = q[1]; if (q[1] > y1)
+                    y1 = q[1]; });
+                o.parts.forEach(function (q) { if (q.x < x0)
+                    x0 = q.x; if (q.x > x1)
+                    x1 = q.x; if (q.y < y0)
+                    y0 = q.y; if (q.y > y1)
+                    y1 = q.y; });
+            });
+            var nb = x1 < x0 ? null : [x0 + ox - 40, y0 + oy - 40, x1 - x0 + 80, y1 - y0 + 80];
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, w, hgt);
+            if (Ly.prev)
+                ctx.clearRect(Ly.prev[0], Ly.prev[1], Ly.prev[2], Ly.prev[3]);
+            else
+                ctx.clearRect(0, 0, w, hgt);
+            Ly.prev = nb;
             Ly.dirty = true;
-            var ox = M0.ox, oy = M0.oy;
             ctx.save();
             ctx.translate(ox, oy);
             if (key === "x") { // cut the bodies out, so comets pass behind the 3D Sun, planets and moons
@@ -1646,13 +1670,14 @@ var __values = (this && this.__values) || function(o) {
                 var hs = o.hist, N = hs.length;
                 ctx.lineCap = "round";
                 ctx.lineJoin = "round";
-                for (var i = 1; i < N; i++) { // the tail is the comet's own recent path, thinning and fading behind it
-                    var f = i / N;
+                for (var i = 1; i < N; i += 6) { // the tail is the comet's own recent path, thinning and fading behind it (drawn in a few strokes)
+                    var f = (i + 3) / N, end = Math.min(N - 1, i + 6);
                     ctx.strokeStyle = f < .35 ? "rgba(91,194,161," + (.9 * (1 - f)).toFixed(3) + ")" : "rgba(196,156,86," + (.7 * (1 - f)).toFixed(3) + ")";
                     ctx.lineWidth = Math.max(.6, 6 * (1 - f));
                     ctx.beginPath();
                     ctx.moveTo(hs[i - 1][0], hs[i - 1][1]);
-                    ctx.lineTo(hs[i][0], hs[i][1]);
+                    for (var j = i; j <= end; j++)
+                        ctx.lineTo(hs[j][0], hs[j][1]);
                     ctx.stroke();
                 }
                 if (!o.gone) {
