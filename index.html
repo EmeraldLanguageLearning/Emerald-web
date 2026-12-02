@@ -172,6 +172,9 @@ html[data-theme=dark] .xsolar{--emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --
 @keyframes toglow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @keyframes topulse{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.45);opacity:0}}
 #srcCards[hidden]{display:none}
+/* no grey/blue square flash when a globe, tool, comet or button is tapped (focus rings stay for keyboard users) */
+html{-webkit-tap-highlight-color:transparent}
+.to button:focus:not(:focus-visible),.to a:focus:not(:focus-visible),.xsolar button:focus:not(:focus-visible){outline:none}
 .site-title{flex:1;margin:0;text-align:center;font:400 clamp(1rem,2.1vw,1.55rem)/1.2 var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--emerald-dark)}
 @media (max-width:520px){.site-title{font-size:.8rem;letter-spacing:.03em}}
 .hero{padding-top:26px}
