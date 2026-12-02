@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head><script src="legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<script>try {
+    if (localStorage.getItem("ell-home") === "classic")
+        location.replace("classic.html");
+}
+catch (e) { }
+</script>
 <script src="app-bridge.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -172,6 +178,9 @@ html[data-theme=dark] .xsolar{--emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --
 @keyframes toglow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 @keyframes topulse{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.45);opacity:0}}
 #srcCards[hidden]{display:none}
+/* no grey/blue square flash when a globe, tool, comet or button is tapped (focus rings stay for keyboard users) */
+html{-webkit-tap-highlight-color:transparent}
+.to button:focus:not(:focus-visible),.to a:focus:not(:focus-visible),.xsolar button:focus:not(:focus-visible){outline:none}
 .site-title{flex:1;margin:0;text-align:center;font:400 clamp(1rem,2.1vw,1.55rem)/1.2 var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--emerald-dark)}
 @media (max-width:520px){.site-title{font-size:.8rem;letter-spacing:.03em}}
 .hero{padding-top:26px}
@@ -358,7 +367,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
   </section>
   </div>
 </main>
-<footer>Emerald Language Learning<span id="trainerLink" hidden> · <a href="trainer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trainer">Trainer area</span></a></span></footer>
+<footer>Emerald Language Learning<span id="trainerLink" hidden> · <a href="trainer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trainer">Trainer area</span></a></span> · <a href="classic.html" id="siteSwitch" data-i18n="legacy">Legacy site</a></footer>
 <script>(function () {
     var STR = {
         fr: { langGroup: "Langue", title: "Outils de pratique de l'anglais", open: "Ouvrir →",
@@ -377,7 +386,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             sc_t: "Les consonnes muettes", sc_d: "Pourquoi knee, doubt et hour ont des lettres muettes, les cas à connaître, et un quiz.",
             tt_t: "Générateur de virelangues", tt_d: "Choisissez un son ou une graphie (th, ea, /iː/…) et obtenez un virelangue pour le travailler, avec sa transcription phonétique.",
             pr_t: "Prompteur", pr_d: "Faites défiler votre texte ou vos notes de présentation (Google Slides, PowerPoint) au rythme choisi, en suivant les mots surlignés.",
-            fc_t: "Cartes de vocabulaire", fc_d: "Révisez le vocabulaire de vos séances avec des cartes mémoire, ou imprimez-les en PDF.", pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct.", trainer: "Espace formateur", hdr: "Outils de pratique Emerald" },
+            fc_t: "Cartes de vocabulaire", fc_d: "Révisez le vocabulaire de vos séances avec des cartes mémoire, ou imprimez-les en PDF.", pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct.", trainer: "Espace formateur", legacy: "Ancien site", hdr: "Outils de pratique Emerald" },
         en: { langGroup: "Language", title: "English Practise Tools", open: "Open →",
             intro: "Explore our suite of practise tools.",
             ws_t: "Word Stress", ws_d: "Find the stressed syllable in each word and practise hearing it.",
@@ -394,7 +403,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             sc_t: "Silent consonants", sc_d: "Why knee, doubt and hour have silent letters, the common ones to know, and a quiz.",
             tt_t: "Tongue Twister Generator", tt_d: "Choose a sound or a spelling (th, ea, /iː/…) and get a tongue twister to practise it, with its phonetic transcription.",
             pr_t: "Prompter", pr_d: "Scroll your script or presentation notes (Google Slides, PowerPoint) at the pace you choose, following the highlighted words.",
-            fc_t: "Vocabulary Flashcards", fc_d: "Study the vocabulary from your sessions with flashcards, or print them as PDF cards.", pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio.", trainer: "Trainer area", hdr: "Emerald Practise Tools" }
+            fc_t: "Vocabulary Flashcards", fc_d: "Study the vocabulary from your sessions with flashcards, or print them as PDF cards.", pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio.", trainer: "Trainer area", legacy: "Legacy site", hdr: "Emerald Practise Tools" }
     };
     var LANG = "en";
     try {
@@ -1941,6 +1950,12 @@ var __values = (this && this.__values) || function(o) {
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     render();
 })();
+</script>
+<script>(function () { var a = document.getElementById("siteSwitch"); if (a)
+    a.addEventListener("click", function () { try {
+        localStorage.setItem("ell-home", "classic");
+    }
+    catch (e) { } }); })();
 </script>
 </body>
 </html>
