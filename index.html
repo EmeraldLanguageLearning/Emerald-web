@@ -189,9 +189,10 @@ html{-webkit-tap-highlight-color:transparent}
 #to~.install{margin:0 auto 36px}
 .to{--gA:.5;--gB:.2;--orb:#C9D9D2;--surface:#fff;margin:0 calc(50% - 50vw);padding:40px calc(50vw - 50%) 56px;overflow:hidden;overflow:clip;position:relative}
 .to-stage{position:relative;height:min(78vh,680px);min-height:540px;touch-action:manipulation}
-.to-ob{position:absolute;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;transition:left .75s cubic-bezier(.2,.8,.2,1),top .75s cubic-bezier(.2,.8,.2,1),width .75s cubic-bezier(.2,.8,.2,1),height .75s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.to-ob{position:absolute;left:0;top:0;width:0;height:0;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.to-sc{position:absolute;left:-50px;top:-50px;width:100px;height:100px;transition:transform .75s cubic-bezier(.2,.8,.2,1)}   /* drawn at radius 50, sized with scale() */
 .to-ob:focus-visible{outline:none}.to-ob:focus-visible .to-disc,.to-ob:focus-visible .to-sun{outline:3px solid var(--emerald);outline-offset:5px}
-.to-ring{position:absolute;border-radius:50%;border:1px dashed var(--orb);pointer-events:none;transition:all .75s cubic-bezier(.2,.8,.2,1)}
+.to-ring{position:absolute;border-radius:50%;border:1px dashed var(--orb);pointer-events:none;transition:opacity .6s ease}
 .to-disc{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .35s;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.25) 0,rgba(255,255,255,0) 60%),rgb(var(--c))}
 .to-disc svg{width:46%;height:46%;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;position:relative}
 .to-disc::before{content:"";position:absolute;top:-75%;right:-75%;bottom:-75%;left:-75%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(var(--c),var(--gA)) 0,rgba(var(--c),var(--gB)) 32%,rgba(var(--c),0) 64%);opacity:.6;transition:opacity .4s,transform .4s}
@@ -199,10 +200,10 @@ html{-webkit-tap-highlight-color:transparent}
 .to-ob:hover .to-disc,.to-ob.sel .to-disc{transform:scale(1.07)}.to-ob:hover .to-disc::before,.to-ob.sel .to-disc::before{opacity:1;transform:scale(1.25)}.to-ob:hover .to-disc::after,.to-ob.sel .to-disc::after{animation:topulse 2.2s ease-out infinite}
 .to-moonr{position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px;border-radius:50%;border:1px dashed rgba(var(--c),.7);animation:torot 14s linear infinite;pointer-events:none}
 .to-moonr::after{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;width:9px;height:9px;border-radius:50%;background:#B08A4A;box-shadow:0 0 10px rgba(176,138,74,.8)}.to-ob:hover .to-moonr{animation-duration:3s}
-.to-lab{position:absolute;left:50%;top:100%;margin-top:12px;transform:translateX(-50%);text-align:center;white-space:nowrap;font:700 12px/1.3 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--c));transition:opacity .4s}
+.to-lab{position:absolute;left:0;top:0;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .4s;text-align:center;white-space:nowrap;font:700 12px/1.3 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:rgb(var(--c))}
 .to-lab small{display:block;font:400 12px var(--font-body);letter-spacing:0;text-transform:none;color:var(--text)}
-.to-mlab{position:absolute;left:50%;top:100%;margin-top:8px;transform:translateX(-50%);width:150px;text-align:center;font:600 13px/1.3 var(--font-body);color:var(--text-strong)}
-.to-sun{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:700 15px/1.2 var(--font-head);letter-spacing:.09em;text-transform:uppercase;background:radial-gradient(circle at 50% 42%,#5BC2A1 0,#49B190 58%,#3A9479 100%);transition:font-size .5s}
+.to-mlab{position:absolute;left:0;top:0;transition:transform .75s cubic-bezier(.2,.8,.2,1);width:150px;text-align:center;font:600 13px/1.3 var(--font-body);color:var(--text-strong)}
+.to-sun{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:700 15px/1.2 var(--font-head);letter-spacing:.09em;text-transform:uppercase;background:radial-gradient(circle at 50% 42%,#5BC2A1 0,#49B190 58%,#3A9479 100%);transition:color .35s}
 .to-sun::before{content:"";position:absolute;top:-90%;right:-90%;bottom:-90%;left:-90%;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(73,177,144,var(--gA)) 0,rgba(73,177,144,var(--gB)) 28%,rgba(73,177,144,0) 58%);animation:tobreathe 6s ease-in-out infinite}
 .to-sun.inv::after{content:"";position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px;border-radius:50%;border:2px solid #49B190;animation:topulse 2.4s ease-out infinite}
 .to-bglow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--c),var(--gA)) 0,rgba(var(--c),var(--gB)) 30%,rgba(var(--c),0) 62%);opacity:0;transition:opacity .45s;animation:toglow 7s ease-in-out infinite}
@@ -216,7 +217,7 @@ html{-webkit-tap-highlight-color:transparent}
 .to-pause{position:absolute;right:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--emerald-dark);font:600 .85rem var(--font-body);cursor:pointer}
 .to-pause:hover{border-color:var(--emerald)}.to-pause svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .to-pause .ic-play{display:none;fill:currentColor;stroke:none}.to-pause[aria-pressed="true"] .ic-play{display:inline}.to-pause[aria-pressed="true"] .ic-pause{display:none}
-.to-stage.still .to-moonr,.to-stage.still .to-bub::before{animation-play-state:paused}.to-stage.flying #toPlanets .to-ob{transition:width .75s,height .75s,opacity .5s}
+.to-stage.still .to-moonr,.to-stage.still .to-bub::before{animation-play-state:paused}.to-stage.flying #toPlanets .to-ob{transition:opacity .5s}
 .comet-cv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .comet-labs{position:absolute;left:0;top:0;width:0;height:0}
 .comet-lab{position:absolute;left:0;top:0;will-change:transform}
@@ -328,7 +329,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
       <div class="to-ring" id="toEll" aria-hidden="true"></div>
       <div class="to-ring" id="toMring" aria-hidden="true"></div>
       <div class="to-bglow" id="toGlow" aria-hidden="true"></div>
-      <button type="button" class="to-ob" id="toSun"><span class="to-sun inv" id="toSunT"></span></button>
+      <button type="button" class="to-ob" id="toSun"><span class="to-sc"><span class="to-sun inv" id="toSunT"></span></span></button>
       <div id="toPlanets"></div>
       <div id="toMoons"></div>
       <section class="to-bub" id="toBub" role="dialog" aria-modal="false" aria-labelledby="toBT">
@@ -1196,7 +1197,7 @@ var __values = (this && this.__values) || function(o) {
         b.type = "button";
         b.className = "to-ob";
         b.style.setProperty("--c", c.rgb);
-        b.innerHTML = '<span class="to-disc">' + svg(GROUP_ICON[c.id]) + '</span><span class="to-moonr"></span><span class="to-lab"><span class="n"></span><small></small></span>';
+        b.innerHTML = '<span class="to-sc"><span class="to-disc">' + svg(GROUP_ICON[c.id]) + '</span><span class="to-moonr"></span></span><span class="to-lab"><span class="n"></span><small></small></span>';
         b.addEventListener("click", function () { pickCat(c.id); });
         b.addEventListener("mouseenter", function () { hover++; });
         b.addEventListener("mouseleave", function () { hover = Math.max(0, hover - 1); });
@@ -1209,7 +1210,7 @@ var __values = (this && this.__values) || function(o) {
             m.type = "button";
             m.className = "to-ob";
             m.style.setProperty("--c", c.rgb);
-            m.innerHTML = '<span class="to-disc">' + svg(src(k).svg) + '</span><span class="to-mlab"></span>';
+            m.innerHTML = '<span class="to-sc"><span class="to-disc">' + svg(src(k).svg) + '</span></span><span class="to-mlab"></span>';
             m.addEventListener("click", function () { mode = "tool"; tool = k; render(); $("toX").focus(); });
             moonsEl.appendChild(m);
             M[k] = m;
@@ -1255,17 +1256,13 @@ var __values = (this && this.__values) || function(o) {
     function placePlanets() {
         if (!lastG)
             return;
-        CATS.forEach(function (c, i) { var q = orbitPos(i); P[i].style.transform = "translate3d(" + (q[0] - lastG.sun[0]).toFixed(2) + "px," + (q[1] - lastG.sun[1]).toFixed(2) + "px,0)"; });
+        CATS.forEach(function (c, i) { var q = orbitPos(i); P[i].style.transform = "translate3d(" + q[0].toFixed(2) + "px," + q[1].toFixed(2) + "px,0)"; });
     }
-    function anchorPlanets() { CATS.forEach(function (c, i) { box(P[i], lastG.sun[0], lastG.sun[1], lastG.pr); }); placePlanets(); }
+    function anchorPlanets() { placePlanets(); }
     function setFlying(on) {
         clearTimeout(flyTimer);
         flyTimer = 0;
         if (!on) {
-            if (flying && lastG) { // hand back to left/top exactly where each group is, then let transitions take over
-                CATS.forEach(function (c, i) { var q = orbitPos(i); box(P[i], q[0], q[1], lastG.pr); P[i].style.transform = ""; });
-                void stage.offsetWidth;
-            }
             flying = false;
             stage.classList.remove("flying");
             return;
@@ -1404,9 +1401,12 @@ var __values = (this && this.__values) || function(o) {
             els = [document.getElementById("xs-sunBtn")].concat([].slice.call(host.querySelectorAll(".pl:not(.hid) .hit, .moon.in")));
         }
         els.forEach(function (e) {
-            if (!e || e.offsetWidth < 12 || e.style.opacity === "0")
+            if (!e || e.style.opacity === "0")
                 return;
-            var r = e.getBoundingClientRect();
+            var t = e.className.indexOf && e.className.indexOf("to-ob") > -1 ? e.firstChild : e;
+            if (!t || t.offsetWidth < 12)
+                return;
+            var r = t.getBoundingClientRect();
             out.push({ x: r.left - hr.left + r.width / 2, y: r.top - hr.top + r.height / 2, r: r.width / 2 });
         });
         return out;
@@ -1778,7 +1778,7 @@ var __values = (this && this.__values) || function(o) {
         XS.setAttribute("data-sleep", "0"); // wake the 3D view so it is ready to fade in
         setFlying(false);
         tool = null;
-        var pr = P[3].getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        var pr = P[3].firstChild.getBoundingClientRect(), sr = stage.getBoundingClientRect();
         var px = pr.left - sr.left + pr.width / 2, py = pr.top - sr.top + pr.height / 2, prr = pr.width / 2;
         mode = "und";
         cat = "und";
@@ -1821,7 +1821,18 @@ var __values = (this && this.__values) || function(o) {
         sleepTimer = setTimeout(function () { if (!undOpen)
             XS.setAttribute("data-sleep", "1"); }, 1000); // put the 3D view to sleep once it has faded
     });
-    function box(el, x, y, r) { el.style.left = (x - r) + "px"; el.style.top = (y - r) + "px"; el.style.width = el.style.height = (2 * r) + "px"; }
+    function boxRect(el, x, y, r) { el.style.left = (x - r) + "px"; el.style.top = (y - r) + "px"; el.style.width = el.style.height = (2 * r) + "px"; }
+    /* globes, tools and the Sun move and grow with transform only, so transitions run on the compositor */
+    function box(el, x, y, r) {
+        el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+        var sc = el.firstChild;
+        if (sc)
+            sc.style.transform = "scale(" + (r / 50).toFixed(4) + ")";
+        var lab = el.querySelector(".to-lab,.to-mlab");
+        if (lab)
+            lab.style.transform = "translate(-50%," + Math.round(r + (lab.className === "to-lab" ? 12 : 8)) + "px)";
+        el._r = r;
+    }
     function show(el, on) { el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? "auto" : "none"; el.tabIndex = on ? 0 : -1; el.setAttribute("data-on", on ? "1" : "0"); }
     function render() {
         var s = L(), W = stage.clientWidth, H = stage.clientHeight, ph = W < 700;
@@ -1860,7 +1871,8 @@ var __values = (this && this.__values) || function(o) {
         box(sb, sun[0], sun[1], sun[2]);
         show(sb, mode !== "und");
         st.innerHTML = s.sun;
-        st.style.fontSize = open ? "0px" : (ph ? "12px" : "15px");
+        st.style.fontSize = ((ph ? 12 : 15) * 50 / g.sun[2]).toFixed(2) + "px";
+        st.style.color = open ? "transparent" : ""; // text fades instead of resizing
         st.className = "to-sun" + (mode === "closed" ? " inv" : "");
         sb.setAttribute("aria-label", s.sunAria);
         sb.setAttribute("aria-expanded", String(mode !== "closed"));
@@ -1873,13 +1885,7 @@ var __values = (this && this.__values) || function(o) {
         var si = 0;
         CATS.forEach(function (c, i) {
             var b = P[i], x = g.sun[0], y = g.sun[1], r = 8, on = false, lab = true;
-            if (mode === "planets" && flying) {
-                x = g.sun[0];
-                y = g.sun[1];
-                r = g.pr;
-                on = true;
-            }
-            else if (mode === "planets") {
+            if (mode === "planets") {
                 var a = (g.ang[i] + rot) * Math.PI / 180;
                 x = g.sun[0] + g.ell[0] * Math.cos(a);
                 y = g.sun[1] + g.ell[1] * Math.sin(a);
@@ -1935,11 +1941,11 @@ var __values = (this && this.__values) || function(o) {
         if (mode === "planets" && flying)
             placePlanets();
         var mr = $("toMring");
-        box(mr, PL[0], PL[1], MR);
+        boxRect(mr, PL[0], PL[1], MR);
         mr.style.opacity = (open && !(ph && mode === "tool")) ? 1 : 0;
         var bub = $("toBub"), gl = $("toGlow"), C = ci >= 0 ? CATS[ci] : CATS[0];
-        box(bub, g.bub[0], g.bub[1], g.bub[2]);
-        box(gl, g.bub[0], g.bub[1], g.bub[2] * 1.9);
+        boxRect(bub, g.bub[0], g.bub[1], g.bub[2]);
+        boxRect(gl, g.bub[0], g.bub[1], g.bub[2] * 1.9);
         bub.style.setProperty("--c", C.rgb);
         gl.style.setProperty("--c", C.rgb);
         var br = g.bub[2];
