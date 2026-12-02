@@ -1642,7 +1642,7 @@ var __values = (this && this.__values) || function(o) {
                     y0 = q.y; if (q.y > y1)
                     y1 = q.y; });
             });
-            var nb = x1 < x0 ? null : [x0 + ox - 40, y0 + oy - 40, x1 - x0 + 80, y1 - y0 + 80];
+            var nb = x1 < x0 ? null : [x0 + ox - 64, y0 + oy - 64, x1 - x0 + 128, y1 - y0 + 128]; // margin wider than the biggest glow (a caught comet's head, 48 px), or its edge is left behind as arcs
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             if (Ly.prev)
                 ctx.clearRect(Ly.prev[0], Ly.prev[1], Ly.prev[2], Ly.prev[3]);
