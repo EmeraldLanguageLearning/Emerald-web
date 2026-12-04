@@ -5,24 +5,24 @@
 @font-face{font-family:'Open Sans';font-weight:600;font-display:swap;src:url(fonts/open-sans-latin-600-normal.woff2) format('woff2')}
 
 :root{
-  --accent:#3567B5; --accent-hover:#2B5698; --accent-link:#3567B5; --accent-dark:#2A4E86; --accent-soft:#6C8FC7;
-  --accent-tint:#EAF0FA; --warn:#C2571A;
-  --text-strong:#2E3138; --text:#6F7480; --bg:#FFFFFF; --bg-soft:#F6F8FB; --surface:#FFFFFF;
-  --line:#DDE2EA; --line-strong:#B9C1CD;
+  --accent:#49B190; --accent-hover:#3E9A7C; --accent-link:#457865; --accent-dark:#2F5E4E; --accent-soft:#8FCFB8;
+  --accent-tint:#E9F6F1; --warn:#C2571A;
+  --text-strong:#333333; --text:#666666; --bg:#FFFFFF; --bg-soft:#F7F7F7; --surface:#FFFFFF;
+  --line:#E2E6E4; --line-strong:#BCC8C3;
   --font-head:'Montserrat',sans-serif; --font-body:'Open Sans',sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --accent:#3F74C4; --accent-hover:#5585D0; --accent-link:#8FB4EE; --accent-dark:#A9C6F2; --accent-soft:#7FA3DA;
-  --accent-tint:#1C2740; --warn:#F08A4B;
-  --text-strong:#ECEFF4; --text:#A7AFBD; --bg:#111522; --bg-soft:#1A1F2E; --surface:#161B28;
-  --line:#2A3142; --line-strong:#455068; color-scheme:dark;
+  --accent:#3E9A7C; --accent-hover:#49B190; --accent-link:#7FD3B5; --accent-dark:#A6E2CC; --accent-soft:#6FBFA2;
+  --accent-tint:#17302A; --warn:#F08A4B;
+  --text-strong:#ECEFF4; --text:#A7AFBD; --bg:#101816; --bg-soft:#17211E; --surface:#131C19;
+  --line:#26332F; --line-strong:#3E514B; color-scheme:dark;
 }}
 :root[data-theme=dark]{
-  --accent:#3F74C4; --accent-hover:#5585D0; --accent-link:#8FB4EE; --accent-dark:#A9C6F2; --accent-soft:#7FA3DA;
-  --accent-tint:#1C2740; --warn:#F08A4B;
-  --text-strong:#ECEFF4; --text:#A7AFBD; --bg:#111522; --bg-soft:#1A1F2E; --surface:#161B28;
-  --line:#2A3142; --line-strong:#455068; color-scheme:dark;
+  --accent:#3E9A7C; --accent-hover:#49B190; --accent-link:#7FD3B5; --accent-dark:#A6E2CC; --accent-soft:#6FBFA2;
+  --accent-tint:#17302A; --warn:#F08A4B;
+  --text-strong:#ECEFF4; --text:#A7AFBD; --bg:#101816; --bg-soft:#17211E; --surface:#131C19;
+  --line:#26332F; --line-strong:#3E514B; color-scheme:dark;
 }
 
 *{box-sizing:border-box}
