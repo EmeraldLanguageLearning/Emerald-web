@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><script src="../app-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1f5e46">
+<title>Language Golf</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>.ell-home{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid #49B190;border-radius:6px;color:#457865;background:#fff;margin-right:8px;-webkit-tap-highlight-color:transparent}.ell-home:hover{background:#e9f6f1}.ell-home svg{width:18px;height:18px}@media (prefers-color-scheme:dark){.ell-home{background:transparent;color:#7fd3b5}}.topbar-right{display:flex;align-items:center}</style></head>
+<body>
+<div id="app">
+
+<!-- ================= SETUP ================= -->
+<section id="setup" class="screen active" aria-labelledby="setup-title">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>LANGUAGE GOLF</span></div>
+    <div class="topbar-right">
+      <a class="ell-home" href="../index.html" aria-label="Emerald tools – Home" title="Emerald tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a><div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </header>
+  <div class="setup-body">
+    <div class="setup-main">
+      <h1 id="setup-title" data-i18n="title">Language Golf</h1>
+      <p class="lead" data-i18n="lead">Fill the gap with a correct word. The longer the word, the harder the putt.</p>
+      <h2 class="label" data-i18n="courses">Courses</h2>
+      <div id="course-grid" class="course-grid"></div>
+    </div>
+    <aside class="setup-side">
+      <h2 class="label" data-i18n="players">Players</h2>
+      <div class="seg" id="mode-seg" role="group">
+        <button type="button" data-mode="ffa" aria-pressed="true" data-i18n="ffa">Free for all</button>
+        <button type="button" data-mode="teams" aria-pressed="false" data-i18n="teams">2 teams of 2</button>
+      </div>
+      <div class="seg" id="count-seg" role="group" aria-label="Number of players">
+        <button type="button" data-n="1" aria-pressed="false">1</button><button type="button" data-n="2" aria-pressed="true">2</button><button type="button" data-n="3" aria-pressed="false">3</button><button type="button" data-n="4" aria-pressed="false">4</button>
+      </div>
+      <div id="player-list" class="player-list"></div>
+      <h2 class="label" data-i18n="level">Level</h2>
+      <div class="seg" id="level-seg" role="group">
+        <button type="button" data-level="A2" aria-pressed="false">A2</button><button type="button" data-level="B1" aria-pressed="true">B1</button><button type="button" data-level="B2" aria-pressed="false">B2</button>
+      </div>
+      <details class="trainer">
+        <summary data-i18n="trainer">Trainer settings</summary>
+        <h3 class="label" data-i18n="answerMode">Answer mode</h3>
+        <div class="seg" id="answer-seg" role="group">
+          <button type="button" data-answer="type" aria-pressed="true" data-i18n="modeType">Type the word</button>
+          <button type="button" data-answer="speak" aria-pressed="false" data-i18n="modeSpeak">Say the sentence</button>
+        </div>
+        <p id="speech-status" class="small" aria-live="polite"></p>
+        <h3 class="label" data-i18n="sheet">Extra sentences (Google Sheet)</h3>
+        <label class="small" for="sheet-url" data-i18n="sheetHelp">Paste the link of a sheet published as CSV (File › Share › Publish to web › CSV).</label>
+        <div class="row"><input id="sheet-url" type="url" inputmode="url" placeholder="https://docs.google.com/…/pub?output=csv"><button type="button" id="sheet-load" class="btn-outline" data-i18n="load">Load</button></div>
+        <p id="sheet-status" class="small" aria-live="polite"></p>
+        <div class="row" id="judged-row"><p id="judged-status" class="small"></p><button type="button" id="judged-clear" class="btn-outline" data-i18n="clearJudged">Forget them</button></div>
+      </details>
+      <button type="button" id="tee-off" class="btn-primary big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg><span data-i18n="teeOff">Tee off</span></button>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section id="game" class="screen" aria-label="Game">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D mini golf course. Drag sideways to aim, scroll or pinch to zoom."></canvas>
+    <div class="hud-tl">
+      <div class="chip"><span class="chip-title" id="hole-title">HOLE 1</span><span class="chip-sub" id="hole-sub"></span></div>
+      <div class="chip turn" id="turn-chip"></div>
+    </div>
+    <div class="hud-tr" id="board" aria-live="polite"></div>
+    <div class="hud-bl"><div class="chip" id="cup-chip"></div></div>
+    <div class="hud-zoom" role="group" aria-label="Zoom">
+      <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div class="hud-br">
+      <button type="button" class="icon-btn" id="aim-left" aria-label="Aim left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="icon-btn" id="aim-right" aria-label="Aim right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="icon-btn" id="view-btn" aria-pressed="false" aria-label="Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
+      <button type="button" class="icon-btn" id="sound-btn" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="judge" id="judge" role="dialog" aria-labelledby="judge-title" hidden>
+      <h3 id="judge-title"></h3>
+      <p id="judge-why"></p>
+      <p id="judge-sentence" class="judge-sentence"></p>
+      <div class="row"><button type="button" class="btn-primary" id="judge-ok" data-i18n="accept">Accept</button><button type="button" class="btn-outline" id="judge-no" data-i18n="reject">Reject</button></div>
+      <p class="small" data-i18n="judgeNote">Your decision is remembered for this sentence.</p>
+    </div>
+  </div>
+
+  <div class="notebook" id="notebook">
+    <div class="nb-main">
+      <div class="nb-head">
+        <span class="rule" id="rule"></span>
+        <span class="who" id="who"></span>
+      </div>
+      <p class="sentence" id="sentence"></p>
+      <p class="hint" id="hint"></p>
+      <div class="answer-row" id="type-row">
+        <label for="answer" class="sr" data-i18n="yourWord">Your word</label>
+        <input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" data-i18n-placeholder="typeHere" placeholder="Type the missing word">
+      </div>
+      <div class="answer-row" id="speak-row" hidden>
+        <button type="button" id="mic" class="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="holdToTalk">Hold and say the sentence</span></button>
+        <span class="heard" id="heard" aria-live="polite"></span>
+      </div>
+      <div class="tiles" id="tiles" aria-hidden="true"></div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+    </div>
+    <div class="nb-side">
+      <button type="button" class="card" id="card-joker"><span class="card-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></span><span class="card-txt"><b data-i18n="cJoker">Grammar joker</b><small data-i18n="cJokerD">New rule for this shot</small></span><span class="card-left"></span></button>
+      <button type="button" class="card" id="card-words"><span class="card-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6M4 12h10M4 18h16"/></svg></span><span class="card-txt"><b data-i18n="cWords">4 words</b><small data-i18n="cWordsD">See four correct answers</small></span><span class="card-left"></span></button>
+      <button type="button" class="card" id="card-auto"><span class="card-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h3M8.5 18h3M14 18h3M19.5 18h2M8 6l4 8 4-8"/></svg></span><span class="card-txt"><b data-i18n="cAuto">Auto power</b><small data-i18n="cAutoD">Letter count to reach the cup</small></span><span class="card-left"></span></button>
+      <div class="card-help" id="card-help" aria-live="polite"></div>
+      <button type="button" class="btn-primary putt" id="putt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V3M6 4h12l-3 4 3 4H6"/></svg><span data-i18n="putt">Putt</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIALOGS ================= -->
+<div class="overlay" id="hole-done" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hd-title">
+    <h2 id="hd-title"></h2>
+    <div id="hd-table"></div>
+    <button type="button" class="btn-primary" id="hd-next"></button>
+  </div>
+</div>
+<div class="overlay" id="menu" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <button type="button" class="close" id="menu-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="menu-title" data-i18n="menu">Menu</h2>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <h3 class="label" data-i18n="answerMode">Answer mode</h3>
+    <div class="seg" id="answer-seg2" role="group">
+      <button type="button" data-answer="type" aria-pressed="true" data-i18n="modeType">Type the word</button>
+      <button type="button" data-answer="speak" aria-pressed="false" data-i18n="modeSpeak">Say the sentence</button>
+    </div>
+    <div class="howto" data-i18n-html="howto"></div>
+    <div class="row">
+      <button type="button" class="btn-outline" id="skip-hole" data-i18n="skipHole">Skip hole</button>
+      <button type="button" class="btn-outline" id="quit" data-i18n="quit">Back to setup</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/vosk.js" defer></script>
+<script src="src/engine.js"></script>
+<script src="src/workplaces.js"></script>
+<script src="src/workplaces2.js"></script>
+<script src="data/words.js"></script>
+<script src="src/content.js"></script>
+<script src="src/grammar.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/speech.js"></script>
+<script src="src/i18n.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

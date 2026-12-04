@@ -1,0 +1,132 @@
+/* Talk Deck content. Learning content stays in English. */
+window.CATS = [
+    { id: 'warm', icon: 'sun', lang: ["To be honest,…", "I'd say…", "It depends on…", "For me, the best part is…"] },
+    { id: 'opinion', icon: 'scale', lang: ["In my view,…", "I see your point, but…", "On the other hand,…", "The main argument for/against is…", "I'm not entirely convinced that…"] },
+    { id: 'explain', icon: 'cog', lang: ["Basically, it works like this:…", "First…, then…, finally…", "It's designed to…", "It consists of…", "The key component is…"] },
+    { id: 'meet', icon: 'users', lang: ["Shall we get started?", "Can I just come in here?", "Let's move on to…", "So, to sum up,…", "Who's going to take care of…?"] },
+    { id: 'call', icon: 'phone', lang: ["Can you hear me OK?", "Sorry, you broke up there.", "Could you repeat the last part?", "I'll share my screen.", "Let me just check that…"] },
+    { id: 'role', icon: 'masks', lang: ["I understand your concern.", "What if we…?", "Would you be willing to…?", "I'm afraid that won't be possible.", "Let's find a compromise."] },
+    { id: 'problem', icon: 'bulb', lang: ["The root cause seems to be…", "One option would be to…", "The risk is that…", "If we…, then…", "I'd recommend…"] },
+    { id: 'story', icon: 'book', lang: ["It all started when…", "At first,… but then…", "Suddenly,…", "In the end,…", "Looking back, I realise…"] },
+    { id: 'aero', icon: 'rocket', lang: ["The mission objective is…", "It's still at the testing stage.", "The main constraint is…", "It's expected to be launched in…", "Compared to previous systems,…"] }
+];
+/* l = CEFR level; p = prompt; f = follow-up questions (optional); a/b = roles (role-plays) */
+window.CARDS = [
+    /* Warmers */
+    { c: 'warm', l: 'B1', p: "Describe your typical working day in one minute.", f: ["What's your favourite part of the day?", "What would you change?"] },
+    { c: 'warm', l: 'B1', p: "Talk about the best holiday you've ever had.", f: ["Would you go back?", "Who were you with?"] },
+    { c: 'warm', l: 'B1', p: "What did you do last weekend? Give three details.", f: ["Was it a typical weekend for you?"] },
+    { c: 'warm', l: 'B1', p: "Describe an object on your desk and why it's there." },
+    { c: 'warm', l: 'B2', p: "If you could learn any new skill in a week, what would it be and why?", f: ["How would you use it at work?"] },
+    { c: 'warm', l: 'B2', p: "Talk about an app or tool you couldn't work without.", f: ["What would you do without it?"] },
+    { c: 'warm', l: 'B2', p: "What's something you've changed your mind about in the last few years?" },
+    { c: 'warm', l: 'B2', p: "Describe your ideal colleague in five adjectives, then explain two of them." },
+    { c: 'warm', l: 'C1', p: "What's a piece of advice you received early in your career that turned out to be wrong?" },
+    { c: 'warm', l: 'C1', p: "Describe a habit that has had a disproportionate impact on your productivity." },
+    /* Opinions & debate */
+    { c: 'opinion', l: 'B1', p: "Is working from home better than working in the office?", f: ["What about for new employees?"] },
+    { c: 'opinion', l: 'B1', p: "Should everyone learn a second language at school from the age of five?" },
+    { c: 'opinion', l: 'B1', p: "Are meetings a waste of time?", f: ["How many meetings a week is too many?"] },
+    { c: 'opinion', l: 'B2', p: "Should companies allow a four-day working week?", f: ["Which jobs would find it hardest?"] },
+    { c: 'opinion', l: 'B2', p: "Is AI more of an opportunity or a threat for engineers?", f: ["What tasks would you happily hand over?"] },
+    { c: 'opinion', l: 'B2', p: "Should short-haul flights be banned when a train alternative exists?" },
+    { c: 'opinion', l: 'B2', p: "Is space exploration worth the money while problems remain on Earth?", f: ["What benefits has it already brought?"] },
+    { c: 'opinion', l: 'C1', p: "Should space tourism be regulated, taxed, or banned outright?" },
+    { c: 'opinion', l: 'C1', p: "Does English as the global language of business disadvantage non-native speakers?", f: ["Who should adapt: native or non-native speakers?"] },
+    { c: 'opinion', l: 'C1', p: "Should private companies own infrastructure in orbit, or should it remain public?" },
+    /* Explain & describe */
+    { c: 'explain', l: 'B1', p: "Explain how to make your favourite drink, step by step." },
+    { c: 'explain', l: 'B1', p: "Describe the building where you work to someone who has never been there." },
+    { c: 'explain', l: 'B1', p: "Explain how GPS helps you find your way.", f: ["What happens when there's no signal?"] },
+    { c: 'explain', l: 'B2', p: "Explain your current project to a 12-year-old." },
+    { c: 'explain', l: 'B2', p: "Describe a process at work that you could do with your eyes closed." },
+    { c: 'explain', l: 'B2', p: "Explain how a satellite stays in orbit without falling to Earth." },
+    { c: 'explain', l: 'B2', p: "Describe a graph or chart you use often: what does it show and why does it matter?" },
+    { c: 'explain', l: 'C1', p: "Explain a technical trade-off you've had to make recently, and why you chose what you did." },
+    { c: 'explain', l: 'C1', p: "Explain your job to a journalist who knows nothing about your field, avoiding all jargon." },
+    { c: 'explain', l: 'C1', p: "Describe how a decision is made in your organisation, from idea to approval." },
+    /* Meetings */
+    { c: 'meet', l: 'B1', p: "Open a team meeting: welcome everyone, state the objective and go through the agenda." },
+    { c: 'meet', l: 'B1', p: "Give a short status update on a task: what's done, what's in progress, what's next." },
+    { c: 'meet', l: 'B2', p: "Your project is two weeks behind schedule. Announce it at the weekly meeting and propose a plan." },
+    { c: 'meet', l: 'B2', p: "Chair a 3-minute discussion: choose the venue for the team's end-of-year event.", f: ["Make sure everyone speaks once."] },
+    { c: 'meet', l: 'B2', p: "Summarise the key decisions and action points at the end of a meeting." },
+    { c: 'meet', l: 'B2', p: "A colleague keeps going off topic. Bring the meeting back on track politely." },
+    { c: 'meet', l: 'C1', p: "Present a budget cut of 15% to your team and handle their reactions." },
+    { c: 'meet', l: 'C1', p: "Run a lessons-learned session after a test campaign that didn't go as planned." },
+    { c: 'meet', l: 'C1', p: "Two departments disagree on a deadline. Facilitate a discussion that ends in a decision." },
+    /* Phone & video calls */
+    { c: 'call', l: 'B1', p: "Call a supplier to ask when your order will arrive. Leave a voicemail if they don't answer." },
+    { c: 'call', l: 'B1', p: "Start a video call: check sound and video, introduce everyone, and explain the purpose." },
+    { c: 'call', l: 'B1', p: "Take a message for a colleague who is out of the office." },
+    { c: 'call', l: 'B2', p: "The connection keeps dropping during an important call. Manage it and agree on a solution." },
+    { c: 'call', l: 'B2', p: "Reschedule a meeting with an international partner in a different time zone." },
+    { c: 'call', l: 'B2', p: "Present three slides by screen share and take one question." },
+    { c: 'call', l: 'C1', p: "Handle a call from an unhappy customer whose delivery is late and who wants compensation." },
+    { c: 'call', l: 'C1', p: "Lead a conference call where one participant dominates and another never speaks." },
+    /* Role-plays */
+    { c: 'role', l: 'B1', p: "At the airport: your luggage hasn't arrived.", a: "Passenger: explain what's missing and what you need.", b: "Airline agent: ask for details and explain the procedure." },
+    { c: 'role', l: 'B1', p: "Welcoming a visitor to your site.", a: "Host: greet, offer a drink, explain the plan for the day.", b: "Visitor: make small talk and ask questions about the site." },
+    { c: 'role', l: 'B1', p: "Booking a meeting room that is already taken.", a: "Employee: you really need the room on Thursday.", b: "Facilities manager: propose alternatives." },
+    { c: 'role', l: 'B2', p: "Negotiating a deadline extension.", a: "Engineer: you need two more weeks to finish the tests properly.", b: "Project manager: the client is pressing; you can offer one week at most." },
+    { c: 'role', l: 'B2', p: "Asking for training.", a: "Employee: convince your manager to fund a course.", b: "Manager: the budget is tight; ask for clear benefits." },
+    { c: 'role', l: 'B2', p: "Job interview for an international project.", a: "Candidate: present your experience and motivation.", b: "Interviewer: ask about teamwork, a failure, and English use." },
+    { c: 'role', l: 'B2', p: "Hotel complaint on a business trip.", a: "Guest: the room is noisy and the Wi-Fi doesn't work.", b: "Receptionist: the hotel is full; find a solution." },
+    { c: 'role', l: 'C1', p: "Supplier negotiation.", a: "Buyer: you want a 10% discount and faster delivery.", b: "Supplier: you can give one, but not both — unless the volume increases." },
+    { c: 'role', l: 'C1', p: "Giving difficult feedback.", a: "Team lead: a team member's reports are often late and incomplete.", b: "Team member: you feel overloaded and unclear on priorities." },
+    { c: 'role', l: 'C1', p: "Press briefing after a launch delay.", a: "Spokesperson: explain the delay without sharing confidential details.", b: "Journalist: push for the real reason and a new date." },
+    /* Problem-solving */
+    { c: 'problem', l: 'B1', p: "Your team has a deadline tomorrow and a key colleague is sick. What do you do?" },
+    { c: 'problem', l: 'B1', p: "The printer, the coffee machine and the Wi-Fi all stopped working at 9 am. Prioritise and act." },
+    { c: 'problem', l: 'B2', p: "Your test results don't match the simulation. List three possible causes and how to check each." },
+    { c: 'problem', l: 'B2', p: "A new tool was introduced but nobody uses it. Why might that be, and what would you do?" },
+    { c: 'problem', l: 'B2', p: "Your international team often misunderstands written instructions. Suggest three improvements." },
+    { c: 'problem', l: 'B2', p: "You have budget for only one: new software, a team-building day, or a training course. Choose and justify." },
+    { c: 'problem', l: 'C1', p: "A critical component supplier goes bankrupt six months before delivery. Outline a recovery plan." },
+    { c: 'problem', l: 'C1', p: "Your team is split across three countries and morale is low. Diagnose and propose actions." },
+    { c: 'problem', l: 'C1', p: "A small error in a document has already been sent to the client. How do you handle it?" },
+    /* Storytelling */
+    { c: 'story', l: 'B1', p: "Tell us about your first day in your current job." },
+    { c: 'story', l: 'B1', p: "Describe a time you got lost, and how you found your way." },
+    { c: 'story', l: 'B1', p: "Talk about a trip where something went wrong." },
+    { c: 'story', l: 'B2', p: "Tell the story of a mistake you made at work and what you learned from it." },
+    { c: 'story', l: 'B2', p: "Describe a moment when you had to speak English unexpectedly.", f: ["How did it go?", "What would you do differently?"] },
+    { c: 'story', l: 'B2', p: "Tell us about a person who influenced your career choice." },
+    { c: 'story', l: 'B2', p: "Describe a project you are proud of, from the beginning to the result." },
+    { c: 'story', l: 'C1', p: "Tell the story of a decision you made against the advice of others." },
+    { c: 'story', l: 'C1', p: "Describe a cultural misunderstanding you experienced and how it was resolved." },
+    /* Aerospace & tech */
+    { c: 'aero', l: 'B1', p: "Name three things satellites do for us every day and explain one of them." },
+    { c: 'aero', l: 'B1', p: "Describe a famous space mission you know about." },
+    { c: 'aero', l: 'B1', p: "Would you go to space if you could? Why or why not?" },
+    { c: 'aero', l: 'B2', p: "Explain how Earth observation data can help with climate change or natural disasters." },
+    { c: 'aero', l: 'B2', p: "Space debris is growing. Explain the problem and suggest one solution." },
+    { c: 'aero', l: 'B2', p: "Compare air travel today with air travel 30 years ago." },
+    { c: 'aero', l: 'B2', p: "What will air traffic control look like in 2050?", f: ["What role will automation play?"] },
+    { c: 'aero', l: 'B2', p: "Present the main phases of a satellite's life, from design to end of life." },
+    { c: 'aero', l: 'C1', p: "Argue for or against a permanent human base on the Moon in the next twenty years." },
+    { c: 'aero', l: 'C1', p: "How should Europe position itself in the new space race?" },
+    { c: 'aero', l: 'C1', p: "Explain the challenges of international cooperation on a large space programme." }
+];
+/* Just a Minute topics */
+window.JAM = [
+    "Coffee", "Airports", "My hometown", "Rain", "Mobile phones", "Breakfast", "Holidays", "Satellites", "The Moon",
+    "Trains", "Meetings", "Emails", "Football", "Cooking", "Music I love", "Weekends", "The future", "Robots", "Shopping",
+    "Time management", "Cats", "Mountains", "The sea", "Birthdays", "Books", "Cinema", "Social media", "Neighbours",
+    "Rockets", "Weather forecasts", "Passwords", "Clocks", "Gardens", "Hotels", "Bicycles", "Maps", "Chocolate",
+    "Learning English", "Pilots", "The office", "Recycling", "Superpowers", "Sleep", "Photography", "Traffic jams",
+    "Stars", "Uniforms", "Games", "Bread", "Deadlines"
+];
+/* Phrase bank by function */
+window.PHRASES = [
+    { id: 'opinion', items: ["In my opinion,…", "As I see it,…", "I strongly believe that…", "From my point of view,…", "I tend to think that…", "If you ask me,…"] },
+    { id: 'agree', items: ["I couldn't agree more.", "That's a good point.", "Exactly.", "I'm with you on that.", "That's exactly what I was thinking.", "Fair enough."] },
+    { id: 'disagree', items: ["I see what you mean, but…", "I'm not sure I agree.", "I take your point, however…", "That's not quite how I see it.", "With respect, I think…", "I'm afraid I disagree."] },
+    { id: 'clarify', items: ["Sorry, could you say that again?", "What exactly do you mean by…?", "Could you give me an example?", "So, if I understand correctly,…", "Let me rephrase that.", "Just to clarify,…"] },
+    { id: 'interrupt', items: ["Sorry to interrupt, but…", "Can I just add something?", "If I could just come in here…", "Before we move on,…", "Hold on a second,…", "Can I finish my point?"] },
+    { id: 'time', items: ["That's a good question.", "Let me think about that for a moment.", "How can I put this?", "Well, the thing is,…", "I've never really thought about it, but…", "Give me a second…"] },
+    { id: 'suggest', items: ["Why don't we…?", "How about…?", "We could always…", "It might be worth…", "I'd suggest that we…", "What if we tried…?"] },
+    { id: 'sequence', items: ["First of all,…", "After that,…", "Once that's done,…", "Meanwhile,…", "Finally,…", "The last step is to…"] },
+    { id: 'problems', items: ["We've run into a problem with…", "It's not working as expected.", "There seems to be an issue with…", "We're behind schedule because…", "The main obstacle is…", "We need to find a workaround."] },
+    { id: 'summary', items: ["To sum up,…", "So, the main points are…", "In short,…", "Let's recap.", "The bottom line is…", "To wrap up,…"] }
+];
