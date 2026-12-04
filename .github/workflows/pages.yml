@@ -25,6 +25,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Language Golf's speaking mode: the Vosk speech model (~40 MB) is not kept in git; fetched here
+      # at each deploy. If the download fails the site still deploys (typing mode works without it).
+      - name: Speech model for Language Golf
+        continue-on-error: true
+        run: |
+          mkdir -p language-golf/models /tmp/vosk
+          curl -L --fail --retry 3 -o /tmp/vosk/model.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q /tmp/vosk/model.zip -d /tmp/vosk
+          mv /tmp/vosk/vosk-model-small-en-us-0.15 /tmp/vosk/model
+          tar -czf language-golf/models/vosk-model-small-en-us.tar.gz -C /tmp/vosk model
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

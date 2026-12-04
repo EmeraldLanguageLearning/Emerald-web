@@ -258,6 +258,7 @@ html{-webkit-tap-highlight-color:transparent}
 @media (prefers-color-scheme:dark){.to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}}
 html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
 @media (max-width:699px){.to-stage{height:760px}.to-bub p{font-size:14px}.to-bub h2{font-size:18px}}
+@media (max-width:699px){.to-bub>.to-bcat{max-width:62%;line-height:1.5;letter-spacing:.1em;margin-top:30px}}  /* long group names wrap below the close button */
 @media (prefers-reduced-motion:reduce){.to *,.to *::before,.to *::after,.und{animation:none!important;transition:none!important}.to-stage .xsolar{transform:none}}
 </style>
 <style id="emerald-dark">
@@ -317,6 +318,22 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
     <a class="card" data-k="pr" href="prompter.html">
       <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><path d="M12 16h24M12 22h16M12 28h20"/><path d="M24 34v6M16 40h16"/></svg></span>
       <h2 data-i18n="pr_t">Prompter</h2><p data-i18n="pr_d"></p><span class="go" data-i18n="open"></span>
+    </a>
+    <a class="card" data-k="jp" href="jeopardy.html">
+      <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="3"/><path d="M6 19h36M18 9v30M30 9v30M6 29h36"/></svg></span>
+      <h2 data-i18n="jp_t">Jeopardy</h2><p data-i18n="jp_d"></p><span class="go" data-i18n="open"></span>
+    </a>
+    <a class="card" data-k="tp" href="talking-points.html">
+      <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15"/><path d="M24 26V11M24 26l13 7.5M24 26l-13 7.5"/><path d="M20 5h8l-4 6z"/></svg></span>
+      <h2 data-i18n="tp_t">Talking Points Wheel</h2><p data-i18n="tp_d"></p><span class="go" data-i18n="open"></span>
+    </a>
+    <a class="card" data-k="td" href="talk-deck/index.html">
+      <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="12" width="22" height="28" rx="3" transform="rotate(-8 20 26)"/><rect x="18" y="8" width="22" height="28" rx="3"/><path d="M23 17h12M23 23h12M23 29h7"/></svg></span>
+      <h2 data-i18n="td_t">Talk Deck</h2><p data-i18n="td_d"></p><span class="go" data-i18n="open"></span>
+    </a>
+    <a class="card" data-k="lg" href="language-golf/index.html">
+      <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M20 38V8l14 6-14 6"/><ellipse cx="22" cy="39" rx="14" ry="3.5"/><circle cx="35" cy="34" r="2.5"/></svg></span>
+      <h2 data-i18n="lg_t">Language Golf</h2><p data-i18n="lg_d"></p><span class="go" data-i18n="open"></span>
     </a>
     <a class="card" data-k="fc" href="https://emeraldlanguagelearning.github.io/In-session-Vocabulary-Flashcards/">
       <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="15" y="7" width="26" height="30" rx="4"/><path d="M8 14v24a4 4 0 0 0 4 4h22"/><path d="M21 17h14M21 24h14M21 31h8"/></svg></span>
@@ -389,6 +406,10 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             sc_t: "Les consonnes muettes", sc_d: "Pourquoi knee, doubt et hour ont des lettres muettes, les cas à connaître, et un quiz.",
             tt_t: "Générateur de virelangues", tt_d: "Choisissez un son ou une graphie (th, ea, /iː/…) et obtenez un virelangue pour le travailler, avec sa transcription phonétique.",
             pr_t: "Prompteur", pr_d: "Faites défiler votre texte ou vos notes de présentation (Google Slides, PowerPoint) au rythme choisi, en suivant les mots surlignés.",
+            jp_t: "Jeopardy", jp_d: "Un quiz par équipes à projeter : grammaire par niveau CECRL, vocabulaire CNES et contrôle aérien, anglais général, ou vos propres thèmes.",
+            tp_t: "Roue des sujets", tp_d: "Faites tourner la roue : un sujet, une minute de parole, et un buzzer pour l'adversaire en cas d'hésitation.",
+            td_t: "Talk Deck", td_d: "Cartes d'expression orale par niveau CECRL, jeu « Just a Minute », banque de phrases et tirage au sort des participants.",
+            lg_t: "Language Golf", lg_d: "Mini-golf en 3D : complétez la phrase avec le bon mot, et plus le mot est long, plus le coup est puissant.",
             fc_t: "Cartes de vocabulaire", fc_d: "Révisez le vocabulaire de vos séances avec des cartes mémoire, ou imprimez-les en PDF.", pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct.", trainer: "Espace formateur", legacy: "Ancien site", hdr: "Outils de pratique Emerald" },
         en: { langGroup: "Language", title: "English Practise Tools", open: "Open →",
             intro: "Explore our suite of practise tools.",
@@ -406,6 +427,10 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             sc_t: "Silent consonants", sc_d: "Why knee, doubt and hour have silent letters, the common ones to know, and a quiz.",
             tt_t: "Tongue Twister Generator", tt_d: "Choose a sound or a spelling (th, ea, /iː/…) and get a tongue twister to practise it, with its phonetic transcription.",
             pr_t: "Prompter", pr_d: "Scroll your script or presentation notes (Google Slides, PowerPoint) at the pace you choose, following the highlighted words.",
+            jp_t: "Jeopardy", jp_d: "A team quiz board for class: CEFR grammar, CNES and ATC vocabulary, general English, or your own sets.",
+            tp_t: "Talking Points Wheel", tp_d: "Spin the wheel for a topic, talk for one minute, and let the opponent buzz on any hesitation.",
+            td_t: "Talk Deck", td_d: "Speaking cards by CEFR level, a Just a Minute game, a phrase bank and a random speaker picker.",
+            lg_t: "Language Golf", lg_d: "3D mini golf: fill the gap with a correct word, and the longer the word, the harder the putt.",
             fc_t: "Vocabulary Flashcards", fc_d: "Study the vocabulary from your sessions with flashcards, or print them as PDF cards.", pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio.", trainer: "Trainer area", legacy: "Legacy site", hdr: "Emerald Practise Tools" }
     };
     var LANG = "en";
@@ -1141,10 +1166,10 @@ var __values = (this && this.__values) || function(o) {
 (function () {
     var $ = function (id) { return document.getElementById(id); };
     var STR = {
-        en: { sun: "English<br>practise tools", sunAria: "Show or hide the groups of tools", groups: { spk: "Speaking", lis: "Listening", lrn: "Learning", und: "Understanding" },
+        en: { sun: "English<br>practise tools", sunAria: "Show or hide the groups of tools", groups: { spk: "Speaking", lis: "Listening", lrn: "Learning", gam: "Games and activities", und: "Understanding" },
             tool: "tool", tools: "tools", undCount: "Interactive explainers", hint0: "Tap the Sun to see the groups of tools", hint1: "Tap a group to see its tools",
             hint2: "Tap a tool to see what it does · tap the Sun to go back", back: "← All tools", close: "Close", stop: "Stop the orbits", go: "Start the orbits" },
-        fr: { sun: "Outils de<br>pratique", sunAria: "Afficher ou masquer les groupes d'outils", groups: { spk: "Expression orale", lis: "Écoute", lrn: "Apprentissage", und: "Comprendre" },
+        fr: { sun: "Outils de<br>pratique", sunAria: "Afficher ou masquer les groupes d'outils", groups: { spk: "Expression orale", lis: "Écoute", lrn: "Apprentissage", gam: "Jeux et activités", und: "Comprendre" },
             tool: "outil", tools: "outils", undCount: "Animations interactives", hint0: "Touchez le Soleil pour voir les groupes d'outils", hint1: "Touchez un groupe pour voir ses outils",
             hint2: "Touchez un outil pour voir à quoi il sert · touchez le Soleil pour revenir", back: "← Tous les outils", close: "Fermer", stop: "Arrêter les orbites", go: "Relancer les orbites" }
     };
@@ -1152,15 +1177,17 @@ var __values = (this && this.__values) || function(o) {
         spk: '<path d="M8 10h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-9 7v-7H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M14 21h20M14 27h12"/>',
         lis: '<path d="M10 28v-4a14 14 0 0 1 28 0v4"/><rect x="7" y="27" width="8" height="12" rx="3"/><rect x="33" y="27" width="8" height="12" rx="3"/>',
         lrn: '<path d="M6 12c6-3 12-3 18 1 6-4 12-4 18-1v26c-6-3-12-3-18 1-6-4-12-4-18-1z"/><path d="M24 13v26"/>',
+        gam: '<rect x="8" y="16" width="32" height="20" rx="10"/><path d="M16 22v8M12 26h8"/><circle cx="30" cy="24" r="1.6"/><circle cx="34" cy="28" r="1.6"/>',
         und: '<circle cx="24" cy="24" r="7"/><ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-25 24 24)"/><circle cx="40" cy="15" r="2.5"/>'
     };
     var CATS = [
         { id: "spk", rgb: "73,177,144", tools: ["ws", "rip", "tt", "pr"] },
         { id: "lis", rgb: "69,120,101", tools: ["ll", "pod"] },
         { id: "lrn", rgb: "176,138,74", tools: ["fc"] },
+        { id: "gam", rgb: "199,119,46", tools: ["jp", "tp", "td", "lg"] },
         { id: "und", rgb: "47,138,108", tools: [] }
     ];
-    var ANG = [225, 315, 135, 45], ANG_P = [225, 315, 135, 45];
+    var ANG = [234, 306, 162, 90, 18], ANG_P = [234, 306, 162, 90, 18];
     var mode = "closed", cat = null, tool = null, rot = 0, flying = false, hover = 0, lastG = null, flyTimer = 0;
     var reduceMQ = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
     var still = reduceMQ.matches;
@@ -1838,12 +1865,12 @@ var __values = (this && this.__values) || function(o) {
         var s = L(), W = stage.clientWidth, H = stage.clientHeight, ph = W < 700;
         var g = ph ? {
             sun: [W / 2, H * .42, 60], ell: [W * .37, H * .3], ang: ANG_P, pr: 40,
-            sunMin: [34, 34, 22], small: [[82, 34], [124, 34], [166, 34]], smallR: 16,
-            plan: [W / 2, H * .34, 44], planT: [214, 34, 18], moonRad: Math.min(W * .33, 122), moonRadT: 92, moonR: 36,
+            sunMin: [34, 34, 22], small: [[76, 34], [114, 34], [152, 34], [190, 34]], smallR: 16,
+            plan: [W / 2, H * .34, 44], planT: [234, 34, 18], moonRad: Math.min(W * .33, 122), moonRadT: 92, moonR: 36,
             bub: [W / 2, H - Math.min(W / 2 - 6, 172) - 10, Math.min(W / 2 - 6, 172)]
         } : {
-            sun: [W / 2, H / 2, Math.max(64, Math.min(90, W * .075))], ell: [W * .37, H * .37], ang: ANG, pr: 52,
-            sunMin: [56, 52, 34], small: [[128, 52], [184, 52], [240, 52]], smallR: 22,
+            sun: [W / 2, H / 2, Math.max(64, Math.min(90, W * .075))], ell: [W * .37, H * .34], ang: ANG, pr: 52,
+            sunMin: [56, 52, 34], small: [[128, 52], [184, 52], [240, 52], [296, 52]], smallR: 22,
             plan: [W / 2, H / 2, 64], planT: [W * .29, H / 2, 64], moonRad: Math.min(W * .17, H * .3), moonRadT: Math.min(W * .17, H * .3), moonR: 46,
             bub: [W * .765, H / 2, Math.min(W * .21, H * .4)]
         };

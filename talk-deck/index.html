@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><script src="../app-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Talk Deck</title>
+<link rel="stylesheet" href="style.css">
+<style>.ell-home{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border:1px solid #49B190;border-radius:6px;color:#457865;background:#fff;margin-right:8px;-webkit-tap-highlight-color:transparent}.ell-home:hover{background:#e9f6f1}.ell-home svg{width:18px;height:18px}@media (prefers-color-scheme:dark){.ell-home{background:transparent;color:#7fd3b5}}</style></head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot" data-ico="chat"></span>Talk Deck</div>
+    <div class="spacer"></div>
+    <a class="ell-home" href="../index.html" aria-label="Emerald tools – Home" title="Emerald tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a><div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="cards" aria-selected="true"><span data-ico="cards"></span><span data-i18n="tabCards"></span></button>
+    <button role="tab" data-tab="game" aria-selected="false"><span data-ico="trophy"></span><span data-i18n="tabGame"></span></button>
+    <button role="tab" data-tab="phrases" aria-selected="false"><span data-ico="quote"></span><span data-i18n="tabPhrases"></span></button>
+    <button role="tab" data-tab="class" aria-selected="false"><span data-ico="users"></span><span data-i18n="tabClass"></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- CARDS -->
+  <section class="view on" id="v-cards">
+    <div class="filters">
+      <div class="chips" id="catChips"></div>
+      <div class="row">
+        <div class="seg" id="lvlSeg">
+          <button data-l="all" aria-pressed="true" data-i18n="all"></button><button data-l="B1" aria-pressed="false">B1</button><button data-l="B2" aria-pressed="false">B2</button><button data-l="C1" aria-pressed="false">C1</button>
+        </div>
+        <div class="row">
+          <button class="chip" id="favOnly" aria-pressed="false"><span data-ico="star"></span><span data-i18n="favs"></span></button>
+          <button class="btn small ghost" id="addCardBtn"><span data-ico="plus"></span><span data-i18n="myCards"></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="deck">
+      <div>
+        <div class="card" id="card"></div>
+        <div class="card-actions">
+          <button class="btn ghost" id="prevBtn"><span data-ico="left"></span><span data-i18n="prev"></span></button>
+          <span class="count" id="count"></span>
+          <button class="btn" id="nextBtn"><span data-i18n="next"></span><span data-ico="right"></span></button>
+        </div>
+      </div>
+      <div>
+        <div class="timer" id="cardTimer"></div>
+        <div class="row side-extra" style="margin-top:10px">
+          <button class="btn ghost" id="presentBtn"><span data-ico="screen"></span><span data-i18n="present"></span></button>
+        </div>
+        <p class="hint side-extra" data-i18n="presentHint"></p>
+      </div>
+    </div>
+    <button class="btn ghost exitp" id="exitPresent"><span data-ico="x"></span><span data-i18n="exit"></span></button>
+  </section>
+
+  <!-- JUST A MINUTE -->
+  <section class="view" id="v-game">
+    <h2 data-i18n="gameTitle"></h2>
+    <p class="sub" data-i18n="gameSub"></p>
+    <div class="panel">
+      <div class="meta" data-i18n="topicLbl"></div>
+      <div class="topic" id="jamTopic">—</div>
+      <div class="row">
+        <button class="btn ghost" id="jamNew"><span data-ico="shuffle"></span><span data-i18n="newTopic"></span></button>
+        <button class="btn ghost" id="jamOwn"><span data-ico="pen"></span><span data-i18n="ownTopic"></span></button>
+      </div>
+    </div>
+    <div class="deck">
+      <div>
+        <div class="row" style="justify-content:space-between">
+          <span data-i18n="teamsLbl" style="font-weight:600;color:var(--text-strong)"></span>
+          <div class="seg" id="teamSeg"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+        </div>
+        <div class="teams" id="teams"></div>
+        <div class="row"><button class="btn small ghost" id="resetScores"><span data-ico="reset"></span><span data-i18n="resetScores"></span></button></div>
+        <details class="rules"><summary data-i18n="rulesTitle"></summary><ul id="rulesList"></ul></details>
+      </div>
+      <div><div class="timer" id="jamTimer"></div></div>
+    </div>
+  </section>
+
+  <!-- PHRASES -->
+  <section class="view" id="v-phrases">
+    <h2 data-i18n="phrasesTitle"></h2>
+    <p class="sub" data-i18n="phrasesSub"></p>
+    <div class="search"><input type="text" id="pSearch" data-i18n-ph="searchPh"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <!-- CLASS -->
+  <section class="view" id="v-class">
+    <h2 data-i18n="classTitle"></h2>
+    <p class="sub" data-i18n="classSub"></p>
+    <div class="cgrid">
+      <div class="panel">
+        <div class="addrow"><input type="text" id="nameIn" data-i18n-ph="namePh"><button class="btn icon" id="nameAdd" data-i18n-aria="add"><span data-ico="plus"></span></button></div>
+        <div class="names" id="names"></div>
+        <div class="row"><button class="btn small ghost" id="clearNames"><span data-ico="trash"></span><span data-i18n="clearAll"></span></button></div>
+      </div>
+      <div class="panel">
+        <div class="meta" data-i18n="nextSpeaker"></div>
+        <div class="picked" id="picked">?</div>
+        <div class="row">
+          <button class="btn" id="pickBtn"><span data-ico="shuffle"></span><span data-i18n="pick"></span></button>
+          <button class="btn ghost" id="pickReset"><span data-ico="reset"></span><span data-i18n="restart"></span></button>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <div class="row">
+          <span data-i18n="groupsOf"></span>
+          <div class="seg" id="groupSeg"><button data-g="2" aria-pressed="true">2</button><button data-g="3" aria-pressed="false">3</button><button data-g="4" aria-pressed="false">4</button></div>
+          <button class="btn small" id="groupBtn"><span data-ico="users"></span><span data-i18n="makeGroups"></span></button>
+        </div>
+        <div class="groups" id="groups"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="cardDlg">
+  <h3 data-i18n="myCards"></h3>
+  <p style="margin:0;font-size:.9rem" data-i18n="myCardsSub"></p>
+  <label class="f" data-i18n="category"></label><select id="dCat"></select>
+  <label class="f" data-i18n="level"></label><select id="dLvl"><option>B1</option><option selected>B2</option><option>C1</option></select>
+  <label class="f" data-i18n="promptLbl"></label><textarea id="dPrompt"></textarea>
+  <label class="f" data-i18n="followLbl"></label><input type="text" id="dFollow">
+  <div class="row" style="justify-content:flex-end;margin-top:14px">
+    <button class="btn ghost" id="dClose" data-i18n="close"></button>
+    <button class="btn" id="dSave"><span data-ico="plus"></span><span data-i18n="addCard"></span></button>
+  </div>
+  <div class="mine"><ul id="mineList"></ul></div>
+</dialog>
+
+<dialog id="topicDlg">
+  <h3 data-i18n="ownTopic"></h3>
+  <input type="text" id="tIn">
+  <div class="row" style="justify-content:flex-end;margin-top:14px">
+    <button class="btn ghost" id="tClose" data-i18n="close"></button>
+    <button class="btn" id="tSave" data-i18n="use"></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
