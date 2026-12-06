@@ -188,6 +188,7 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(-
 .mf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
 .lnk{background:none;border:0;color:#b0603a;font-weight:600;min-height:40px;padding:0 6px}
 .mwarn{font-size:.8rem;color:#b0603a}
+.alts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.altc{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 12px;min-height:36px;font-weight:600;color:var(--text-strong)}.altc small{font-weight:400;color:var(--emerald-soft)}.altc[aria-pressed=true]{border-color:var(--emerald);background:var(--emerald);color:#fff}.altc[aria-pressed=true] small{color:#e6f5ef}
 .lnk2{background:none;border:0;color:var(--emerald-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0 0;min-height:36px}
 .segc{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden}
 .segc button{border:0;background:var(--surface);color:var(--emerald-dark);font-weight:600;padding:6px 14px;min-height:38px}
@@ -243,7 +244,8 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(-
     <details class="cred"><summary data-i18n="credits">Credits</summary><ul>
       <li>Pronunciation and stress: <a href="http://www.speech.cs.cmu.edu/cgi-bin/cmudict">CMU Pronouncing Dictionary</a>, Carnegie Mellon University (BSD licence).</li>
       <li>Syllables: <a href="https://www.gutenberg.org/ebooks/3204">Moby Hyphenator II</a> by Grady Ward (public domain).</li>
-      <li>British IPA online: <a href="https://dictionaryapi.dev/">Free Dictionary API</a> (Wiktionary, CC BY-SA). Translation suggestions online: <a href="https://mymemory.translated.net/">MyMemory</a>.</li>
+      <li>British pronunciation (offline): <a href="https://github.com/open-dict-data/ipa-dict">ipa-dict en_UK</a> (MIT). Online: <a href="https://dictionaryapi.dev/">Free Dictionary API</a> (Wiktionary, CC BY-SA).</li>
+      <li>Translation suggestions online: Google Translate, with <a href="https://mymemory.translated.net/">MyMemory</a> as a backup.</li>
       <li>3D cards: <a href="https://threejs.org/">three.js</a> (MIT). PDF: <a href="https://github.com/parallax/jsPDF">jsPDF</a> (MIT) with <a href="https://dejavu-fonts.github.io/">DejaVu fonts</a>.</li>
     </ul></details>
     <p class="note" data-i18n="privacy">Your texts and notes stay on this device. Use Export to move them to another device.</p>
@@ -387,8 +389,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             localStorage.setItem(k, JSON.stringify(v));
         }
         catch (e) { } } };
-    var STR_1 = { en: { myTexts: 'My texts', pasteTitle: 'Paste your text', pasteLead: 'Paste any English text. Formatting is removed and paragraphs are kept.', titleLbl: 'Title (optional)', textLbl: 'Text', sample: 'Try a sample text', cancel: 'Cancel', startReading: 'Start reading', editText: 'Edit text', hint: 'Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.', myWords: 'My words', aHl: 'Highlight', aTr: 'Translate', aSt: 'Stress', aCm: 'Comment', remove: 'Remove note', addBefore: 'Add the word before', addAfter: 'Add the word after', dropFirst: 'Remove the first word', dropLast: 'Remove the last word', cancelSel: 'Cancel the selection', newText: 'New text', transInto: 'Translate into', backup: 'Backup', export: 'Export my texts', import: 'Import', credits: 'Credits', privacy: 'Your texts and notes stay on this device. Use Export to move them to another device.', close: 'Close', fAll: 'All', fTr: 'Translated', fCm: 'Comments', empty: 'No words yet. Long-press a word in the text to add it here.', untitled: 'Untitled text', notesN: '{n} notes', open: 'Open', del: 'Delete', sure: 'Sure?', loading: 'Translating…', trFail: 'No translation found. Type your own.', typeTr: 'Your translation', src_saved: 'saved earlier', src_claude: 'suggested by Claude', src_online: 'MyMemory (online)', src_offline: 'built-in word list', src_edited: 'your translation', stNone: 'Syllable split not sure for this word: check the IPA, or fix it yourself.', sylFix: 'Fix syllables', modeSplit: 'Split', modeStress: 'Stress', helpSplit: 'Tap a letter to start a new syllable there (tap again to join).', helpStress: 'Tap the stressed syllable.', sylSave: 'Save', sylReset: 'Use the dictionary', sylSaved: 'Saved: used in all your texts and flashcards.', sylFrom: 'Syllables:', syl_you: 'your correction', syl_claude: 'suggested by Claude', syl_dict: 'dictionary', ipaUK: 'UK', ipaUS: 'US (offline)', cmPh: 'Your comment…', replaces: 'Replaces {n} overlapping note(s).', editWarn: 'Saving a changed text removes its {n} notes.', needText: 'Paste a text first.', exported: 'Export saved.', copied: 'Export copied to the clipboard.', imported: '{n} text(s) imported.', impFail: 'This file could not be read.', hlNone: 'None', say: 'Listen', sampleMark: 'Sample text written for Word Lens.', stressOf: 'stress on syllable {i} of {n}', pickOne: 'Add to flashcards', pickAll: 'Select all', pickNone: 'Clear all', mkCards: 'Flashcards ({n})', pickFirst: 'Tick the words you want first.', cards: 'Flashcards', shuffle: 'Shuffle', dHint: 'Tap the card to flip it. Swipe right if you know it, left to see it again.', dAgain: '← Again', dFlip: 'Flip', dKnow: 'Know →', dProg: 'Card {k} of {n} · known {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Deck done', dScore: 'You knew {x} of {n} cards the first time.', dMissed: 'Practise the {n} missed', dRestart: 'Start again', dlFail: 'The file could not be saved.', pdfHow: 'Cut along the dotted lines, fold on the green line: English on one side, translation on the other.' },
-        fr: { myTexts: 'Mes textes', pasteTitle: 'Collez votre texte', pasteLead: 'Collez un texte en anglais. La mise en forme est supprimée, les paragraphes sont conservés.', titleLbl: 'Titre (facultatif)', textLbl: 'Texte', sample: 'Essayer un texte exemple', cancel: 'Annuler', startReading: 'Commencer la lecture', editText: 'Modifier le texte', hint: 'Appui long sur un mot (clic droit sur ordinateur) pour l’annoter. Sélectionnez plusieurs mots pour annoter une expression.', myWords: 'Mes mots', aHl: 'Surligner', aTr: 'Traduire', aSt: 'Accent', aCm: 'Commentaire', remove: 'Supprimer la note', addBefore: 'Ajouter le mot précédent', addAfter: 'Ajouter le mot suivant', dropFirst: 'Retirer le premier mot', dropLast: 'Retirer le dernier mot', cancelSel: 'Annuler la sélection', newText: 'Nouveau texte', transInto: 'Traduire en', backup: 'Sauvegarde', export: 'Exporter mes textes', import: 'Importer', credits: 'Crédits', privacy: 'Vos textes et vos notes restent sur cet appareil. Utilisez Exporter pour les transférer sur un autre appareil.', close: 'Fermer', fAll: 'Tous', fTr: 'Traduits', fCm: 'Commentaires', empty: 'Aucun mot pour l’instant. Faites un appui long sur un mot du texte pour l’ajouter ici.', untitled: 'Texte sans titre', notesN: '{n} notes', open: 'Ouvrir', del: 'Supprimer', sure: 'Confirmer ?', loading: 'Traduction…', trFail: 'Aucune traduction trouvée. Saisissez la vôtre.', typeTr: 'Votre traduction', src_saved: 'déjà enregistrée', src_claude: 'proposée par Claude', src_online: 'MyMemory (en ligne)', src_offline: 'liste de mots intégrée', src_edited: 'votre traduction', stNone: 'Découpage incertain pour ce mot : vérifiez l’API, ou corrigez-le vous-même.', sylFix: 'Corriger les syllabes', modeSplit: 'Couper', modeStress: 'Accent', helpSplit: 'Touchez une lettre pour commencer une nouvelle syllabe (touchez à nouveau pour joindre).', helpStress: 'Touchez la syllabe accentuée.', sylSave: 'Enregistrer', sylReset: 'Utiliser le dictionnaire', sylSaved: 'Enregistré : utilisé dans tous vos textes et cartes.', sylFrom: 'Syllabes :', syl_you: 'votre correction', syl_claude: 'proposées par Claude', syl_dict: 'dictionnaire', ipaUK: 'UK', ipaUS: 'US (hors ligne)', cmPh: 'Votre commentaire…', replaces: 'Remplace {n} note(s) qui se chevauchent.', editWarn: 'Enregistrer un texte modifié supprime ses {n} notes.', needText: 'Collez d’abord un texte.', exported: 'Export enregistré.', copied: 'Export copié dans le presse-papiers.', imported: '{n} texte(s) importé(s).', impFail: 'Impossible de lire ce fichier.', hlNone: 'Aucun', say: 'Écouter', sampleMark: 'Texte exemple rédigé pour Word Lens.', stressOf: 'accent sur la syllabe {i} sur {n}', pickOne: 'Ajouter aux cartes', pickAll: 'Tout cocher', pickNone: 'Tout décocher', mkCards: 'Cartes ({n})', pickFirst: 'Cochez d’abord les mots voulus.', cards: 'Cartes', shuffle: 'Mélanger', dHint: 'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.', dAgain: '← À revoir', dFlip: 'Retourner', dKnow: 'Je sais →', dProg: 'Carte {k} sur {n} · sues {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Paquet terminé', dScore: 'Vous connaissiez {x} cartes sur {n} du premier coup.', dMissed: 'Revoir les {n} manquées', dRestart: 'Recommencer', dlFail: 'Impossible d’enregistrer le fichier.', pdfHow: 'Découpez le long des pointillés, pliez sur la ligne verte : anglais d’un côté, traduction de l’autre.' } };
+    var STR_1 = { en: { myTexts: 'My texts', pasteTitle: 'Paste your text', pasteLead: 'Paste any English text. Formatting is removed and paragraphs are kept.', titleLbl: 'Title (optional)', textLbl: 'Text', sample: 'Try a sample text', cancel: 'Cancel', startReading: 'Start reading', editText: 'Edit text', hint: 'Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.', myWords: 'My words', aHl: 'Highlight', aTr: 'Translate', aSt: 'Stress', aCm: 'Comment', remove: 'Remove note', addBefore: 'Add the word before', addAfter: 'Add the word after', dropFirst: 'Remove the first word', dropLast: 'Remove the last word', cancelSel: 'Cancel the selection', newText: 'New text', transInto: 'Translate into', backup: 'Backup', export: 'Export my texts', import: 'Import', credits: 'Credits', privacy: 'Your texts and notes stay on this device. Use Export to move them to another device.', close: 'Close', fAll: 'All', fTr: 'Translated', fCm: 'Comments', empty: 'No words yet. Long-press a word in the text to add it here.', untitled: 'Untitled text', notesN: '{n} notes', open: 'Open', del: 'Delete', sure: 'Sure?', loading: 'Translating…', trFail: 'No translation found. Type your own.', typeTr: 'Your translation', src_saved: 'saved earlier', src_claude: 'suggested by Claude', src_online: 'MyMemory (online)', src_google: 'Google Translate (online)', src_chosen: 'chosen from the suggestions', otherMeanings: 'Other meanings, tap to choose:', retrans: 'Translate again', ipaUKoff: 'UK (offline)', src_offline: 'built-in word list', src_edited: 'your translation', stNone: 'Syllable split not sure for this word: check the IPA, or fix it yourself.', sylFix: 'Fix syllables', modeSplit: 'Split', modeStress: 'Stress', helpSplit: 'Tap a letter to start a new syllable there (tap again to join).', helpStress: 'Tap the stressed syllable.', sylSave: 'Save', sylReset: 'Use the dictionary', sylSaved: 'Saved: used in all your texts and flashcards.', sylFrom: 'Syllables:', syl_you: 'your correction', syl_claude: 'suggested by Claude', syl_dict: 'dictionary', ipaUK: 'UK', ipaUS: 'US (offline)', cmPh: 'Your comment…', replaces: 'Replaces {n} overlapping note(s).', editWarn: 'Saving a changed text removes its {n} notes.', needText: 'Paste a text first.', exported: 'Export saved.', copied: 'Export copied to the clipboard.', imported: '{n} text(s) imported.', impFail: 'This file could not be read.', hlNone: 'None', say: 'Listen', sampleMark: 'Sample text written for Word Lens.', stressOf: 'stress on syllable {i} of {n}', pickOne: 'Add to flashcards', pickAll: 'Select all', pickNone: 'Clear all', mkCards: 'Flashcards ({n})', pickFirst: 'Tick the words you want first.', cards: 'Flashcards', shuffle: 'Shuffle', dHint: 'Tap the card to flip it. Swipe right if you know it, left to see it again.', dAgain: '← Again', dFlip: 'Flip', dKnow: 'Know →', dProg: 'Card {k} of {n} · known {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Deck done', dScore: 'You knew {x} of {n} cards the first time.', dMissed: 'Practise the {n} missed', dRestart: 'Start again', dlFail: 'The file could not be saved.', pdfHow: 'Cut along the dotted lines, fold on the green line: English on one side, translation on the other.' },
+        fr: { myTexts: 'Mes textes', pasteTitle: 'Collez votre texte', pasteLead: 'Collez un texte en anglais. La mise en forme est supprimée, les paragraphes sont conservés.', titleLbl: 'Titre (facultatif)', textLbl: 'Texte', sample: 'Essayer un texte exemple', cancel: 'Annuler', startReading: 'Commencer la lecture', editText: 'Modifier le texte', hint: 'Appui long sur un mot (clic droit sur ordinateur) pour l’annoter. Sélectionnez plusieurs mots pour annoter une expression.', myWords: 'Mes mots', aHl: 'Surligner', aTr: 'Traduire', aSt: 'Accent', aCm: 'Commentaire', remove: 'Supprimer la note', addBefore: 'Ajouter le mot précédent', addAfter: 'Ajouter le mot suivant', dropFirst: 'Retirer le premier mot', dropLast: 'Retirer le dernier mot', cancelSel: 'Annuler la sélection', newText: 'Nouveau texte', transInto: 'Traduire en', backup: 'Sauvegarde', export: 'Exporter mes textes', import: 'Importer', credits: 'Crédits', privacy: 'Vos textes et vos notes restent sur cet appareil. Utilisez Exporter pour les transférer sur un autre appareil.', close: 'Fermer', fAll: 'Tous', fTr: 'Traduits', fCm: 'Commentaires', empty: 'Aucun mot pour l’instant. Faites un appui long sur un mot du texte pour l’ajouter ici.', untitled: 'Texte sans titre', notesN: '{n} notes', open: 'Ouvrir', del: 'Supprimer', sure: 'Confirmer ?', loading: 'Traduction…', trFail: 'Aucune traduction trouvée. Saisissez la vôtre.', typeTr: 'Votre traduction', src_saved: 'déjà enregistrée', src_claude: 'proposée par Claude', src_online: 'MyMemory (en ligne)', src_google: 'Google Traduction (en ligne)', src_chosen: 'choisie parmi les suggestions', otherMeanings: 'Autres sens, touchez pour choisir :', retrans: 'Retraduire', ipaUKoff: 'UK (hors ligne)', src_offline: 'liste de mots intégrée', src_edited: 'votre traduction', stNone: 'Découpage incertain pour ce mot : vérifiez l’API, ou corrigez-le vous-même.', sylFix: 'Corriger les syllabes', modeSplit: 'Couper', modeStress: 'Accent', helpSplit: 'Touchez une lettre pour commencer une nouvelle syllabe (touchez à nouveau pour joindre).', helpStress: 'Touchez la syllabe accentuée.', sylSave: 'Enregistrer', sylReset: 'Utiliser le dictionnaire', sylSaved: 'Enregistré : utilisé dans tous vos textes et cartes.', sylFrom: 'Syllabes :', syl_you: 'votre correction', syl_claude: 'proposées par Claude', syl_dict: 'dictionnaire', ipaUK: 'UK', ipaUS: 'US (hors ligne)', cmPh: 'Votre commentaire…', replaces: 'Remplace {n} note(s) qui se chevauchent.', editWarn: 'Enregistrer un texte modifié supprime ses {n} notes.', needText: 'Collez d’abord un texte.', exported: 'Export enregistré.', copied: 'Export copié dans le presse-papiers.', imported: '{n} texte(s) importé(s).', impFail: 'Impossible de lire ce fichier.', hlNone: 'Aucun', say: 'Écouter', sampleMark: 'Texte exemple rédigé pour Word Lens.', stressOf: 'accent sur la syllabe {i} sur {n}', pickOne: 'Ajouter aux cartes', pickAll: 'Tout cocher', pickNone: 'Tout décocher', mkCards: 'Cartes ({n})', pickFirst: 'Cochez d’abord les mots voulus.', cards: 'Cartes', shuffle: 'Mélanger', dHint: 'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.', dAgain: '← À revoir', dFlip: 'Retourner', dKnow: 'Je sais →', dProg: 'Carte {k} sur {n} · sues {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Paquet terminé', dScore: 'Vous connaissiez {x} cartes sur {n} du premier coup.', dMissed: 'Revoir les {n} manquées', dRestart: 'Recommencer', dlFail: 'Impossible d’enregistrer le fichier.', pdfHow: 'Découpez le long des pointillés, pliez sur la ligne verte : anglais d’un côté, traduction de l’autre.' } };
     var LANG_1 = ls_1.get('ell-lang', 'en') === 'fr' ? 'fr' : 'en';
     var T_1 = function (k, v) { var s = (STR_1[LANG_1][k] != null ? STR_1[LANG_1][k] : STR_1.en[k]) || k; if (v)
         for (var x in v)
@@ -456,8 +458,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         try {
             for (var a_1 = __values(a), a_1_1 = a_1.next(); !a_1_1.done; a_1_1 = a_1.next()) {
                 var l = a_1_1.value;
-                var p = l.split(' ');
-                m.set(p[0], [p[1], p[2] || '', p[3] || '', p[4] || '']);
+                var p = l.split('\t');
+                m.set(p[0], [p[1] || '', p[2] == null ? '' : p[2], p[3] || '', p[4] || '']);
             }
         }
         catch (e_2_1) { e_2 = { error: e_2_1 }; }
@@ -468,6 +470,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             finally { if (e_2) throw e_2.error; }
         }
         CMU_1 = m;
+        migrateIPA();
         return m;
     }).catch(function () { cmuLoading_1 = null; return null; }); return cmuLoading_1; }
     function pron(word) {
@@ -476,59 +479,70 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var w = word.toLowerCase().replace(/[’]/g, "'"), e = CMU_1.get(w);
         if (!e)
             return null;
-        var ph = [], st = [];
-        var c = e[0];
-        for (var i = 0; i < c.length; i++) {
-            var p = PH_1[CHS_1.indexOf(c[i])];
-            var s = '';
-            if (/[012]/.test(c[i + 1] || '')) {
-                s = c[i + 1];
-                i++;
-            }
-            ph.push(p);
-            st.push(s);
-        }
-        var syl = [];
-        ph.forEach(function (p, i) { if (VOW_1.has(p))
-            syl.push(st[i]); });
-        var pri = syl.indexOf('1');
-        if (pri < 0)
-            pri = syl.indexOf('2');
-        if (pri < 0)
-            pri = 0;
-        // IPA with stress marks
-        var sym = ph.map(function (p, i) { return p === 'AH' && st[i] === '0' ? 'ə' : p === 'ER' && st[i] === '0' ? 'ɚ' : IPA_1[p]; });
-        var marks = {};
-        var lastV = -1;
-        ph.forEach(function (p, i) { if (VOW_1.has(p)) {
-            if (st[i] === '1' || st[i] === '2') {
-                var k = i;
-                var cons = [];
-                for (var j = i - 1; j > lastV; j--)
-                    cons.unshift(j);
-                if (lastV < 0)
-                    k = 0;
-                else if (cons.length) {
-                    k = cons[cons.length - 1];
-                    if (cons.length >= 2 && ONS_1.has(sym[cons[cons.length - 2]] + sym[cons[cons.length - 1]]))
-                        k = cons[cons.length - 2];
+        // e = [US phoneme code (only when there is no UK IPA), spelling cuts ('-' = one syllable, '' = unknown), 'n.pri', UK IPA]
+        var np = (e[2] || '1.0').split('.');
+        var n = +np[0], pri = +np[1];
+        var ipa = e[3], src = 'ukoff';
+        if (!ipa && e[0]) {
+            src = 'us';
+            var ph = [], st_1 = [];
+            var c = e[0];
+            for (var i = 0; i < c.length; i++) {
+                var p = PH_1[CHS_1.indexOf(c[i])];
+                var s = '';
+                if (/[012]/.test(c[i + 1] || '')) {
+                    s = c[i + 1];
+                    i++;
                 }
-                if (syl.length > 1)
-                    marks[k] = st[i] === '1' ? 'ˈ' : 'ˌ';
+                ph.push(p);
+                st_1.push(s);
             }
-            lastV = i;
-        } });
-        var ipa = sym.map(function (s, i) { return (marks[i] || '') + s; }).join('');
-        var cuts = e[1] ? e[1].split(',').map(Number) : [];
-        var n = syl.length;
-        if (e[2]) {
-            var o = e[2].split('.');
-            n = +o[0];
-            pri = +o[1];
+            var syl_1 = [];
+            ph.forEach(function (p, i) { if (VOW_1.has(p))
+                syl_1.push(st_1[i]); });
+            var sym_1 = ph.map(function (p, i) { return p === 'AH' && st_1[i] === '0' ? 'ə' : p === 'ER' && st_1[i] === '0' ? 'ɚ' : IPA_1[p]; });
+            var marks_1 = {};
+            var lastV_1 = -1;
+            ph.forEach(function (p, i) { if (VOW_1.has(p)) {
+                if (st_1[i] === '1' || st_1[i] === '2') {
+                    var k = i;
+                    var cons = [];
+                    for (var j = i - 1; j > lastV_1; j--)
+                        cons.unshift(j);
+                    if (lastV_1 < 0)
+                        k = 0;
+                    else if (cons.length) {
+                        k = cons[cons.length - 1];
+                        if (cons.length >= 2 && ONS_1.has(sym_1[cons[cons.length - 2]] + sym_1[cons[cons.length - 1]]))
+                            k = cons[cons.length - 2];
+                    }
+                    if (syl_1.length > 1)
+                        marks_1[k] = st_1[i] === '1' ? 'ˈ' : 'ˌ';
+                }
+                lastV_1 = i;
+            } });
+            ipa = sym_1.map(function (s, i) { return (marks_1[i] || '') + s; }).join('');
         }
-        var alt = e[3] ? e[3].split(',').map(Number) : null;
-        return { n: n, pri: pri, ipa: ipa, cuts: cuts, alt: alt, known: !!e[1] || n <= 1 };
+        var cuts = e[1] === '-' ? [] : e[1] ? e[1].split(',').map(Number) : null;
+        return { n: n, pri: pri, ipa: ipa, src: src, cuts: cuts, known: cuts !== null || n <= 1 };
     }
+    var ipaLbl_1 = function (src) { return T_1(src === 'us' ? 'ipaUS' : src === 'ukoff' ? 'ipaUKoff' : 'ipaUK'); };
+    function offlineIPA(ph) { var ps = ph.split(' ').map(pron); if (!ps.every(function (p) { return p && p.ipa; }))
+        return null; return { ipa: ps.map(function (p) { return p.ipa; }).join(' '), src: ps.every(function (p) { return p.src === 'ukoff'; }) ? 'ukoff' : 'us' }; }
+    // notes saved before British pronunciation was added: replace their American IPA
+    function migrateIPA() { var ch = false; Object.keys(docs_1).forEach(function (id) { var d = docs_1[id]; var ws = []; d.paras.forEach(function (p) { var m; WRE_1.lastIndex = 0; while ((m = WRE_1.exec(p)))
+        ws.push(m[0]); }); d.notes.forEach(function (n) { if (n.ipaSrc === 'us') {
+        var o = offlineIPA(ws.slice(n.s, n.e + 1).join(' '));
+        if (o && o.src === 'ukoff') {
+            n.ipa = o.ipa;
+            n.ipaSrc = 'ukoff';
+            ch = true;
+        }
+    } }); }); if (ch) {
+        save();
+        if (cur_1)
+            render();
+    } }
     /* syllables: your correction > Claude > British IPA check > dictionaries (Moby + CMU) */
     var SYL_1 = ls_1.get('wl-syl', {}), SYLA_1 = ls_1.get('wl-syl-auto', {}), UKIPA_1 = {};
     var splitAt_1 = function (w, cuts) {
@@ -553,42 +567,36 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         return o;
     };
     function ipaSyl(ipa) {
-        var e_4, _a;
         var t = String(ipa).replace(/[\/\[\]]/g, '').split(/[\s,]+/)[0];
         var V = 'aeiouyæɑɒɔəɛɜɪʊʌɐøœɘɵɤɯʉɨɚɝ';
-        var n = 0, pri = 0, mark = false, inV = false;
-        try {
-            for (var t_1 = __values(t), t_1_1 = t_1.next(); !t_1_1.done; t_1_1 = t_1.next()) {
-                var ch = t_1_1.value;
-                if (ch === 'ˈ') {
-                    mark = true;
-                    inV = false;
-                    continue;
-                }
-                if (ch === 'ˌ' || ch === '.') {
-                    inV = false;
-                    continue;
-                }
-                if (V.indexOf(ch) >= 0 || ch === '\u0329') {
-                    if (!inV) {
-                        if (mark) {
-                            pri = n;
-                            mark = false;
-                        }
-                        n++;
-                    }
-                    inV = true;
-                }
-                else if (ch !== 'ː' && ch !== 'ˑ' && ch !== '\u032F')
-                    inV = false;
+        var D3 = ['aɪə', 'aʊə'], D2 = ['eɪ', 'aɪ', 'ɔɪ', 'əʊ', 'aʊ', 'ɪə', 'eə', 'ʊə', 'oʊ'];
+        var n = 0, pri = 0, mark = false, i = 0;
+        while (i < t.length) {
+            var ch = t[i];
+            if (ch === 'ˈ') {
+                mark = true;
+                i++;
+                continue;
             }
-        }
-        catch (e_4_1) { e_4 = { error: e_4_1 }; }
-        finally {
-            try {
-                if (t_1_1 && !t_1_1.done && (_a = t_1.return)) _a.call(t_1);
+            if (V.indexOf(ch) >= 0) {
+                if (mark) {
+                    pri = n;
+                    mark = false;
+                }
+                n++;
+                i += D3.indexOf(t.substr(i, 3)) >= 0 ? 3 : D2.indexOf(t.substr(i, 2)) >= 0 ? 2 : 1;
+                while (t[i] === 'ː' || t[i] === '\u032F')
+                    i++;
+                continue;
             }
-            finally { if (e_4) throw e_4.error; }
+            if (ch === '\u0329') {
+                if (mark) {
+                    pri = n;
+                    mark = false;
+                }
+                n++;
+            }
+            i++;
         }
         return n ? { n: n, pri: pri } : null;
     }
@@ -600,23 +608,11 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var p = pron(word);
         if (!p)
             return null;
-        var n = p.n, pri = p.pri, cuts = p.known ? p.cuts : null;
+        var n = p.n, pri = p.pri, cuts = p.cuts;
         var u = UKIPA_1[k] && ipaSyl(UKIPA_1[k]);
-        if (u) {
-            if (p.alt && p.alt.length + 1 === u.n) {
-                cuts = p.alt;
-                n = u.n;
-                pri = u.pri;
-            }
-            else if (cuts && cuts.length + 1 === u.n) {
-                n = u.n;
-                pri = u.pri;
-            }
-            else if (p.cuts.length + 1 === u.n && p.cuts.length) {
-                cuts = p.cuts;
-                n = u.n;
-                pri = u.pri;
-            }
+        if (u && cuts && cuts.length + 1 === u.n) {
+            n = u.n;
+            pri = u.pri;
         }
         if (n <= 1)
             return { parts: [word], pri: 0, one: true, p: { n: 1 }, src: 'dict' };
@@ -659,7 +655,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var phraseOf_1 = function (s, e) { var a = []; for (var i = s; i <= e; i++)
         a.push(words_1[i].x); return a.join(' '); };
     function contextOf(s) {
-        var e_5, _a;
+        var e_4, _a;
         var p = cur_1.paras[words_1[s].p];
         var ss = p.match(/[^.!?]+[.!?]*["”’)]?/g) || [p];
         var w = words_1[s].x;
@@ -670,12 +666,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     return x.trim().slice(0, 400);
             }
         }
-        catch (e_5_1) { e_5 = { error: e_5_1 }; }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
         finally {
             try {
                 if (ss_1_1 && !ss_1_1.done && (_a = ss_1.return)) _a.call(ss_1);
             }
-            finally { if (e_5) throw e_5.error; }
+            finally { if (e_4) throw e_4.error; }
         }
         return p.slice(0, 400);
     }
@@ -687,7 +683,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var byS = {};
         cur_1.notes.forEach(function (n) { return byS[n.s] = n; });
         var html = paras_1.map(function (segs) {
-            var e_6, _a;
+            var e_5, _a;
             var o = '', open = null;
             try {
                 for (var segs_1 = __values(segs), segs_1_1 = segs_1.next(); !segs_1_1.done; segs_1_1 = segs_1.next()) {
@@ -721,12 +717,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     }
                 }
             }
-            catch (e_6_1) { e_6 = { error: e_6_1 }; }
+            catch (e_5_1) { e_5 = { error: e_5_1 }; }
             finally {
                 try {
                     if (segs_1_1 && !segs_1_1.done && (_a = segs_1.return)) _a.call(segs_1);
                 }
-                finally { if (e_6) throw e_6.error; }
+                finally { if (e_5) throw e_5.error; }
             }
             if (open)
                 o += '</span>';
@@ -752,7 +748,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         $_1('#glist').innerHTML = ns.map(function (n) {
             var ph = phraseOf_1(n.s, n.e);
             var ws = ph.split(' ').map(function (w) { return stressPlain(w).h; }).join(' ');
-            var ipa = n.ipa ? '/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(n.ipaSrc === 'us' ? T_1('ipaUS') : T_1('ipaUK')) + '</span>' : '';
+            var ipa = n.ipa ? '/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(ipaLbl_1(n.ipaSrc)) + '</span>' : '';
             return '<li class="gi' + (n.id === pulseId_1 ? ' on' : '') + '" data-n="' + n.id + '"><button class="pick" data-pick="' + n.id + '" aria-pressed="' + !!n.pick + '" aria-label="' + esc_1(T_1('pickOne')) + '" title="' + esc_1(T_1('pickOne')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="gmain" data-go="' + n.id + '"><span class="gw">' + (n.hl ? '<span class="dot" style="background:' + HLC_1[n.hl] + '"></span>' : '') + ws + '</span>' + (n.pos ? '<span class="pos">' + esc_1(n.pos) + '</span>' : '') + (ipa ? '<div class="gipa">' + ipa + '</div>' : '') + (n.tr ? '<div class="gtr">' + esc_1(n.tr) + '</div>' : '') + (n.cm ? '<div class="gcm">' + esc_1(n.cm) + '</div>' : '') + '</button><button class="say" data-say="' + n.id + '" aria-label="' + esc_1(T_1('say')) + '" title="' + esc_1(T_1('say')) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></li>';
         }).join('');
     }
@@ -818,7 +814,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         return EmeraldApp.fetchText(u).then(function (t) { return JSON.parse(t); }); return new Promise(function (res, rej) { var t = setTimeout(function () { return rej(new Error('timeout')); }, ms || 6000); fetch(u).then(function (r) { clearTimeout(t); r.ok ? res(r.json()) : rej(new Error(r.status)); }).catch(function (x) { clearTimeout(t); rej(x); }); }); }
     function askClaude(ph, ctx) {
         return __awaiter(this, void 0, void 0, function () {
-            var lang, prompt, v, e_7, r;
+            var lang, prompt, v, e_6, r;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
@@ -832,7 +828,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         v = _a.sent();
                         return [3 /*break*/, 5];
                     case 3:
-                        e_7 = _a.sent();
+                        e_6 = _a.sent();
                         return [4 /*yield*/, sample_1(prompt, { modelTier: 'quick' })];
                     case 4:
                         r = _a.sent();
@@ -843,14 +839,14 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             });
         });
     }
-    function translate(n) {
+    function translate(n, fresh) {
         return __awaiter(this, void 0, void 0, function () {
-            var ph, key, v, e_8, j, t, e_9, o;
+            var ph, key, v, e_7, j, t, alts_1, e_8, j, t, e_9, o;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
                         ph = phraseOf_1(n.s, n.e), key = target_1 + ':' + ph.toLowerCase();
-                        if (trCache_1[key])
+                        if (!fresh && trCache_1[key])
                             return [2 /*return*/, { tr: trCache_1[key], src: 'saved' }];
                         if (!sample_1) return [3 /*break*/, 4];
                         _a.label = 1;
@@ -871,21 +867,42 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         }
                         return [3 /*break*/, 4];
                     case 3:
-                        e_8 = _a.sent();
+                        e_7 = _a.sent();
                         return [3 /*break*/, 4];
                     case 4:
                         _a.trys.push([4, 6, , 7]);
-                        return [4 /*yield*/, tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(ph) + '&langpair=en|' + target_1)];
+                        return [4 /*yield*/, tfetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + target_1 + '&hl=en&dt=t&dt=bd&dj=1&q=' + encodeURIComponent(ph))];
                     case 5:
                         j = _a.sent();
-                        t = j && j.responseData && j.responseData.translatedText;
-                        if (t && j.responseStatus == 200 && t.toLowerCase() !== ph.toLowerCase())
-                            return [2 /*return*/, { tr: t, src: 'online' }];
+                        t = (j.sentences || []).map(function (x) { return x.trans || ''; }).join('').trim();
+                        if (t) {
+                            alts_1 = [[t, '']];
+                            (j.dict || []).forEach(function (d) { (d.entry || []).slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); }).slice(0, 3).forEach(function (en) { if (en.word && !alts_1.some(function (a) { return a[0].toLowerCase() === en.word.toLowerCase(); }))
+                                alts_1.push([en.word, d.pos || '']); }); });
+                            if (!n.pos && j.dict && j.dict[0] && j.dict[0].pos)
+                                n.pos = j.dict[0].pos;
+                            return [2 /*return*/, { tr: t, src: 'google', alts: alts_1.slice(0, 7) }];
+                        }
                         return [3 /*break*/, 7];
                     case 6:
-                        e_9 = _a.sent();
+                        e_8 = _a.sent();
                         return [3 /*break*/, 7];
                     case 7:
+                        _a.trys.push([7, 9, , 10]);
+                        return [4 /*yield*/, tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(ph) + '&langpair=en|' + target_1)];
+                    case 8:
+                        j = _a.sent();
+                        t = j && j.responseData && j.responseData.translatedText;
+                        if (t && j.responseStatus == 200) {
+                            t = t.split('/')[0].trim();
+                            if (t && t.toLowerCase() !== ph.toLowerCase())
+                                return [2 /*return*/, { tr: t, src: 'online' }];
+                        }
+                        return [3 /*break*/, 10];
+                    case 9:
+                        e_9 = _a.sent();
+                        return [3 /*break*/, 10];
+                    case 10:
                         o = offlineTr(ph);
                         return [2 /*return*/, o ? { tr: o, src: 'offline' } : null];
                 }
@@ -894,7 +911,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     }
     function fetchIPA(n) {
         return __awaiter(this, void 0, void 0, function () {
-            var ph, j, phs, uk, e_10, v, e_11, parts;
+            var ph, j, phs, uk, e_10, v, e_11, o;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
@@ -907,7 +924,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     case 2:
                         j = _a.sent();
                         phs = [].concat.apply([], j.map(function (x) { return x.phonetics || []; }));
-                        uk = phs.find(function (p) { return p.text && /-uk\./.test(p.audio || ''); }) || phs.find(function (p) { return p.text; });
+                        uk = phs.find(function (p) { return p.text && /-uk\./.test(p.audio || ''); });
                         if (uk) {
                             n.ipa = uk.text.replace(/\//g, '');
                             n.ipaSrc = 'uk';
@@ -940,10 +957,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     case 8: return [4 /*yield*/, loadCMU()];
                     case 9:
                         _a.sent();
-                        parts = ph.split(' ').map(pron);
-                        if (parts.every(Boolean)) {
-                            n.ipa = parts.map(function (p) { return p.ipa; }).join(' ');
-                            n.ipaSrc = 'us';
+                        o = offlineIPA(ph);
+                        if (o) {
+                            n.ipa = o.ipa;
+                            n.ipaSrc = o.src;
                         }
                         return [2 /*return*/];
                 }
@@ -1018,7 +1035,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             h = '<div class="sw">' + ['y', 'g', 'b', 'p'].map(function (c) { return '<button class="swb" data-hl="' + c + '" style="background:' + HLC_1[c] + '" aria-pressed="' + !!(n && n.hl === c) + '" aria-label="' + c + '"></button>'; }).join('') + '<button class="swb swn" data-hl="" aria-label="' + esc_1(T_1('hlNone')) + '" title="' + esc_1(T_1('hlNone')) + '"></button></div>';
         }
         else if (P === 'tr') {
-            h = menu_1.busy ? '<p>' + esc_1(T_1('loading')) + '</p>' : '<input id="mTr" placeholder="' + esc_1(T_1('typeTr')) + '" value="' + esc_1(n && n.tr) + '">' + (n && n.trSrc ? '<div class="src">' + esc_1(T_1('src_' + n.trSrc)) + '</div>' : (n && !n.tr ? '<div class="src">' + esc_1(T_1('trFail')) + '</div>' : ''));
+            h = menu_1.busy ? '<p>' + esc_1(T_1('loading')) + '</p>' : '<input id="mTr" placeholder="' + esc_1(T_1('typeTr')) + '" value="' + esc_1(n && n.tr) + '">' + (n && n.trSrc ? '<div class="src">' + esc_1(T_1('src_' + n.trSrc)) + '</div>' : (n && !n.tr ? '<div class="src">' + esc_1(T_1('trFail')) + '</div>' : '')) +
+                (n && n.alts && n.alts.length > 1 ? '<div class="src">' + esc_1(T_1('otherMeanings')) + '</div><div class="alts">' + n.alts.map(function (a, i) { return '<button class="altc" data-alt="' + i + '" aria-pressed="' + (a[0] === n.tr) + '">' + esc_1(a[0]) + (a[1] ? ' <small>' + esc_1(a[1]) + '</small>' : '') + '</button>'; }).join('') + '</div>' : '') +
+                (n ? '<button class="lnk2" data-a="retr">' + esc_1(T_1('retrans')) + '</button>' : '');
         }
         else if (P === 'st' && menu_1.syl) {
             var E = menu_1.syl;
@@ -1037,7 +1056,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             var r = ph.map(function (w) { return stressPlain(w); });
             var one = r.length === 1 && r[0].r;
             var srcs = __spreadArray([], __read(new Set(r.map(function (x) { return x.r && x.r.src; }).filter(Boolean))), false);
-            h = '<div class="stbig">' + r.map(function (x) { return x.h; }).join(' ') + '</div>' + (n && n.ipa ? '<div class="gipa">/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(n.ipaSrc === 'us' ? T_1('ipaUS') : T_1('ipaUK')) + '</span></div>' : '') + (one && one.p.n > 1 && one.parts ? '<div class="src">' + esc_1(T_1('stressOf', { i: one.pri + 1, n: one.p.n })) + '</div>' : '') + (r.some(function (x) { return !x.ok; }) && CMU_1 ? '<div class="src">' + esc_1(T_1('stNone')) + '</div>' : '') + (srcs.length && r.every(function (x) { return x.ok; }) ? '<div class="src">' + esc_1(T_1('sylFrom')) + ' ' + srcs.map(function (x) { return esc_1(T_1('syl_' + x)); }).join(', ') + '</div>' : '') + '<button class="lnk2" data-a="syledit">' + esc_1(T_1('sylFix')) + '</button>';
+            h = '<div class="stbig">' + r.map(function (x) { return x.h; }).join(' ') + '</div>' + (n && n.ipa ? '<div class="gipa">/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(ipaLbl_1(n.ipaSrc)) + '</span></div>' : '') + (one && one.p.n > 1 && one.parts ? '<div class="src">' + esc_1(T_1('stressOf', { i: one.pri + 1, n: one.p.n })) + '</div>' : '') + (r.some(function (x) { return !x.ok; }) && CMU_1 ? '<div class="src">' + esc_1(T_1('stNone')) + '</div>' : '') + (srcs.length && r.every(function (x) { return x.ok; }) ? '<div class="src">' + esc_1(T_1('sylFrom')) + ' ' + srcs.map(function (x) { return esc_1(T_1('syl_' + x)); }).join(', ') + '</div>' : '') + '<button class="lnk2" data-a="syledit">' + esc_1(T_1('sylFix')) + '</button>';
         }
         else if (P === 'cm') {
             h = '<textarea id="mCm" placeholder="' + esc_1(T_1('cmPh')) + '">' + esc_1(n && n.cm) + '</textarea>';
@@ -1052,13 +1071,33 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             c.addEventListener('input', function () { var n = ensureNote(); n.cm = c.value; save(); render(); });
     }
     M_1.addEventListener('click', function (e) { return __awaiter(void 0, void 0, void 0, function () {
-        var sa, E, x, j_1, ix, stressedLetterBefore, a, hl, n, p, n, c, n, n, r;
+        var ac, n, sa, E, n, x, j_1, ix, stressedLetterBefore, a, hl, n, p, n, c, n, n;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
+                    ac = e.target.closest('[data-alt]');
+                    if (ac) {
+                        n = noteOf();
+                        if (n && n.alts) {
+                            n.tr = n.alts[+ac.dataset.alt][0];
+                            n.trSrc = 'chosen';
+                            trCache_1[target_1 + ':' + phraseOf_1(n.s, n.e).toLowerCase()] = n.tr;
+                            ls_1.set('wl-trcache', trCache_1);
+                            save();
+                            render();
+                            renderMenu();
+                        }
+                        return [2 /*return*/];
+                    }
                     sa = e.target.closest('[data-a],[data-sm],[data-li]');
                     if (sa && M_1.contains(sa) && !sa.classList.contains('act')) {
                         E = menu_1.syl;
+                        if (sa.dataset.a === 'retr') {
+                            n = noteOf();
+                            if (n)
+                                doTranslate(n, true);
+                            return [2 /*return*/];
+                        }
                         if (sa.dataset.a === 'syledit') {
                             menu_1.syl = { mode: 'b', ws: phraseOf_1(menu_1.sel.s, menu_1.sel.e).split(' ').map(function (w) { var r = sylParts(w); if (r && r.parts && !r.one) {
                                     var c_1 = [];
@@ -1192,22 +1231,36 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     _a.label = 3;
                 case 3: return [2 /*return*/];
                 case 4:
-                    if (!(p === 'tr')) return [3 /*break*/, 6];
-                    n = ensureNote();
-                    menu_1.panel = 'tr';
-                    if (n.tr) {
-                        renderMenu();
-                        return [2 /*return*/];
+                    if (p === 'tr') {
+                        n = ensureNote();
+                        menu_1.panel = 'tr';
+                        if (n.tr) {
+                            renderMenu();
+                            return [2 /*return*/];
+                        }
+                        doTranslate(n, false);
                     }
+                    return [2 /*return*/];
+            }
+        });
+    }); });
+    function doTranslate(n, fresh) {
+        return __awaiter(this, void 0, void 0, function () { var r; return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
                     menu_1.busy = true;
                     renderMenu();
-                    return [4 /*yield*/, translate(n)];
-                case 5:
+                    return [4 /*yield*/, translate(n, fresh)];
+                case 1:
                     r = _a.sent();
                     menu_1.busy = false;
                     if (r) {
                         n.tr = r.tr;
                         n.trSrc = r.src;
+                        if (r.alts)
+                            n.alts = r.alts;
+                        else if (r.src !== 'saved')
+                            n.alts = null;
                         trCache_1[target_1 + ':' + phraseOf_1(n.s, n.e).toLowerCase()] = r.tr;
                         ls_1.set('wl-trcache', trCache_1);
                     }
@@ -1217,11 +1270,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         renderMenu();
                         place();
                     }
-                    _a.label = 6;
-                case 6: return [2 /*return*/];
+                    return [2 /*return*/];
             }
-        });
-    }); });
+        }); });
+    }
     $_1('#mClose').onclick = closeMenu;
     $_1('#mDel').onclick = function () { var n = noteOf(); if (n)
         cur_1.notes = cur_1.notes.filter(function (x) { return x !== n; }); menu_1.sel = null; M_1.classList.add('hide'); save(); render(); };
@@ -1481,10 +1533,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     function cardOf(n) {
         var ph = phraseOf_1(n.s, n.e);
         if (!n.ipa) {
-            var ps = ph.split(' ').map(pron);
-            if (ps.every(Boolean)) {
-                n.ipa = ps.map(function (p) { return p.ipa; }).join(' ');
-                n.ipaSrc = 'us';
+            var o = offlineIPA(ph);
+            if (o) {
+                n.ipa = o.ipa;
+                n.ipaSrc = o.src;
             }
         }
         return { n: n, en: ph, segs: ph.split(' ').map(function (w) { var r = sylParts(w); return r && r.parts && r.parts.length > 1 ? r.parts.map(function (t, i) { return ({ t: i === r.pri ? t.toUpperCase() : t.toLowerCase(), s: i === r.pri }); }) : [{ t: w, s: false }]; }), ipa: n.ipa, tr: n.tr, pos: n.pos, cm: n.cm, ctx: contextOf(n.s), hl: n.hl };
