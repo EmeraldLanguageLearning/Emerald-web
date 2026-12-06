@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="../legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" type="image/png" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Word Lens</title>
+<script>if (window.EmeraldAndroid)
+    document.write('<script src="../app-bridge.js"><\/script>');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, airy Emerald Language Learning reading desk
+   IDEA: a reader's annotated text: glosses written above the line, like a teacher's pencil notes
+   PICTURE: the learner's own text, wide-spaced, with green glosses and stress dots
+   COLOUR and TYPE: Emerald tokens, Montserrat headings, Open Sans text
+   LAYOUT: reading column + glossary sidebar (drawer under 960px) */
+:root{--emerald:#49B190;--emerald-link:#53AC90;--emerald-dark:#457865;--emerald-soft:#72B1A0;--hover:#3f9c7e;--text-strong:#323232;--text:#777;--ink:#3c3f3e;--bg:#fff;--bg-soft:#F9F9F9;--surface:#fff;--line:#DADADA;--line-strong:#BBB;--hl-y:#fff1a8;--hl-g:#c8efd9;--hl-b:#cfe4ff;--hl-p:#ffd6e3;--shadow:0 10px 30px rgba(0,0,0,.12);--fs:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--emerald-link:#6CCBAA;--emerald-dark:#8FD6BD;--emerald-soft:#7FC2AF;--text-strong:#ECEFEE;--text:#A9B3AF;--ink:#DCE2DF;--bg:#121614;--bg-soft:#1B201E;--surface:#181D1B;--line:#2C3330;--line-strong:#46504C;--hl-y:#5a5020;--hl-g:#1f4a37;--hl-b:#203c5e;--hl-p:#5a2638;--shadow:0 10px 30px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--emerald-link:#6CCBAA;--emerald-dark:#8FD6BD;--emerald-soft:#7FC2AF;--text-strong:#ECEFEE;--text:#A9B3AF;--ink:#DCE2DF;--bg:#121614;--bg-soft:#1B201E;--surface:#181D1B;--line:#2C3330;--line-strong:#46504C;--hl-y:#5a5020;--hl-g:#1f4a37;--hl-b:#203c5e;--hl-p:#5a2638;--shadow:0 10px 30px rgba(0,0,0,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+.btn{border:1px solid var(--emerald);background:var(--emerald);color:#fff;border-radius:4px;padding:9px 16px;min-height:44px;font-weight:600}
+.btn:hover{background:var(--hover);border-color:var(--hover)}
+.btn.o{background:transparent;color:var(--emerald-dark)}
+.btn.o:hover{background:var(--bg-soft)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px max(3vw,14px)}
+.logo{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px}
+.logo img{height:46px;width:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{background:#f4f6f5}}
+:root[data-theme=dark] .logo{background:#f4f6f5}
+.apptitle{font-family:Montserrat,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:var(--emerald-dark);font-size:1.05rem;margin:0}
+.sp{flex:1}
+.hbtn{background:none;border:0;color:var(--text);display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:4px;font-weight:600}
+.hbtn:hover{color:var(--emerald-link)}
+.lang{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden}
+.lang button{border:0;background:var(--surface);color:var(--emerald-dark);padding:6px 10px;min-height:36px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--emerald);color:#fff}
+@media (max-width:600px){.apptitle{display:none}.logo img{height:40px}.hbtn span{display:none}}
+</style>
+<header>
+  <a class="logo" id="logoLink" href="https://emeraldlanguagelearning.github.io/Emerald-web/" title="Emerald tools"><img alt="Emerald Language Learning" width="306" height="90" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATIAAABaCAMAAAAMyCp0AAAAYFBMVEX///9CsJFHeGVCsJFHeGVCsJFCsJFHeGVCsJFHeGVCsJFCsJFCsJFHeGVHeGVHeGVHeGUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+cqAbAAAAIHRSTlMA/v5tdSavRY64RssQ1CkRjgAAAAAAAAAAAAAAAAAAAHyN6jMAAAmlSURBVHja7ZzrtqsoDIC1CCLg5f2fdpRrCNd2tzNravlx1mkNEr+GkATcw/Brv/Zrv/Zrv1ZoVJzth6GTFZdy9E0y8p3kpmVZjrrIKbFsTV58zDVG1PchezweS13klHjMr/By1H7IcBNsbLTvMrU/I6Ny7Gg9ljZPhbZ9FTKFpiQTl0GJzEQVXapk2/xNyESMRVJ/hSTMuPohGwZsYqpy8Wz09sgU8mLSLJ7nt5LTrKGRpirrV/symjGi4Noui0vtjP9Rlf83MprBAe3u8mvpYspujCwhNlqzksJGalJlhGrMvhxZCkOaL1lYSk+zY88w+25kSubc1GVkl9sn1OCjOAiprwHfjUxmQ1WpeXCDhel/c5mAuCMyngehHRq1jo3quZpNP+n9kIlCFikvcAQAzMM1AdytkKls4h07e4dMPJGkfzGyQnEs4kP1BC0hy0/NZ5Dpqse8+89bNU0wV4E4bvs8z1s6wrz16xnJI2S0UN8RAKbU6ZIsCrPXkDkJn40ehsK22M9rJkvZDp+srlO2JL0fOJWd/Q2PLSlMZ/TE8uh2pfqYBAZI9by80qMy35eR7UvI2NeL2QxSeFyU3+NkP2Zq77ei7H9bYJcJI0j0bMiXppolJKTNlYidfhW+LyJzT+iZzQ+sMXiaFZdFjmTEFRVMZtRj2evIWvJDpWptkm5dZKQWS2kW57xZJzIzi9ZlMY+6bFbRxf7W0P9s/jGceMRM329CNSZPYHVd1r2GrClPa+VqX2IkbvIVbZIV6mVL2qa0omY8hlF29U7KzFjwNLvlNdtFADPTD3/1P6bpsM+4wT67cVJLBVlbntdr/OzkpPTsNDZXnsaqu8SYIsNTaHFr4RKb2YrcuvWCU1ShcxLblu0zJ4XOGFlbfuxtrFDPLsdm3ciCfnaSxj/5FItHgcIRfTWlU3nyiwqe3HlkbXnaS4y3jJK9jOzAfgQ88gIeZ0+JWWZHdD+4YOT6bBVkHfK8k5hoLxYqW8ie07YhZDsKs4/CEjKlC+hgI4q9dL9sn6mMrEO+08RUxzwmr62YceSFMxN4jwXzCPeYS/dbonkOR8kja8vT54AV0tHCzOxENreQPQoWCKbSUbvflPQ5isja8qLt9aPDBDV5+SKyvROZdilLul+1hmEg4MAzTbrmErIO+borY1zUNzpxHv8SsqET2fwotxKyORkg0M8h65CXFeui8VkgUpfP5Jn9afk7kS0dyIYnkQ1tZOgUmSLSAFHjdyD7i5X1HIWyZ6do0/XxzyLTfmaas20r1SSe9GUd8hknHscKlEFPxf5LZIUVs32/t66YtB5cwcOMsh3FfRpZPmaq3y/fZ30yLgPyovbQ8dk81g5J5IeRTXkTqN5vys20VvRfkxel02RpCk7a2dWnkZkfG+eYVzlpLt5vf6Qpw97MMSvyETKpS4mEn02kzES0vrJTSP7ryEqVjLUyYlqZSOrcjUpGLC/wzPMYGEW+TgVXJgVeGvIZ09uRDag85or0c2VEYyLrlpbC872a8pGJxAczdGYZvgrSouTu+MeR2R98Nbt185ErJi25AOEU2sD21FoB3ZKHVmTwSMkkmIuKhUlHfXxGySlG8PEX/vTBz2eRDWFrZc3tl2R/pMmX8v1+wVbToiGPDq2M3KwAdoLqs7I87DZZQYdRH3OsVH8+gCzawEt3oPJ2jfU4Z11Vi7q8DNOSR9tELKyhxOEQyfylkTsU/wKy85toWy5+s6jgCuYV7bE19jGr8iwYiHnm8zSxvLZI3BVqJ6TbXSLuCiPWw7HivtxnkF174n5Ozp3eM3A2AUlr0ajIE+/JBDw/wMKMo8bLu/VV2MnMPEFRLP58sM3niYn5qbPwzWMcvfICzktw4o5EZwvOg9lOWLkuVNuXBP5QDvdo/mnZZUEUPL5I5puxMhUdpQX+kNwEGcsjG+FaSAFf4hG5E2cD63vX5GsaiScmjFzT8xYSml+C7CbErC0ZEFcAQTgR2Mo8M2JIkaiLw8zvgszaiJ91zr+hlF2EK+qKRPROgDRvoNxsXjoy9sQid2EYx5Ue4oVdiUjnANTHKXK4T/NFCJtiSmtKY+5FQ+ITdpcTqJutl2EBoDgRIvmzZna5kB703Zx/tAB4TIzmTx4QVGIToFDL74TMgmL+L6+o4jv5prZoNumk3rpj4w2NzAdg8K3o4r6IFPkNFXIzZAJt+YraMQLpDx6AOrYc7tbCGxEsswuSUrs2S9gT7+V/7QrweiPD/Rr9E7HSe78qMj7usi4/sb3zVIIImnTy1zm4Tyxqm0pGTC7x+EpGlatvQ7fyLu+TTariUgzNz8UhhLmfiUU+0a4sbPQelqOeWJQk+zR+xOSS/w8IpGJVrr4N3Z44a1dvauhBJlwg4r51al3JPSeEWWtNkfmeWJToHWhuEl6MLL4U7mGuMBuuE4Ssrls2PX+h0aELGXO5PbFdrFrCfX/+oCyLzPfEoiRxogAZwU8noivCvvxHEbKqbm9iRocuZHTkNhQh7s+8aC0UuAMzmzEIme+ZiPYjC6P7K/y8WaSKRVbT7T3M6NCH7NSQjzZLlRqGUYtHWMcMMt8zEe1HFkb3V4h+BxyoYpBVdXvHGiDV0IdMnb8eNQzOb6Xe/rPlExhTn8E0RhZ6JqLdyMDoyMqAKtaX1XRr/ymudnShhk5kxFTJTdWIUPMXEfTWH0tsPUbme6aiZDxd89VoBhm8BEZ3ItT4MqCKRVbTbej421J/i2ABMv2Dmc9GNWbUcr+98mEURuZ7pqIkUSQNMgga/Rqa6DVQIFXcilnRrVbW6JqUzSwpIDOjK+1biXHyJPoliX9ChCz0TEV7rQyO7ovIFKvig4yybqVEgL0tSQrImAmTpA+GTvMX0F8I/XyXH0HIQM9EtNeXwdEvmGfZgQQpp4pHVtbtT3+/kvcV4gjOYZn79oyLkthKpSsm7JmIdiKLRrdzfAw+zqkSQtmibrWUs25pkvTWLvEDXC7YfrARtQIHhpg510BBJ9gzEe1EFo1uPgk3SYEqIPov6VZfB0iRGqf95V6o6zBEainpI2wCI2xhIxe9csU9sWgnsuge9grX8yRSpUO35uop0tIZerGpiUz7EBIS7MsFE7/BB/O4K+tzoeu1pjF7qgj2xKJm8TubwCPCS+geZngloZkKnGOWdOsq2IrLb8qrqFiogTQ3FcZzRJB3CG8AnEUvZDARn3kwh9xgTyyaq2TYz+ASuoePy+D6wRGyom4fr1zaeAbUzRT8xOHfx4dRz/mR4oqbsnEREM3Vy+xncAndw31U0SVuxurQ7dd+7dd+7dfu2P4BRxls8DKa1nkAAAAASUVORK5CYII="></a>
+  <h1 class="apptitle">Word Lens</h1>
+  <span class="sp"></span>
+  <button class="hbtn" id="libBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="myTexts">My texts</span></button>
+  <div class="lang" role="group" aria-label="Language"><button id="lgEN" aria-pressed="true">EN</button><button id="lgFR" aria-pressed="false">FR</button></div>
+</header>
+
+<style>
+.paste{max-width:820px;margin:0 auto;padding:clamp(24px,5vw,56px) max(4vw,16px)}
+.paste h2{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;color:var(--emerald-dark);font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;line-height:1.15;margin:0 0 10px}
+.paste .lead{text-align:center;margin:0 auto 26px;max-width:560px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-weight:600;color:var(--text-strong);font-size:.9rem;margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:4px;padding:10px 12px;font-size:16px;color:var(--ink)}
+.field textarea{min-height:min(46vh,380px);line-height:1.6;resize:vertical}
+.prow{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.warn{color:#b0603a;font-size:.9rem;margin-right:auto}
+</style>
+<section class="paste hide" id="pasteView">
+  <h2 data-i18n="pasteTitle">Paste your text</h2>
+  <p class="lead" data-i18n="pasteLead">Paste any English text. Formatting is removed and paragraphs are kept.</p>
+  <label class="field"><span data-i18n="titleLbl">Title (optional)</span><input id="pTitle" maxlength="80"></label>
+  <label class="field"><span data-i18n="textLbl">Text</span><textarea id="pText" spellcheck="false"></textarea></label>
+  <div class="prow"><span class="warn" id="pWarn"></span><button class="btn o" id="sampleBtn" data-i18n="sample">Try a sample text</button><button class="btn o hide" id="pCancel" data-i18n="cancel">Cancel</button><button class="btn" id="pGo" data-i18n="startReading">Start reading</button></div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) 360px;max-width:1280px;margin:0 auto;min-height:calc(100vh - 64px)}
+.reader{padding:clamp(18px,3vw,40px) max(4vw,16px) 140px}
+.rbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:760px;margin:0 auto 6px}
+.rbar input{flex:1 1 220px;border:0;border-bottom:1px solid transparent;background:none;font-family:Montserrat,sans-serif;font-weight:700;color:var(--text-strong);font-size:1.3rem;padding:4px 0}
+.rbar input:hover,.rbar input:focus{border-bottom-color:var(--line-strong);outline:none}
+.tool{border:1px solid var(--line);background:var(--surface);border-radius:4px;min-height:40px;min-width:40px;padding:0 10px;color:var(--text);font-weight:600}
+.tool:hover{color:var(--emerald-link);border-color:var(--emerald)}
+.hint{max-width:760px;margin:0 auto 10px;font-size:.88rem;color:var(--emerald-soft)}
+.text{max-width:760px;margin:0 auto;color:var(--ink);font-size:calc(1.12rem*var(--fs));line-height:3.1;-webkit-touch-callout:none}
+.text p{margin:0 0 .6em}
+@media (pointer:coarse){.text{-webkit-user-select:none;user-select:none}}
+.w{border-radius:3px;cursor:default}
+.w.sel{background:var(--emerald);color:#fff}
+.g{position:relative;border-radius:3px;cursor:pointer;padding:1px 0}
+.g.un{text-decoration:underline;-webkit-text-decoration-color:var(--emerald);text-decoration:underline 2px var(--emerald);text-underline-offset:.3em}
+.g.cmo{text-decoration:underline;-webkit-text-decoration-style:dotted;text-decoration:underline dotted 2px var(--emerald);text-underline-offset:.3em}
+.g.h-y{background:var(--hl-y)}.g.h-g{background:var(--hl-g)}.g.h-b{background:var(--hl-b)}.g.h-p{background:var(--hl-p)}
+.ann{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .05em);white-space:nowrap;font-size:.64em;line-height:1.2;color:var(--emerald-dark);font-weight:600;pointer-events:none;background:var(--bg);padding:0 3px;border-radius:3px}
+.syl{opacity:.8}
+.str{font-weight:700;color:var(--emerald-dark);position:relative}
+.str::before{content:'';position:absolute;left:50%;top:.02em;width:.26em;height:.26em;border-radius:50%;background:var(--emerald);transform:translate(-50%,-60%)}
+.g.has-ann .str::before{display:none}
+.dotsep{opacity:.45;font-weight:400}
+.cmk{display:inline-block;width:.7em;height:.7em;margin-left:2px;vertical-align:super;color:var(--emerald)}
+.g.pulse{animation:pulse 1.1s ease-in-out infinite;box-shadow:0 0 0 3px var(--emerald)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(73,177,144,.25)}}
+</style>
+<main class="work hide" id="workView">
+  <section class="reader">
+    <div class="rbar">
+      <input id="rTitle" aria-label="Title">
+      <button class="tool" id="fsDown" aria-label="Smaller text">A−</button>
+      <button class="tool" id="fsUp" aria-label="Larger text">A+</button>
+      <button class="tool" id="editBtn" data-i18n="editText">Edit text</button>
+    </div>
+    <p class="hint" data-i18n="hint">Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.</p>
+    <article class="text" id="text"></article>
+  </section>
+
+<style>
+.side{border-left:1px solid var(--line);background:var(--bg-soft);display:flex;flex-direction:column;position:-webkit-sticky;position:sticky;top:63px;height:calc(100vh - 63px)}
+.shead{padding:16px 18px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shead h2{font-family:Montserrat,sans-serif;font-weight:700;color:var(--text-strong);font-size:1rem;margin:0;text-transform:uppercase;letter-spacing:.03em}
+.count{background:var(--emerald);color:#fff;border-radius:999px;font-size:.78rem;padding:1px 9px;font-weight:700}
+.chips{display:flex;gap:6px;padding:0 18px 10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--text);min-height:34px}
+.chip[aria-pressed=true]{border-color:var(--emerald);color:var(--emerald-dark);box-shadow:inset 0 -2px 0 var(--emerald)}
+.glist{list-style:none;margin:0;padding:0 12px 20px;overflow:auto;flex:1}
+.gi{display:flex;gap:6px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-bottom:8px}
+.gi.on{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(73,177,144,.3)}
+.gmain{flex:1;text-align:left;background:none;border:0;padding:10px 12px;line-height:1.45}
+.gw{font-weight:700;color:var(--text-strong);font-size:1.02rem}
+.gw .s{color:var(--emerald-dark)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.gipa{font-size:.85rem;color:var(--text);font-family:'Open Sans','DejaVu Sans',sans-serif}
+.gtr{color:var(--emerald-dark);font-weight:600}
+.gcm{font-size:.85rem;font-style:italic}
+.pos{font-size:.75rem;color:var(--emerald-soft);margin-left:4px}
+.say{background:none;border:0;color:var(--emerald);min-width:44px;min-height:44px;display:grid;place-items:center}
+.empty{padding:20px 18px;font-size:.92rem}
+.pick{flex:none;width:30px;height:30px;margin:10px 0 0 10px;border:2px solid var(--line-strong);border-radius:6px;background:var(--surface);color:transparent;display:grid;place-items:center;padding:0}
+.pick[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.gfoot{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg-soft)}
+.gfoot .btn{flex:1}.gfoot .btn:disabled{opacity:.45;cursor:default}
+.dhandle{display:none}
+@media (max-width:959px){
+  .work{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:64vh;border-left:0;border-top:1px solid var(--line-strong);border-radius:14px 14px 0 0;box-shadow:var(--shadow);z-index:20;transform:translateY(calc(100% - 58px));transition:transform .28s ease}
+  .side.open{transform:none}
+  .dhandle{display:block;width:44px;height:5px;border-radius:3px;background:var(--line-strong);margin:8px auto 0}
+  .shead{cursor:pointer;padding-top:6px}
+  .glist{max-height:calc(64vh - 190px)}
+}
+</style>
+  <aside class="side" id="side">
+    <div class="dhandle"></div>
+    <div class="shead" id="shead"><h2 data-i18n="myWords">My words</h2><span class="count" id="gcount">0</span><span class="sp"></span><button class="tool hide" id="drawerToggle" aria-label="Open"><span>▴</span></button></div>
+    <div class="chips" id="chips"></div>
+    <ul class="glist" id="glist"></ul>
+    <div class="gfoot"><button class="tool" id="pickAll">Select all</button><button class="btn" id="mkCards">Flashcards</button></div>
+  </aside>
+</main>
+
+<style>
+#menu{position:fixed;z-index:50;width:min(360px,calc(100vw - 20px));background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:12px;color:var(--text)}
+#menu.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:100%;border-radius:14px 14px 0 0;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.mh{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.mh b{flex:1;text-align:center;color:var(--text-strong);font-size:1.08rem;line-height:1.3}
+.mx{border:0;background:none;min-width:40px;min-height:40px;border-radius:4px;color:var(--text);font-size:1.1rem}
+.mx:hover{background:var(--bg-soft);color:var(--emerald-link)}
+.mx:disabled{opacity:.3;cursor:default}
+.mrange{display:flex;justify-content:center;gap:4px;margin:-4px 0 8px}
+.mrange .mx{border:1px solid var(--line);font-weight:700;min-width:46px}
+.mdel{color:#b0603a!important;margin:0 8px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.act{border:1px solid var(--line);background:var(--bg-soft);border-radius:6px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.78rem;font-weight:600;color:var(--text);padding:4px}
+.act svg{width:22px;height:22px;color:var(--emerald)}
+.act[aria-pressed=true]{border-color:var(--emerald);background:var(--emerald);color:#fff}
+.act[aria-pressed=true] svg{color:#fff}
+.mpanel{margin-top:10px;font-size:.92rem}
+.sw{display:flex;gap:8px;align-items:center}
+.swb{width:36px;height:36px;border-radius:50%;border:2px solid var(--line-strong)}
+.swb[aria-pressed=true]{border-color:var(--emerald-dark);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--emerald)}
+.swn{background:repeating-linear-gradient(45deg,var(--surface) 0 5px,var(--line) 5px 7px)}
+.mpanel input,.mpanel textarea{width:100%;border:1px solid var(--line-strong);border-radius:4px;padding:8px 10px;background:var(--surface);color:var(--ink);font-size:16px}
+.mpanel textarea{min-height:70px}
+.src{font-size:.78rem;color:var(--emerald-soft)}
+.stbig{font-size:1.2rem;color:var(--text-strong);font-weight:600}
+.mf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.lnk{background:none;border:0;color:#b0603a;font-weight:600;min-height:40px;padding:0 6px}
+.mwarn{font-size:.8rem;color:#b0603a}
+.lnk2{background:none;border:0;color:var(--emerald-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:8px 0 0;min-height:36px}
+.segc{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden}
+.segc button{border:0;background:var(--surface);color:var(--emerald-dark);font-weight:600;padding:6px 14px;min-height:38px}
+.segc button[aria-pressed=true]{background:var(--emerald);color:#fff}
+.sylw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px 0;font-size:1.45rem}
+.lt{min-width:26px;min-height:46px;border:0;background:none;font-weight:600;color:var(--text-strong);padding:0 2px;border-radius:4px}
+.lt:hover{background:var(--bg-soft)}
+.lt.on{color:var(--emerald-dark);background:var(--hl-g)}
+.cut{color:var(--emerald);font-weight:700;padding:0 1px}
+.sylb{display:flex;align-items:center;gap:6px;margin-top:8px}.sylb .btn{min-height:40px;padding:6px 12px}
+</style>
+<div id="menu" class="hide" role="dialog" aria-modal="false" aria-labelledby="mPhrase">
+  <div class="mh"><b id="mPhrase"></b><button class="mx" id="mClose" aria-label="Close">✕</button></div>
+  <div class="mrange">
+    <button class="mx" id="mPrev">＋‹</button><button class="mx" id="mShrinkL">−‹</button>
+    <button class="mx mdel" id="mDel" aria-label="Delete"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+    <button class="mx" id="mShrinkR">›−</button><button class="mx" id="mNext">›＋</button>
+  </div>
+  <div class="acts">
+    <button class="act" data-p="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span data-i18n="aHl">Highlight</span></button>
+    <button class="act" data-p="tr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-i18n="aTr">Translate</span></button>
+    <button class="act" data-p="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M4 20c1.5-5 3-7 4-7s2 3 4 3 3-6 4-6 2.5 4 4 10"/></svg><span data-i18n="aSt">Stress</span></button>
+    <button class="act" data-p="cm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="aCm">Comment</span></button>
+  </div>
+  <div class="mpanel" id="mPanel"></div>
+  <div class="mf"><span class="mwarn" id="mWarn"></span></div>
+</div>
+
+<style>
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.35);z-index:60;display:grid;place-items:center;padding:16px}
+.dlg{background:var(--surface);border-radius:8px;box-shadow:var(--shadow);width:min(560px,100%);max-height:88vh;overflow:auto;padding:22px}
+.dlg h2{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;color:var(--emerald-dark);font-size:1.6rem;margin:0 0 14px;text-align:center}
+.dlg h3{font-family:Montserrat,sans-serif;font-weight:700;color:var(--text-strong);font-size:.95rem;margin:20px 0 8px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.tl li.cur .tn{color:var(--emerald-dark)}
+.tn{flex:1;text-align:left;background:none;border:0;padding:6px 0;min-height:44px;font-weight:600;color:var(--text-strong);line-height:1.3}
+.tn small{display:block;font-weight:400;color:var(--text)}
+.brow{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:.82rem;margin-top:8px}
+.cred{margin-top:16px;font-size:.82rem}.cred summary{cursor:pointer;font-weight:600;color:var(--emerald-dark);min-height:32px}.cred ul{padding-left:18px;margin:6px 0}.cred a{color:var(--emerald-link)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text-strong);color:var(--bg);padding:8px 16px;border-radius:4px;z-index:70;font-size:.9rem;max-width:90vw}
+</style>
+<div class="ov hide" id="lib" role="dialog" aria-modal="true" aria-labelledby="libH">
+  <div class="dlg">
+    <h2 id="libH" data-i18n="myTexts">My texts</h2>
+    <button class="btn" id="newBtn" data-i18n="newText">New text</button>
+    <ul class="tl" id="tlist"></ul>
+    <h3 data-i18n="transInto">Translate into</h3>
+    <label class="field"><select id="target"></select></label>
+    <h3 data-i18n="backup">Backup</h3>
+    <div class="brow"><button class="btn o" id="expBtn" data-i18n="export">Export my texts</button><label class="btn o" style="display:inline-flex;align-items:center"><span data-i18n="import">Import</span><input type="file" id="impIn" accept=".json,application/json" hidden></label></div>
+    <details class="cred"><summary data-i18n="credits">Credits</summary><ul>
+      <li>Pronunciation and stress: <a href="http://www.speech.cs.cmu.edu/cgi-bin/cmudict">CMU Pronouncing Dictionary</a>, Carnegie Mellon University (BSD licence).</li>
+      <li>Syllables: <a href="https://www.gutenberg.org/ebooks/3204">Moby Hyphenator II</a> by Grady Ward (public domain).</li>
+      <li>British IPA online: <a href="https://dictionaryapi.dev/">Free Dictionary API</a> (Wiktionary, CC BY-SA). Translation suggestions online: <a href="https://mymemory.translated.net/">MyMemory</a>.</li>
+      <li>3D cards: <a href="https://threejs.org/">three.js</a> (MIT). PDF: <a href="https://github.com/parallax/jsPDF">jsPDF</a> (MIT) with <a href="https://dejavu-fonts.github.io/">DejaVu fonts</a>.</li>
+    </ul></details>
+    <p class="note" data-i18n="privacy">Your texts and notes stay on this device. Use Export to move them to another device.</p>
+    <div class="prow"><button class="btn o" id="libClose" data-i18n="close">Close</button></div>
+  </div>
+</div>
+<style>
+#deck{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:flex;flex-direction:column;background:radial-gradient(120% 90% at 50% 30%,var(--surface),var(--bg-soft) 70%);opacity:0;transition:opacity .35s ease}
+#deck.on{opacity:1}
+.dtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px max(3vw,12px);border-bottom:1px solid var(--line);background:var(--surface)}
+.dtop b{font-family:Montserrat,sans-serif;font-weight:400;text-transform:uppercase;color:var(--emerald-dark);letter-spacing:.04em}
+#dProg{font-weight:600;color:var(--text-strong);font-variant-numeric:tabular-nums}
+.dstage{position:relative;flex:1;min-height:0;touch-action:none;cursor:grab}
+.dstage canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
+#dFb{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:16px}
+.fbc{position:static!important;width:min(92%,640px)!important;height:auto!important;filter:drop-shadow(0 12px 24px rgba(0,0,0,.18));transition:transform .2s}
+.dhint{text-align:center;font-size:.85rem;color:var(--emerald-soft);margin:0;padding:4px 12px 0}
+.dbar{display:flex;justify-content:center;gap:10px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}
+.dbar .btn{min-width:110px}
+.dend{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:var(--bg-soft);background:color-mix(in srgb,var(--bg-soft) 82%,transparent);padding:16px}
+.dend>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);padding:26px;text-align:center;width:min(420px,100%)}
+.dend h2{font-family:Montserrat,sans-serif;font-weight:300;text-transform:uppercase;color:var(--emerald-dark);font-size:1.8rem;margin:0 0 6px}
+.dend .brow{justify-content:center;margin-top:16px}
+#dShuf{display:inline-flex;align-items:center;gap:6px}
+#deck.done .dbar,#deck.done .dhint{visibility:hidden}
+@media (max-width:600px){.dtop{gap:5px;padding:8px 10px}.dtop .tool{padding:0 7px;min-height:38px;min-width:38px;font-size:.88rem}.dtop .mx{min-width:36px}.dtop b,#dShuf .lbl{display:none}#dProg{font-size:.88rem}.dbar .btn{min-width:0;flex:1}}
+</style>
+<div id="deck" class="hide" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dtop"><b id="dTitle" data-i18n="cards">Flashcards</b><span id="dProg"></span><span class="sp"></span>
+    <button class="tool" id="dDir" title="Swap sides">EN → FR</button><button class="tool" id="dShuf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg><span class="lbl" data-i18n="shuffle">Shuffle</span></button><button class="tool" id="dPdf">PDF</button><button class="tool" id="dCsv">CSV</button><button class="mx" id="dClose" aria-label="Close">✕</button></div>
+  <div class="dstage" id="dStage"><canvas id="dCv"></canvas><div id="dFb" class="hide"></div>
+    <div class="dend hide" id="dEnd"><div><h2 id="dEndT"></h2><p id="dEndP"></p><div class="brow"><button class="btn" id="dMissed"></button><button class="btn o" id="dRestart" data-i18n="dRestart">Start again</button><button class="btn o" id="dEndClose" data-i18n="close">Close</button></div></div></div>
+  </div>
+  <p class="dhint" data-i18n="dHint">Tap the card to flip it. Swipe right if you know it, left to see it again.</p>
+  <div class="dbar"><button class="btn o" id="dAgain" data-i18n="dAgain">← Again</button><button class="btn o" id="dFlip" data-i18n="dFlip">Flip</button><button class="btn" id="dKnow" data-i18n="dKnow">Know →</button></div>
+</div>
+<div class="toast hide" id="toast" role="status"></div>
+
+<script>var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
+    };
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
+var __read = (this && this.__read) || function (o, n) {
+    var m = typeof Symbol === "function" && o[Symbol.iterator];
+    if (!m) return o;
+    var i = m.call(o), r, ar = [], e;
+    try {
+        while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+    }
+    catch (error) { e = { error: error }; }
+    finally {
+        try {
+            if (r && !r.done && (m = i["return"])) m.call(i);
+        }
+        finally { if (e) throw e.error; }
+    }
+    return ar;
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+{
+    var $_1 = function (s) { return document.querySelector(s); };
+    var esc_1 = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); };
+    // pointer events, with a touch fallback for older iPads (Safari before 13)
+    function onPtr(el, type, fn) { if (window.PointerEvent) {
+        el.addEventListener('pointer' + type, fn);
+        return;
+    } var tt = { down: 'touchstart', move: 'touchmove', up: 'touchend', cancel: 'touchcancel' }[type]; el.addEventListener(tt, function (e) { var t = e.changedTouches && e.changedTouches[0]; if (!t)
+        return; fn({ clientX: t.clientX, clientY: t.clientY, pointerType: 'touch', target: e.target, pointerId: 0, button: 0 }); }, { passive: true }); }
+    // where Word Lens runs: Claude artifact, Emerald app/website (../index.html is the tools home), or the Windows desktop app
+    var DESKTOP = /tauri/i.test(location.protocol + '//' + location.host) || !!window.__TAURI_INTERNALS__;
+    var IN_SUITE = !!window.EmeraldAndroid || /appassets\.androidplatform\.net|github\.io$/.test(location.host);
+    var ls_1 = { get: function (k, d) { try {
+            var v = localStorage.getItem(k);
+            return v == null ? d : JSON.parse(v);
+        }
+        catch (e) {
+            return d;
+        } }, set: function (k, v) { try {
+            localStorage.setItem(k, JSON.stringify(v));
+        }
+        catch (e) { } } };
+    var STR_1 = { en: { myTexts: 'My texts', pasteTitle: 'Paste your text', pasteLead: 'Paste any English text. Formatting is removed and paragraphs are kept.', titleLbl: 'Title (optional)', textLbl: 'Text', sample: 'Try a sample text', cancel: 'Cancel', startReading: 'Start reading', editText: 'Edit text', hint: 'Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.', myWords: 'My words', aHl: 'Highlight', aTr: 'Translate', aSt: 'Stress', aCm: 'Comment', remove: 'Remove note', addBefore: 'Add the word before', addAfter: 'Add the word after', dropFirst: 'Remove the first word', dropLast: 'Remove the last word', cancelSel: 'Cancel the selection', newText: 'New text', transInto: 'Translate into', backup: 'Backup', export: 'Export my texts', import: 'Import', credits: 'Credits', privacy: 'Your texts and notes stay on this device. Use Export to move them to another device.', close: 'Close', fAll: 'All', fTr: 'Translated', fCm: 'Comments', empty: 'No words yet. Long-press a word in the text to add it here.', untitled: 'Untitled text', notesN: '{n} notes', open: 'Open', del: 'Delete', sure: 'Sure?', loading: 'Translating…', trFail: 'No translation found. Type your own.', typeTr: 'Your translation', src_saved: 'saved earlier', src_claude: 'suggested by Claude', src_online: 'MyMemory (online)', src_offline: 'built-in word list', src_edited: 'your translation', stNone: 'Syllable split not sure for this word: check the IPA, or fix it yourself.', sylFix: 'Fix syllables', modeSplit: 'Split', modeStress: 'Stress', helpSplit: 'Tap a letter to start a new syllable there (tap again to join).', helpStress: 'Tap the stressed syllable.', sylSave: 'Save', sylReset: 'Use the dictionary', sylSaved: 'Saved: used in all your texts and flashcards.', sylFrom: 'Syllables:', syl_you: 'your correction', syl_claude: 'suggested by Claude', syl_dict: 'dictionary', ipaUK: 'UK', ipaUS: 'US (offline)', cmPh: 'Your comment…', replaces: 'Replaces {n} overlapping note(s).', editWarn: 'Saving a changed text removes its {n} notes.', needText: 'Paste a text first.', exported: 'Export saved.', copied: 'Export copied to the clipboard.', imported: '{n} text(s) imported.', impFail: 'This file could not be read.', hlNone: 'None', say: 'Listen', sampleMark: 'Sample text written for Word Lens.', stressOf: 'stress on syllable {i} of {n}', pickOne: 'Add to flashcards', pickAll: 'Select all', pickNone: 'Clear all', mkCards: 'Flashcards ({n})', pickFirst: 'Tick the words you want first.', cards: 'Flashcards', shuffle: 'Shuffle', dHint: 'Tap the card to flip it. Swipe right if you know it, left to see it again.', dAgain: '← Again', dFlip: 'Flip', dKnow: 'Know →', dProg: 'Card {k} of {n} · known {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Deck done', dScore: 'You knew {x} of {n} cards the first time.', dMissed: 'Practise the {n} missed', dRestart: 'Start again', dlFail: 'The file could not be saved.', pdfHow: 'Cut along the dotted lines, fold on the green line: English on one side, translation on the other.' },
+        fr: { myTexts: 'Mes textes', pasteTitle: 'Collez votre texte', pasteLead: 'Collez un texte en anglais. La mise en forme est supprimée, les paragraphes sont conservés.', titleLbl: 'Titre (facultatif)', textLbl: 'Texte', sample: 'Essayer un texte exemple', cancel: 'Annuler', startReading: 'Commencer la lecture', editText: 'Modifier le texte', hint: 'Appui long sur un mot (clic droit sur ordinateur) pour l’annoter. Sélectionnez plusieurs mots pour annoter une expression.', myWords: 'Mes mots', aHl: 'Surligner', aTr: 'Traduire', aSt: 'Accent', aCm: 'Commentaire', remove: 'Supprimer la note', addBefore: 'Ajouter le mot précédent', addAfter: 'Ajouter le mot suivant', dropFirst: 'Retirer le premier mot', dropLast: 'Retirer le dernier mot', cancelSel: 'Annuler la sélection', newText: 'Nouveau texte', transInto: 'Traduire en', backup: 'Sauvegarde', export: 'Exporter mes textes', import: 'Importer', credits: 'Crédits', privacy: 'Vos textes et vos notes restent sur cet appareil. Utilisez Exporter pour les transférer sur un autre appareil.', close: 'Fermer', fAll: 'Tous', fTr: 'Traduits', fCm: 'Commentaires', empty: 'Aucun mot pour l’instant. Faites un appui long sur un mot du texte pour l’ajouter ici.', untitled: 'Texte sans titre', notesN: '{n} notes', open: 'Ouvrir', del: 'Supprimer', sure: 'Confirmer ?', loading: 'Traduction…', trFail: 'Aucune traduction trouvée. Saisissez la vôtre.', typeTr: 'Votre traduction', src_saved: 'déjà enregistrée', src_claude: 'proposée par Claude', src_online: 'MyMemory (en ligne)', src_offline: 'liste de mots intégrée', src_edited: 'votre traduction', stNone: 'Découpage incertain pour ce mot : vérifiez l’API, ou corrigez-le vous-même.', sylFix: 'Corriger les syllabes', modeSplit: 'Couper', modeStress: 'Accent', helpSplit: 'Touchez une lettre pour commencer une nouvelle syllabe (touchez à nouveau pour joindre).', helpStress: 'Touchez la syllabe accentuée.', sylSave: 'Enregistrer', sylReset: 'Utiliser le dictionnaire', sylSaved: 'Enregistré : utilisé dans tous vos textes et cartes.', sylFrom: 'Syllabes :', syl_you: 'votre correction', syl_claude: 'proposées par Claude', syl_dict: 'dictionnaire', ipaUK: 'UK', ipaUS: 'US (hors ligne)', cmPh: 'Votre commentaire…', replaces: 'Remplace {n} note(s) qui se chevauchent.', editWarn: 'Enregistrer un texte modifié supprime ses {n} notes.', needText: 'Collez d’abord un texte.', exported: 'Export enregistré.', copied: 'Export copié dans le presse-papiers.', imported: '{n} texte(s) importé(s).', impFail: 'Impossible de lire ce fichier.', hlNone: 'Aucun', say: 'Écouter', sampleMark: 'Texte exemple rédigé pour Word Lens.', stressOf: 'accent sur la syllabe {i} sur {n}', pickOne: 'Ajouter aux cartes', pickAll: 'Tout cocher', pickNone: 'Tout décocher', mkCards: 'Cartes ({n})', pickFirst: 'Cochez d’abord les mots voulus.', cards: 'Cartes', shuffle: 'Mélanger', dHint: 'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.', dAgain: '← À revoir', dFlip: 'Retourner', dKnow: 'Je sais →', dProg: 'Carte {k} sur {n} · sues {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Paquet terminé', dScore: 'Vous connaissiez {x} cartes sur {n} du premier coup.', dMissed: 'Revoir les {n} manquées', dRestart: 'Recommencer', dlFail: 'Impossible d’enregistrer le fichier.', pdfHow: 'Découpez le long des pointillés, pliez sur la ligne verte : anglais d’un côté, traduction de l’autre.' } };
+    var LANG_1 = ls_1.get('ell-lang', 'en') === 'fr' ? 'fr' : 'en';
+    var T_1 = function (k, v) { var s = (STR_1[LANG_1][k] != null ? STR_1[LANG_1][k] : STR_1.en[k]) || k; if (v)
+        for (var x in v)
+            s = s.split('{' + x + '}').join(v[x]); return s; };
+    function applyStatic() { document.documentElement.lang = LANG_1; document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = T_1(e.dataset.i18n); }); $_1('#lgEN').setAttribute('aria-pressed', LANG_1 === 'en'); $_1('#lgFR').setAttribute('aria-pressed', LANG_1 === 'fr'); $_1('#pText').placeholder = LANG_1 === 'fr' ? 'Collez votre texte ici…' : 'Paste your text here…'; }
+    function setLang(l) { LANG_1 = l; ls_1.set('ell-lang', l); applyStatic(); renderChips(); renderGloss(); renderLib(); if (menu_1.sel)
+        renderMenu(); if (D_1.open) {
+        prog();
+        if (!$_1('#dEnd').classList.contains('hide'))
+            finish();
+    } }
+    var TARGETS_1 = [['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português'], ['nl', 'Nederlands'], ['pl', 'Polski'], ['bg', 'Български']];
+    var target_1 = ls_1.get('wl-target', 'fr');
+    /* ---------- built-in EN→FR fallback list ---------- */
+    var FR_1 = {};
+    ('aircraft:avion,aeroplane:avion,airplane:avion,plane:avion,engine:moteur,wing:aile,tail:queue,fuselage:fuselage,cockpit:poste de pilotage,pilot:pilote,crew:équipage,runway:piste,taxiway:voie de circulation,hangar:hangar,mechanic:mécanicien,maintenance:maintenance,inspection:inspection,check:vérification,checklist:liste de vérification,fuel:carburant,tank:réservoir,oil:huile,leak:fuite,pressure:pression,gauge:jauge,tyre:pneu,tire:pneu,wheel:roue,brake:frein,landing:atterrissage,gear:train,propeller:hélice,blade:pale,rudder:gouverne de direction,elevator:gouverne de profondeur,aileron:aileron,flap:volet,spar:longeron,rivet:rivet,bolt:boulon,nut:écrou,screw:vis,washer:rondelle,wire:fil,cable:câble,hose:durite,pipe:tuyau,valve:soupape,pump:pompe,filter:filtre,spark:étincelle,plug:bougie,battery:batterie,switch:interrupteur,light:lumière,warning:avertissement,damage:dommage,crack:fissure,corrosion:corrosion,wear:usure,torque:couple de serrage,wrench:clé,tool:outil,toolbox:caisse à outils,manual:manuel,logbook:carnet de route,signature:signature,release:remise en service,flight:vol,weather:météo,wind:vent,cloud:nuage,rain:pluie,ice:glace,icing:givrage,storm:orage,visibility:visibilité,altitude:altitude,speed:vitesse,heading:cap,tower:tour de contrôle,controller:contrôleur,clearance:autorisation,approach:approche,departure:départ,arrival:arrivée,delay:retard,passenger:passager,safety:sécurité,emergency:urgence,fire:incendie,smoke:fumée,noise:bruit,vibration:vibration,spacecraft:vaisseau spatial,satellite:satellite,launch:lancement,orbit:orbite,rocket:fusée,mission:mission,ground:sol,station:station,antenna:antenne,signal:signal,data:données,sensor:capteur,panel:panneau,solar:solaire,morning:matin,evening:soir,day:jour,week:semaine,year:année,time:temps,minute:minute,hour:heure,team:équipe,manager:responsable,customer:client,meeting:réunion,report:rapport,task:tâche,job:travail,work:travail,problem:problème,issue:problème,question:question,answer:réponse,reason:raison,result:résultat,change:changement,part:pièce,piece:pièce,surface:surface,edge:bord,side:côté,front:avant,rear:arrière,left:gauche,right:droite,top:haut,bottom:bas,inside:intérieur,outside:extérieur,small:petit,large:grand,big:grand,new:nouveau,old:ancien,loose:desserré,tight:serré,worn:usé,damaged:endommagé,clean:propre,dirty:sale,dry:sec,wet:mouillé,hot:chaud,cold:froid,careful:prudent,ready:prêt,available:disponible,necessary:nécessaire,serviceable:en état de service,unserviceable:hors service,inspect:inspecter,replace:remplacer,remove:déposer,install:installer,repair:réparer,tighten:serrer,loosen:desserrer,measure:mesurer,record:consigner,sign:signer,notice:remarquer,find:trouver,found:trouvé,report:signaler,refuel:ravitailler,drain:purger,start:démarrer,stop:arrêter,walk:marcher,around:autour,before:avant,after:après,during:pendant,while:pendant que,although:bien que,however:cependant,therefore:donc,because:parce que,quickly:rapidement,slowly:lentement,carefully:soigneusement,always:toujours,never:jamais,usually:habituellement,already:déjà,still:encore,again:de nouveau,walkaround:tour avion,stand:tenir debout,hand:main,eye:œil,torch:lampe torche,flashlight:lampe torche,ladder:échelle,cover:capot,cowling:capot moteur,door:porte,window:hublot,seat:siège,belt:ceinture,harness:harnais,stain:tache,drop:goutte,puddle:flaque,trail:trace,scratch:rayure,dent:bosse,bird:oiseau,strike:impact').split(',').forEach(function (p) { var i = p.indexOf(':'); FR_1[p.slice(0, i)] = p.slice(i + 1); });
+    function lemmas(w) { w = w.toLowerCase().replace(/[’]/g, "'"); var o = [w]; if (/ies$/.test(w))
+        o.push(w.slice(0, -3) + 'y'); if (/es$/.test(w))
+        o.push(w.slice(0, -2)); if (/s$/.test(w))
+        o.push(w.slice(0, -1)); if (/ed$/.test(w)) {
+        o.push(w.slice(0, -2));
+        o.push(w.slice(0, -1));
+    } if (/ing$/.test(w)) {
+        o.push(w.slice(0, -3));
+        o.push(w.slice(0, -3) + 'e');
+    } if (/ly$/.test(w))
+        o.push(w.slice(0, -2)); return o; }
+    function offlineTr(ph) {
+        var e_1, _a;
+        if (target_1 !== 'fr')
+            return '';
+        var k = ph.toLowerCase();
+        if (FR_1[k])
+            return FR_1[k];
+        if (/\s/.test(k))
+            return '';
+        try {
+            for (var _b = __values(lemmas(k)), _c = _b.next(); !_c.done; _c = _b.next()) {
+                var l = _c.value;
+                if (FR_1[l])
+                    return FR_1[l];
+            }
+        }
+        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        finally {
+            try {
+                if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+            }
+            finally { if (e_1) throw e_1.error; }
+        }
+        return '';
+    }
+    /* ---------- pronunciation dictionary (CMU, offline) ---------- */
+    var PH_1 = 'AA AE AH AO AW AY B CH D DH EH ER EY F G HH IH IY JH K L M N NG OW OY P R S SH T TH UH UW V W Y Z ZH'.split(' ');
+    var CHS_1 = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM';
+    var IPA_1 = { AA: 'ɑ', AE: 'æ', AH: 'ʌ', AO: 'ɔ', AW: 'aʊ', AY: 'aɪ', B: 'b', CH: 'tʃ', D: 'd', DH: 'ð', EH: 'ɛ', ER: 'ɝ', EY: 'eɪ', F: 'f', G: 'ɡ', HH: 'h', IH: 'ɪ', IY: 'i', JH: 'dʒ', K: 'k', L: 'l', M: 'm', N: 'n', NG: 'ŋ', OW: 'oʊ', OY: 'ɔɪ', P: 'p', R: 'r', S: 's', SH: 'ʃ', T: 't', TH: 'θ', UH: 'ʊ', UW: 'u', V: 'v', W: 'w', Y: 'j', Z: 'z', ZH: 'ʒ' };
+    var VOW_1 = new Set('AA AE AH AO AW AY EH ER EY IH IY OW OY UH UW'.split(' '));
+    var ONS_1 = new Set('pl pr bl br tr dr kl kr ɡl ɡr fl fr θr ʃr sp st sk sm sn sl sw tw kw dw pj bj kj mj fj hj vj'.split(' '));
+    var CMU_1 = null, cmuLoading_1 = null;
+    function loadCMU() { if (CMU_1)
+        return Promise.resolve(CMU_1); if (cmuLoading_1)
+        return cmuLoading_1; cmuLoading_1 = fetch('cmu.json').then(function (r) { return r.json(); }).then(function (a) {
+        var e_2, _a;
+        var m = new Map();
+        try {
+            for (var a_1 = __values(a), a_1_1 = a_1.next(); !a_1_1.done; a_1_1 = a_1.next()) {
+                var l = a_1_1.value;
+                var p = l.split(' ');
+                m.set(p[0], [p[1], p[2] || '', p[3] || '', p[4] || '']);
+            }
+        }
+        catch (e_2_1) { e_2 = { error: e_2_1 }; }
+        finally {
+            try {
+                if (a_1_1 && !a_1_1.done && (_a = a_1.return)) _a.call(a_1);
+            }
+            finally { if (e_2) throw e_2.error; }
+        }
+        CMU_1 = m;
+        return m;
+    }).catch(function () { cmuLoading_1 = null; return null; }); return cmuLoading_1; }
+    function pron(word) {
+        if (!CMU_1)
+            return null;
+        var w = word.toLowerCase().replace(/[’]/g, "'"), e = CMU_1.get(w);
+        if (!e)
+            return null;
+        var ph = [], st = [];
+        var c = e[0];
+        for (var i = 0; i < c.length; i++) {
+            var p = PH_1[CHS_1.indexOf(c[i])];
+            var s = '';
+            if (/[012]/.test(c[i + 1] || '')) {
+                s = c[i + 1];
+                i++;
+            }
+            ph.push(p);
+            st.push(s);
+        }
+        var syl = [];
+        ph.forEach(function (p, i) { if (VOW_1.has(p))
+            syl.push(st[i]); });
+        var pri = syl.indexOf('1');
+        if (pri < 0)
+            pri = syl.indexOf('2');
+        if (pri < 0)
+            pri = 0;
+        // IPA with stress marks
+        var sym = ph.map(function (p, i) { return p === 'AH' && st[i] === '0' ? 'ə' : p === 'ER' && st[i] === '0' ? 'ɚ' : IPA_1[p]; });
+        var marks = {};
+        var lastV = -1;
+        ph.forEach(function (p, i) { if (VOW_1.has(p)) {
+            if (st[i] === '1' || st[i] === '2') {
+                var k = i;
+                var cons = [];
+                for (var j = i - 1; j > lastV; j--)
+                    cons.unshift(j);
+                if (lastV < 0)
+                    k = 0;
+                else if (cons.length) {
+                    k = cons[cons.length - 1];
+                    if (cons.length >= 2 && ONS_1.has(sym[cons[cons.length - 2]] + sym[cons[cons.length - 1]]))
+                        k = cons[cons.length - 2];
+                }
+                if (syl.length > 1)
+                    marks[k] = st[i] === '1' ? 'ˈ' : 'ˌ';
+            }
+            lastV = i;
+        } });
+        var ipa = sym.map(function (s, i) { return (marks[i] || '') + s; }).join('');
+        var cuts = e[1] ? e[1].split(',').map(Number) : [];
+        var n = syl.length;
+        if (e[2]) {
+            var o = e[2].split('.');
+            n = +o[0];
+            pri = +o[1];
+        }
+        var alt = e[3] ? e[3].split(',').map(Number) : null;
+        return { n: n, pri: pri, ipa: ipa, cuts: cuts, alt: alt, known: !!e[1] || n <= 1 };
+    }
+    /* syllables: your correction > Claude > British IPA check > dictionaries (Moby + CMU) */
+    var SYL_1 = ls_1.get('wl-syl', {}), SYLA_1 = ls_1.get('wl-syl-auto', {}), UKIPA_1 = {};
+    var splitAt_1 = function (w, cuts) {
+        var e_3, _a;
+        var o = [];
+        var a = 0;
+        try {
+            for (var cuts_1 = __values(cuts), cuts_1_1 = cuts_1.next(); !cuts_1_1.done; cuts_1_1 = cuts_1.next()) {
+                var c = cuts_1_1.value;
+                o.push(w.slice(a, c));
+                a = c;
+            }
+        }
+        catch (e_3_1) { e_3 = { error: e_3_1 }; }
+        finally {
+            try {
+                if (cuts_1_1 && !cuts_1_1.done && (_a = cuts_1.return)) _a.call(cuts_1);
+            }
+            finally { if (e_3) throw e_3.error; }
+        }
+        o.push(w.slice(a));
+        return o;
+    };
+    function ipaSyl(ipa) {
+        var e_4, _a;
+        var t = String(ipa).replace(/[\/\[\]]/g, '').split(/[\s,]+/)[0];
+        var V = 'aeiouyæɑɒɔəɛɜɪʊʌɐøœɘɵɤɯʉɨɚɝ';
+        var n = 0, pri = 0, mark = false, inV = false;
+        try {
+            for (var t_1 = __values(t), t_1_1 = t_1.next(); !t_1_1.done; t_1_1 = t_1.next()) {
+                var ch = t_1_1.value;
+                if (ch === 'ˈ') {
+                    mark = true;
+                    inV = false;
+                    continue;
+                }
+                if (ch === 'ˌ' || ch === '.') {
+                    inV = false;
+                    continue;
+                }
+                if (V.indexOf(ch) >= 0 || ch === '\u0329') {
+                    if (!inV) {
+                        if (mark) {
+                            pri = n;
+                            mark = false;
+                        }
+                        n++;
+                    }
+                    inV = true;
+                }
+                else if (ch !== 'ː' && ch !== 'ˑ' && ch !== '\u032F')
+                    inV = false;
+            }
+        }
+        catch (e_4_1) { e_4 = { error: e_4_1 }; }
+        finally {
+            try {
+                if (t_1_1 && !t_1_1.done && (_a = t_1.return)) _a.call(t_1);
+            }
+            finally { if (e_4) throw e_4.error; }
+        }
+        return n ? { n: n, pri: pri } : null;
+    }
+    function sylParts(word) {
+        var k = word.toLowerCase().replace(/[’]/g, "'");
+        var m = SYL_1[k] || SYLA_1[k];
+        if (m && m.c.every(function (c) { return c > 0 && c < word.length; }))
+            return { parts: splitAt_1(word, m.c), pri: Math.min(m.p, m.c.length), src: SYL_1[k] ? 'you' : 'claude', p: { n: m.c.length + 1 } };
+        var p = pron(word);
+        if (!p)
+            return null;
+        var n = p.n, pri = p.pri, cuts = p.known ? p.cuts : null;
+        var u = UKIPA_1[k] && ipaSyl(UKIPA_1[k]);
+        if (u) {
+            if (p.alt && p.alt.length + 1 === u.n) {
+                cuts = p.alt;
+                n = u.n;
+                pri = u.pri;
+            }
+            else if (cuts && cuts.length + 1 === u.n) {
+                n = u.n;
+                pri = u.pri;
+            }
+            else if (p.cuts.length + 1 === u.n && p.cuts.length) {
+                cuts = p.cuts;
+                n = u.n;
+                pri = u.pri;
+            }
+        }
+        if (n <= 1)
+            return { parts: [word], pri: 0, one: true, p: { n: 1 }, src: 'dict' };
+        if (!cuts || cuts.length + 1 !== n)
+            return { parts: null, pri: pri, p: { n: n }, src: 'dict' };
+        return { parts: splitAt_1(word, cuts), pri: pri, p: { n: n }, src: 'dict' };
+    }
+    function claudeSyl(str, ph) { if (!str)
+        return; var ws = ph.split(' '), ss = String(str).trim().split(/\s+/); if (ws.length !== ss.length)
+        return; ws.forEach(function (w, i) { var segs = ss[i].split(/[·.\-]/).filter(Boolean); var k = w.toLowerCase(); if (segs.length < 2 || segs.join('').toLowerCase() !== k.replace(/[’']/g, '').replace(/-/g, '') || SYL_1[k] || /['’-]/.test(w))
+        return; var c = []; var a = 0; segs.slice(0, -1).forEach(function (x) { a += x.length; c.push(a); }); var p = segs.findIndex(function (x) { return x === x.toUpperCase() && /[A-Z]/.test(x); }); if (p < 0)
+        return; SYLA_1[k] = { c: c, p: p }; }); ls_1.set('wl-syl-auto', SYLA_1); }
+    function noteUK() { UKIPA_1 = {}; if (cur_1)
+        cur_1.notes.forEach(function (n) { if (n.ipaSrc === 'uk' && n.ipa && n.s === n.e)
+            UKIPA_1[words_1[n.s].x.toLowerCase()] = n.ipa; }); }
+    function stressHTML(word) { var r = sylParts(word); if (!r || !r.parts || r.one)
+        return esc_1(word); return r.parts.map(function (s, i) { return i === r.pri ? '<span class="str">' + esc_1(s) + '</span>' : '<span class="syl">' + esc_1(s) + '</span>'; }).join('<span class="dotsep">·</span>'); }
+    function stressPlain(word) { var r = sylParts(word); if (!r || !r.parts)
+        return { h: esc_1(word), ok: !!r && false, r: r }; if (r.one)
+        return { h: esc_1(word), ok: true, r: r }; return { h: r.parts.map(function (s, i) { return i === r.pri ? '<span class="s">' + esc_1(s.toUpperCase()) + '</span>' : esc_1(s.toLowerCase()); }).join('·'), ok: true, r: r }; }
+    /* ---------- documents ---------- */
+    var docs_1 = ls_1.get('wl-docs', {});
+    var cur_1 = null;
+    var fs_1 = ls_1.get('wl-fs', 1);
+    var uid_1 = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+    var saveT_1 = 0;
+    function save() { clearTimeout(saveT_1); saveT_1 = setTimeout(function () { return ls_1.set('wl-docs', docs_1); }, 250); }
+    function cleanText(t) { t = t.replace(/\r\n?/g, '\n').replace(/[   ]/g, ' ').replace(/[​-‍﻿]/g, '').replace(/\t/g, ' '); var ps = /\n[ \t]*\n/.test(t) ? t.split(/\n[ \t]*\n+/) : t.split(/\n/); return ps.map(function (p) { return p.replace(/\s*\n\s*/g, ' ').replace(/ {2,}/g, ' ').trim(); }).filter(Boolean); }
+    var words_1 = [], paras_1 = [];
+    var WRE_1 = /[A-Za-z0-9]+(?:['’][A-Za-z]+)*(?:-[A-Za-z0-9]+)*/g;
+    function tokenize() { words_1 = []; paras_1 = cur_1.paras.map(function (p, pi) { var segs = []; var m, last = 0; WRE_1.lastIndex = 0; while ((m = WRE_1.exec(p))) {
+        if (m.index > last)
+            segs.push({ t: p.slice(last, m.index) });
+        var i = words_1.length;
+        words_1.push({ p: pi, x: m[0] });
+        segs.push({ w: i });
+        last = m.index + m[0].length;
+    } if (last < p.length)
+        segs.push({ t: p.slice(last) }); return segs; }); }
+    var phraseOf_1 = function (s, e) { var a = []; for (var i = s; i <= e; i++)
+        a.push(words_1[i].x); return a.join(' '); };
+    function contextOf(s) {
+        var e_5, _a;
+        var p = cur_1.paras[words_1[s].p];
+        var ss = p.match(/[^.!?]+[.!?]*["”’)]?/g) || [p];
+        var w = words_1[s].x;
+        try {
+            for (var ss_1 = __values(ss), ss_1_1 = ss_1.next(); !ss_1_1.done; ss_1_1 = ss_1.next()) {
+                var x = ss_1_1.value;
+                if (x.indexOf(w) >= 0)
+                    return x.trim().slice(0, 400);
+            }
+        }
+        catch (e_5_1) { e_5 = { error: e_5_1 }; }
+        finally {
+            try {
+                if (ss_1_1 && !ss_1_1.done && (_a = ss_1.return)) _a.call(ss_1);
+            }
+            finally { if (e_5) throw e_5.error; }
+        }
+        return p.slice(0, 400);
+    }
+    /* ---------- render text ---------- */
+    var CM_SVG_1 = '<svg class="cmk" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    var pulseId_1 = null;
+    function render() {
+        noteUK();
+        var byS = {};
+        cur_1.notes.forEach(function (n) { return byS[n.s] = n; });
+        var html = paras_1.map(function (segs) {
+            var e_6, _a;
+            var o = '', open = null;
+            try {
+                for (var segs_1 = __values(segs), segs_1_1 = segs_1.next(); !segs_1_1.done; segs_1_1 = segs_1.next()) {
+                    var sg = segs_1_1.value;
+                    if (sg.t != null) {
+                        o += esc_1(sg.t);
+                        continue;
+                    }
+                    var i = sg.w;
+                    if (!open && byS[i]) {
+                        open = byS[i];
+                        var n = open;
+                        var cls = ['g'];
+                        if (n.hl)
+                            cls.push('h-' + n.hl);
+                        if (n.tr || n.st)
+                            cls.push('un');
+                        else if (n.cm)
+                            cls.push('cmo');
+                        if (n.tr)
+                            cls.push('has-ann');
+                        if (n.id === pulseId_1)
+                            cls.push('pulse');
+                        o += '<span class="' + cls.join(' ') + '" data-n="' + n.id + '">' + (n.tr ? '<span class="ann">' + esc_1(n.tr) + '</span>' : '');
+                    }
+                    var st = open && open.st;
+                    o += '<span class="w' + (menu_1.sel && !menu_1.sel.id && i >= menu_1.sel.s && i <= menu_1.sel.e ? ' sel' : '') + '" data-i="' + i + '">' + (st ? stressHTML(words_1[i].x) : esc_1(words_1[i].x)) + '</span>';
+                    if (open && i === open.e) {
+                        o += (open.cm ? CM_SVG_1 : '') + '</span>';
+                        open = null;
+                    }
+                }
+            }
+            catch (e_6_1) { e_6 = { error: e_6_1 }; }
+            finally {
+                try {
+                    if (segs_1_1 && !segs_1_1.done && (_a = segs_1.return)) _a.call(segs_1);
+                }
+                finally { if (e_6) throw e_6.error; }
+            }
+            if (open)
+                o += '</span>';
+            return '<p>' + o + '</p>';
+        }).join('');
+        $_1('#text').innerHTML = html;
+        renderGloss();
+    }
+    /* ---------- glossary ---------- */
+    var filter_1 = 'all';
+    function renderChips() { $_1('#chips').innerHTML = [['all', 'fAll'], ['tr', 'fTr'], ['cm', 'fCm']].map(function (f) { return '<button class="chip" data-f="' + f[0] + '" aria-pressed="' + (filter_1 === f[0]) + '">' + esc_1(T_1(f[1])) + '</button>'; }).join(''); }
+    var HLC_1 = { y: 'var(--hl-y)', g: 'var(--hl-g)', b: 'var(--hl-b)', p: 'var(--hl-p)' };
+    function renderGloss() {
+        if (!cur_1)
+            return;
+        var ns = cur_1.notes.slice().sort(function (a, b) { return a.s - b.s; }).filter(function (n) { return filter_1 === 'all' || (filter_1 === 'tr' ? n.tr : n.cm); });
+        $_1('#gcount').textContent = cur_1.notes.length;
+        updFoot();
+        if (!ns.length) {
+            $_1('#glist').innerHTML = '<li class="empty">' + esc_1(T_1('empty')) + '</li>';
+            return;
+        }
+        $_1('#glist').innerHTML = ns.map(function (n) {
+            var ph = phraseOf_1(n.s, n.e);
+            var ws = ph.split(' ').map(function (w) { return stressPlain(w).h; }).join(' ');
+            var ipa = n.ipa ? '/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(n.ipaSrc === 'us' ? T_1('ipaUS') : T_1('ipaUK')) + '</span>' : '';
+            return '<li class="gi' + (n.id === pulseId_1 ? ' on' : '') + '" data-n="' + n.id + '"><button class="pick" data-pick="' + n.id + '" aria-pressed="' + !!n.pick + '" aria-label="' + esc_1(T_1('pickOne')) + '" title="' + esc_1(T_1('pickOne')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="gmain" data-go="' + n.id + '"><span class="gw">' + (n.hl ? '<span class="dot" style="background:' + HLC_1[n.hl] + '"></span>' : '') + ws + '</span>' + (n.pos ? '<span class="pos">' + esc_1(n.pos) + '</span>' : '') + (ipa ? '<div class="gipa">' + ipa + '</div>' : '') + (n.tr ? '<div class="gtr">' + esc_1(n.tr) + '</div>' : '') + (n.cm ? '<div class="gcm">' + esc_1(n.cm) + '</div>' : '') + '</button><button class="say" data-say="' + n.id + '" aria-label="' + esc_1(T_1('say')) + '" title="' + esc_1(T_1('say')) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></li>';
+        }).join('');
+    }
+    $_1('#chips').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b)
+        return; filter_1 = b.dataset.f; renderChips(); renderGloss(); });
+    $_1('#glist').addEventListener('click', function (e) {
+        var pk = e.target.closest('[data-pick]');
+        if (pk) {
+            var n = cur_1.notes.find(function (x) { return x.id === pk.dataset.pick; });
+            if (n) {
+                n.pick = !n.pick;
+                save();
+                pk.setAttribute('aria-pressed', n.pick);
+                updFoot();
+            }
+            return;
+        }
+        var s = e.target.closest('[data-say]');
+        if (s) {
+            var n = cur_1.notes.find(function (x) { return x.id === s.dataset.say; });
+            if (n)
+                say(phraseOf_1(n.s, n.e));
+            return;
+        }
+        var g = e.target.closest('[data-go]');
+        if (!g)
+            return;
+        var id = g.dataset.go;
+        setTimeout(function () { pulseId_1 = id; render(); var el = document.querySelector('.g[data-n="' + id + '"]'); if (narrow_1())
+            $_1('#side').classList.remove('open'); if (el)
+            el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }, 0);
+    });
+    // highlight stays until another input
+    onPtr(document, 'down', function (e) { if (pulseId_1 && !e.target.closest('[data-go]')) {
+        pulseId_1 = null;
+        document.querySelectorAll('.pulse').forEach(function (x) { return x.classList.remove('pulse'); });
+        document.querySelectorAll('.gi.on').forEach(function (x) { return x.classList.remove('on'); });
+    } }, true);
+    document.addEventListener('keydown', function (e) { if (pulseId_1 && e.key !== 'Enter') {
+        pulseId_1 = null;
+        document.querySelectorAll('.pulse').forEach(function (x) { return x.classList.remove('pulse'); });
+    } }, true);
+    function say(t) { try {
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-GB';
+        var v = speechSynthesis.getVoices().find(function (v) { return /en[-_]GB/i.test(v.lang); });
+        if (v)
+            u.voice = v;
+        u.rate = .9;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+    }
+    catch (e) { } }
+    var narrow_1 = function () { return matchMedia('(max-width:959px)').matches; };
+    $_1('#shead').addEventListener('click', function () { if (narrow_1())
+        $_1('#side').classList.toggle('open'); });
+    /* ---------- translation & IPA sources ---------- */
+    var sample_1 = null;
+    if (window.claude && claude.use)
+        claude.use('sample').then(function (s) { sample_1 = s; }).catch(function () { });
+    var trCache_1 = ls_1.get('wl-trcache', {});
+    function tfetch(u, ms) { if (window.EmeraldApp && EmeraldApp.fetchText)
+        return EmeraldApp.fetchText(u).then(function (t) { return JSON.parse(t); }); return new Promise(function (res, rej) { var t = setTimeout(function () { return rej(new Error('timeout')); }, ms || 6000); fetch(u).then(function (r) { clearTimeout(t); r.ok ? res(r.json()) : rej(new Error(r.status)); }).catch(function (x) { clearTimeout(t); rej(x); }); }); }
+    function askClaude(ph, ctx) {
+        return __awaiter(this, void 0, void 0, function () {
+            var lang, prompt, v, e_7, r;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        lang = (TARGETS_1.find(function (t) { return t[0] === target_1; }) || TARGETS_1[0])[1];
+                        prompt = 'You help English learners with vocabulary. Word or phrase: "' + ph + '". Sentence it comes from: "' + ctx + '". Reply with JSON only, no other text: {"translation": the meaning of the word or phrase in this sentence, translated into ' + lang + ', 1 to 5 words, "ipa": British English IPA of the word or phrase with stress marks ˈ and ˌ, without slashes, "pos": part of speech in English, one short word, "syllables": the word or phrase split into written syllables with · between them, the stressed syllable of each word in CAPITALS and the rest in lower case, British pronunciation, for example CHECK·list or ser·vice·a·ble written as SER·vice·a·ble}';
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, 3, , 5]);
+                        return [4 /*yield*/, sample_1.json(prompt, { modelTier: 'quick' })];
+                    case 2:
+                        v = _a.sent();
+                        return [3 /*break*/, 5];
+                    case 3:
+                        e_7 = _a.sent();
+                        return [4 /*yield*/, sample_1(prompt, { modelTier: 'quick' })];
+                    case 4:
+                        r = _a.sent();
+                        v = JSON.parse((r.text.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+                        return [3 /*break*/, 5];
+                    case 5: return [2 /*return*/, v || {}];
+                }
+            });
+        });
+    }
+    function translate(n) {
+        return __awaiter(this, void 0, void 0, function () {
+            var ph, key, v, e_8, j, t, e_9, o;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        ph = phraseOf_1(n.s, n.e), key = target_1 + ':' + ph.toLowerCase();
+                        if (trCache_1[key])
+                            return [2 /*return*/, { tr: trCache_1[key], src: 'saved' }];
+                        if (!sample_1) return [3 /*break*/, 4];
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, 3, , 4]);
+                        return [4 /*yield*/, askClaude(ph, contextOf(n.s))];
+                    case 2:
+                        v = _a.sent();
+                        if (v.translation) {
+                            claudeSyl(v.syllables, ph);
+                            if (v.ipa && !n.ipa) {
+                                n.ipa = String(v.ipa).replace(/\//g, '');
+                                n.ipaSrc = 'uk';
+                            }
+                            if (v.pos)
+                                n.pos = String(v.pos).slice(0, 14);
+                            return [2 /*return*/, { tr: String(v.translation), src: 'claude' }];
+                        }
+                        return [3 /*break*/, 4];
+                    case 3:
+                        e_8 = _a.sent();
+                        return [3 /*break*/, 4];
+                    case 4:
+                        _a.trys.push([4, 6, , 7]);
+                        return [4 /*yield*/, tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(ph) + '&langpair=en|' + target_1)];
+                    case 5:
+                        j = _a.sent();
+                        t = j && j.responseData && j.responseData.translatedText;
+                        if (t && j.responseStatus == 200 && t.toLowerCase() !== ph.toLowerCase())
+                            return [2 /*return*/, { tr: t, src: 'online' }];
+                        return [3 /*break*/, 7];
+                    case 6:
+                        e_9 = _a.sent();
+                        return [3 /*break*/, 7];
+                    case 7:
+                        o = offlineTr(ph);
+                        return [2 /*return*/, o ? { tr: o, src: 'offline' } : null];
+                }
+            });
+        });
+    }
+    function fetchIPA(n) {
+        return __awaiter(this, void 0, void 0, function () {
+            var ph, j, phs, uk, e_10, v, e_11, parts;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        ph = phraseOf_1(n.s, n.e);
+                        if (!(ph.indexOf(' ') < 0)) return [3 /*break*/, 4];
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, 3, , 4]);
+                        return [4 /*yield*/, tfetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(ph.toLowerCase()), 5000)];
+                    case 2:
+                        j = _a.sent();
+                        phs = [].concat.apply([], j.map(function (x) { return x.phonetics || []; }));
+                        uk = phs.find(function (p) { return p.text && /-uk\./.test(p.audio || ''); }) || phs.find(function (p) { return p.text; });
+                        if (uk) {
+                            n.ipa = uk.text.replace(/\//g, '');
+                            n.ipaSrc = 'uk';
+                            return [2 /*return*/];
+                        }
+                        return [3 /*break*/, 4];
+                    case 3:
+                        e_10 = _a.sent();
+                        return [3 /*break*/, 4];
+                    case 4:
+                        if (!sample_1) return [3 /*break*/, 8];
+                        _a.label = 5;
+                    case 5:
+                        _a.trys.push([5, 7, , 8]);
+                        return [4 /*yield*/, askClaude(ph, contextOf(n.s))];
+                    case 6:
+                        v = _a.sent();
+                        claudeSyl(v.syllables, ph);
+                        if (v.ipa) {
+                            n.ipa = String(v.ipa).replace(/\//g, '');
+                            n.ipaSrc = 'uk';
+                            if (v.pos)
+                                n.pos = String(v.pos).slice(0, 14);
+                            return [2 /*return*/];
+                        }
+                        return [3 /*break*/, 8];
+                    case 7:
+                        e_11 = _a.sent();
+                        return [3 /*break*/, 8];
+                    case 8: return [4 /*yield*/, loadCMU()];
+                    case 9:
+                        _a.sent();
+                        parts = ph.split(' ').map(pron);
+                        if (parts.every(Boolean)) {
+                            n.ipa = parts.map(function (p) { return p.ipa; }).join(' ');
+                            n.ipaSrc = 'us';
+                        }
+                        return [2 /*return*/];
+                }
+            });
+        });
+    }
+    /* ---------- context menu ---------- */
+    var menu_1 = { sel: null, panel: null, busy: false };
+    var M_1 = $_1('#menu');
+    function overlaps(s, e) { return cur_1.notes.filter(function (n) { return n.s <= e && n.e >= s; }); }
+    function noteOf() { var s = menu_1.sel; if (!s)
+        return null; return cur_1.notes.find(function (n) { return n.s === s.s && n.e === s.e; }) || null; }
+    function ensureNote() { var n = noteOf(); if (n)
+        return n; cur_1.notes = cur_1.notes.filter(function (x) { return !(x.s <= menu_1.sel.e && x.e >= menu_1.sel.s); }); n = { id: uid_1(), s: menu_1.sel.s, e: menu_1.sel.e, hl: '', tr: '', trSrc: '', st: false, ipa: '', ipaSrc: '', pos: '', cm: '' }; cur_1.notes.push(n); menu_1.sel.id = n.id; return n; }
+    var isEmpty_1 = function (n) { return !n.hl && !n.tr && !n.st && !n.cm; };
+    function openMenu(s, e, x, y) {
+        menu_1.sel = { s: s, e: e, id: null };
+        var n = noteOf();
+        if (n)
+            menu_1.sel.id = n.id;
+        menu_1.syl = null;
+        menu_1.panel = n ? (n.tr ? 'tr' : n.st ? 'st' : n.cm ? 'cm' : n.hl ? 'hl' : null) : null;
+        menu_1.x = x;
+        menu_1.y = y;
+        M_1.classList.remove('hide');
+        renderMenu();
+        render();
+        place();
+        loadCMU().then(function () { if (menu_1.sel)
+            renderMenu(); });
+    }
+    function place() {
+        var sheet = narrow_1() && matchMedia('(max-width:700px), (pointer:coarse)').matches;
+        M_1.classList.toggle('sheet', sheet);
+        if (sheet) {
+            M_1.style.left = '';
+            M_1.style.top = '';
+            var w = document.querySelector('.w[data-i="' + menu_1.sel.s + '"]');
+            if (w) {
+                var wr = w.getBoundingClientRect(), top = innerHeight - M_1.offsetHeight - 16;
+                if (wr.bottom > top)
+                    scrollBy({ top: wr.bottom - top + 24 });
+                else if (wr.top < 80)
+                    scrollBy({ top: wr.top - 100 });
+            }
+            return;
+        }
+        var r = M_1.getBoundingClientRect();
+        var x = Math.min(menu_1.x + 8, innerWidth - r.width - 10), y = menu_1.y + 14;
+        if (y + r.height > innerHeight - 10)
+            y = Math.max(70, menu_1.y - r.height - 14);
+        M_1.style.left = Math.max(10, x) + 'px';
+        M_1.style.top = y + 'px';
+    }
+    function closeMenu() { if (!menu_1.sel)
+        return; var n = noteOf(); if (n && isEmpty_1(n) && !menu_1.busy)
+        cur_1.notes = cur_1.notes.filter(function (x) { return x !== n; }); menu_1.sel = null; M_1.classList.add('hide'); save(); render(); }
+    function renderMenu() {
+        var s = menu_1.sel, n = noteOf();
+        $_1('#mPhrase').textContent = phraseOf_1(s.s, s.e);
+        $_1('#mPrev').disabled = s.s === 0 || words_1[s.s - 1].p !== words_1[s.s].p;
+        $_1('#mNext').disabled = s.e === words_1.length - 1 || words_1[s.e + 1].p !== words_1[s.e].p;
+        M_1.querySelectorAll('.act').forEach(function (b) { var p = b.dataset.p; b.setAttribute('aria-pressed', !!(n && n[p])); });
+        var ov = n ? [] : overlaps(s.s, s.e);
+        $_1('#mWarn').textContent = ov.length ? T_1('replaces', { n: ov.length }) : '';
+        $_1('#mShrinkL').disabled = $_1('#mShrinkR').disabled = s.s === s.e;
+        var L = [['mPrev', 'addBefore'], ['mShrinkL', 'dropFirst'], ['mDel', n ? 'remove' : 'cancelSel'], ['mShrinkR', 'dropLast'], ['mNext', 'addAfter']];
+        L.forEach(function (x) { var b = $_1('#' + x[0]); b.title = T_1(x[1]); b.setAttribute('aria-label', T_1(x[1])); });
+        var h = '';
+        var P = menu_1.panel;
+        if (P === 'hl') {
+            h = '<div class="sw">' + ['y', 'g', 'b', 'p'].map(function (c) { return '<button class="swb" data-hl="' + c + '" style="background:' + HLC_1[c] + '" aria-pressed="' + !!(n && n.hl === c) + '" aria-label="' + c + '"></button>'; }).join('') + '<button class="swb swn" data-hl="" aria-label="' + esc_1(T_1('hlNone')) + '" title="' + esc_1(T_1('hlNone')) + '"></button></div>';
+        }
+        else if (P === 'tr') {
+            h = menu_1.busy ? '<p>' + esc_1(T_1('loading')) + '</p>' : '<input id="mTr" placeholder="' + esc_1(T_1('typeTr')) + '" value="' + esc_1(n && n.tr) + '">' + (n && n.trSrc ? '<div class="src">' + esc_1(T_1('src_' + n.trSrc)) + '</div>' : (n && !n.tr ? '<div class="src">' + esc_1(T_1('trFail')) + '</div>' : ''));
+        }
+        else if (P === 'st' && menu_1.syl) {
+            var E = menu_1.syl;
+            h = '<div class="segc" role="group"><button data-sm="b" aria-pressed="' + (E.mode === 'b') + '">' + esc_1(T_1('modeSplit')) + '</button><button data-sm="s" aria-pressed="' + (E.mode === 's') + '">' + esc_1(T_1('modeStress')) + '</button></div><p class="src">' + esc_1(T_1(E.mode === 'b' ? 'helpSplit' : 'helpStress')) + '</p>' +
+                E.ws.map(function (x, wi) { var o = '<div class="sylw">'; var si = 0; for (var j = 0; j < x.w.length; j++) {
+                    if (x.c.indexOf(j) >= 0) {
+                        o += '<span class="cut">·</span>';
+                        si++;
+                    }
+                    o += '<button class="lt' + (si === x.p && x.c.length ? ' on' : '') + '" data-wi="' + wi + '" data-li="' + j + '">' + esc_1(x.w[j]) + '</button>';
+                } return o + '</div>'; }).join('') +
+                '<div class="sylb"><button class="lnk" data-a="sylreset">' + esc_1(T_1('sylReset')) + '</button><span class="sp"></span><button class="btn o" data-a="sylcancel">' + esc_1(T_1('cancel')) + '</button><button class="btn" data-a="sylsave">' + esc_1(T_1('sylSave')) + '</button></div>';
+        }
+        else if (P === 'st') {
+            var ph = phraseOf_1(s.s, s.e).split(' ');
+            var r = ph.map(function (w) { return stressPlain(w); });
+            var one = r.length === 1 && r[0].r;
+            var srcs = __spreadArray([], __read(new Set(r.map(function (x) { return x.r && x.r.src; }).filter(Boolean))), false);
+            h = '<div class="stbig">' + r.map(function (x) { return x.h; }).join(' ') + '</div>' + (n && n.ipa ? '<div class="gipa">/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(n.ipaSrc === 'us' ? T_1('ipaUS') : T_1('ipaUK')) + '</span></div>' : '') + (one && one.p.n > 1 && one.parts ? '<div class="src">' + esc_1(T_1('stressOf', { i: one.pri + 1, n: one.p.n })) + '</div>' : '') + (r.some(function (x) { return !x.ok; }) && CMU_1 ? '<div class="src">' + esc_1(T_1('stNone')) + '</div>' : '') + (srcs.length && r.every(function (x) { return x.ok; }) ? '<div class="src">' + esc_1(T_1('sylFrom')) + ' ' + srcs.map(function (x) { return esc_1(T_1('syl_' + x)); }).join(', ') + '</div>' : '') + '<button class="lnk2" data-a="syledit">' + esc_1(T_1('sylFix')) + '</button>';
+        }
+        else if (P === 'cm') {
+            h = '<textarea id="mCm" placeholder="' + esc_1(T_1('cmPh')) + '">' + esc_1(n && n.cm) + '</textarea>';
+        }
+        $_1('#mPanel').innerHTML = h;
+        var i = $_1('#mTr');
+        if (i)
+            i.addEventListener('input', function () { var n = ensureNote(); n.tr = i.value.trim(); n.trSrc = n.tr ? 'edited' : ''; if (n.tr)
+                trCache_1[target_1 + ':' + phraseOf_1(n.s, n.e).toLowerCase()] = n.tr; ls_1.set('wl-trcache', trCache_1); save(); render(); M_1.querySelector('[data-p=tr]').setAttribute('aria-pressed', !!n.tr); });
+        var c = $_1('#mCm');
+        if (c)
+            c.addEventListener('input', function () { var n = ensureNote(); n.cm = c.value; save(); render(); });
+    }
+    M_1.addEventListener('click', function (e) { return __awaiter(void 0, void 0, void 0, function () {
+        var sa, E, x, j_1, ix, stressedLetterBefore, a, hl, n, p, n, c, n, n, r;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    sa = e.target.closest('[data-a],[data-sm],[data-li]');
+                    if (sa && M_1.contains(sa) && !sa.classList.contains('act')) {
+                        E = menu_1.syl;
+                        if (sa.dataset.a === 'syledit') {
+                            menu_1.syl = { mode: 'b', ws: phraseOf_1(menu_1.sel.s, menu_1.sel.e).split(' ').map(function (w) { var r = sylParts(w); if (r && r.parts && !r.one) {
+                                    var c_1 = [];
+                                    var a_2 = 0;
+                                    r.parts.slice(0, -1).forEach(function (x) { a_2 += x.length; c_1.push(a_2); });
+                                    return { w: w, c: c_1, p: r.pri };
+                                } return { w: w, c: [], p: 0 }; }) };
+                            renderMenu();
+                            place();
+                            return [2 /*return*/];
+                        }
+                        if (!E)
+                            return [2 /*return*/];
+                        if (sa.dataset.sm) {
+                            E.mode = sa.dataset.sm;
+                            renderMenu();
+                            return [2 /*return*/];
+                        }
+                        if (sa.dataset.li != null) {
+                            x = E.ws[+sa.dataset.wi], j_1 = +sa.dataset.li;
+                            if (E.mode === 'b') {
+                                if (j_1 === 0)
+                                    return [2 /*return*/];
+                                ix = x.c.indexOf(j_1);
+                                stressedLetterBefore = x.c.filter(function (c) { return c <= j_1; }).length;
+                                if (ix >= 0) {
+                                    x.c.splice(ix, 1);
+                                    if (x.p > ix)
+                                        x.p--;
+                                }
+                                else {
+                                    x.c.push(j_1);
+                                    x.c.sort(function (a, b) { return a - b; });
+                                    if (x.p >= x.c.indexOf(j_1) + 1 && x.c.indexOf(j_1) < x.p)
+                                        x.p++;
+                                }
+                                x.p = Math.min(x.p, x.c.length);
+                            }
+                            else {
+                                x.p = x.c.filter(function (c) { return c <= j_1; }).length;
+                            }
+                            renderMenu();
+                            return [2 /*return*/];
+                        }
+                        if (sa.dataset.a === 'sylcancel') {
+                            menu_1.syl = null;
+                            renderMenu();
+                            place();
+                            return [2 /*return*/];
+                        }
+                        if (sa.dataset.a === 'sylreset') {
+                            E.ws.forEach(function (x) { var k = x.w.toLowerCase(); delete SYL_1[k]; delete SYLA_1[k]; });
+                            ls_1.set('wl-syl', SYL_1);
+                            ls_1.set('wl-syl-auto', SYLA_1);
+                            menu_1.syl = null;
+                            render();
+                            renderMenu();
+                            place();
+                            return [2 /*return*/];
+                        }
+                        if (sa.dataset.a === 'sylsave') {
+                            E.ws.forEach(function (x) { SYL_1[x.w.toLowerCase()] = { c: x.c.slice(), p: x.c.length ? x.p : 0 }; });
+                            ls_1.set('wl-syl', SYL_1);
+                            menu_1.syl = null;
+                            render();
+                            renderMenu();
+                            place();
+                            toast(T_1('sylSaved'));
+                            return [2 /*return*/];
+                        }
+                    }
+                    a = e.target.closest('.act'), hl = e.target.closest('[data-hl]');
+                    if (hl) {
+                        n = ensureNote();
+                        n.hl = hl.dataset.hl;
+                        save();
+                        render();
+                        renderMenu();
+                        return [2 /*return*/];
+                    }
+                    if (!a)
+                        return [2 /*return*/];
+                    p = a.dataset.p;
+                    menu_1.syl = null;
+                    if (p === 'hl') {
+                        menu_1.panel = 'hl';
+                        if (!noteOf() || !noteOf().hl) {
+                            n = ensureNote();
+                            n.hl = 'y';
+                        }
+                        save();
+                        render();
+                        renderMenu();
+                        return [2 /*return*/];
+                    }
+                    if (p === 'cm') {
+                        menu_1.panel = 'cm';
+                        ensureNote();
+                        renderMenu();
+                        c = $_1('#mCm');
+                        if (c)
+                            c.focus();
+                        return [2 /*return*/];
+                    }
+                    if (!(p === 'st')) return [3 /*break*/, 4];
+                    n = ensureNote();
+                    if (n.st && menu_1.panel === 'st') {
+                        n.st = false;
+                        menu_1.panel = null;
+                        save();
+                        render();
+                        renderMenu();
+                        return [2 /*return*/];
+                    }
+                    n.st = true;
+                    menu_1.panel = 'st';
+                    return [4 /*yield*/, loadCMU()];
+                case 1:
+                    _a.sent();
+                    save();
+                    render();
+                    renderMenu();
+                    if (!!n.ipa) return [3 /*break*/, 3];
+                    return [4 /*yield*/, fetchIPA(n)];
+                case 2:
+                    _a.sent();
+                    save();
+                    renderGloss();
+                    if (menu_1.sel && menu_1.sel.id === n.id)
+                        renderMenu();
+                    _a.label = 3;
+                case 3: return [2 /*return*/];
+                case 4:
+                    if (!(p === 'tr')) return [3 /*break*/, 6];
+                    n = ensureNote();
+                    menu_1.panel = 'tr';
+                    if (n.tr) {
+                        renderMenu();
+                        return [2 /*return*/];
+                    }
+                    menu_1.busy = true;
+                    renderMenu();
+                    return [4 /*yield*/, translate(n)];
+                case 5:
+                    r = _a.sent();
+                    menu_1.busy = false;
+                    if (r) {
+                        n.tr = r.tr;
+                        n.trSrc = r.src;
+                        trCache_1[target_1 + ':' + phraseOf_1(n.s, n.e).toLowerCase()] = r.tr;
+                        ls_1.set('wl-trcache', trCache_1);
+                    }
+                    save();
+                    render();
+                    if (menu_1.sel && menu_1.sel.id === n.id) {
+                        renderMenu();
+                        place();
+                    }
+                    _a.label = 6;
+                case 6: return [2 /*return*/];
+            }
+        });
+    }); });
+    $_1('#mClose').onclick = closeMenu;
+    $_1('#mDel').onclick = function () { var n = noteOf(); if (n)
+        cur_1.notes = cur_1.notes.filter(function (x) { return x !== n; }); menu_1.sel = null; M_1.classList.add('hide'); save(); render(); };
+    function extend(d, shrink) { var s = menu_1.sel; var n = noteOf(); var ns = s.s, ne = s.e; if (shrink) {
+        if (ns === ne)
+            return;
+        if (d < 0)
+            ns++;
+        else
+            ne--;
+    }
+    else if (d < 0)
+        ns--;
+    else
+        ne++; if (n) {
+        n.s = ns;
+        n.e = ne;
+        cur_1.notes = cur_1.notes.filter(function (x) { return x === n || !(x.s <= ne && x.e >= ns); });
+        n.st && (n.ipa = '');
+        save();
+    } menu_1.sel = { s: ns, e: ne, id: n ? n.id : null }; render(); renderMenu(); }
+    $_1('#mPrev').onclick = function () { return extend(-1); };
+    $_1('#mNext').onclick = function () { return extend(1); };
+    $_1('#mShrinkL').onclick = function () { return extend(-1, true); };
+    $_1('#mShrinkR').onclick = function () { return extend(1, true); };
+    onPtr(document, 'down', function (e) { if (menu_1.sel && !M_1.contains(e.target) && !TX_1.contains(e.target))
+        closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') {
+        if (menu_1.sel)
+            closeMenu();
+        else
+            $_1('#lib').classList.add('hide');
+    } });
+    /* ---------- gestures: long-press, right-click, tap ---------- */
+    var TX_1 = $_1('#text');
+    var lp_1 = null, lastOpen_1 = 0;
+    function selRange() { var sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount)
+        return null; var r = sel.getRangeAt(0); var ws = __spreadArray([], __read(TX_1.querySelectorAll('.w')), false).filter(function (w) { return r.intersectsNode(w); }); if (!ws.length)
+        return null; var a = +ws[0].dataset.i, b = +ws[ws.length - 1].dataset.i; if (words_1[a].p !== words_1[b].p)
+        return null; return [a, b]; }
+    function openAt(el, x, y) { if (Date.now() - lastOpen_1 < 700)
+        return; lastOpen_1 = Date.now(); if (menu_1.sel)
+        closeMenu(); var g = el.closest('.g'); if (g) {
+        var n = cur_1.notes.find(function (z) { return z.id === g.dataset.n; });
+        if (n) {
+            openMenu(n.s, n.e, x, y);
+            return;
+        }
+    } var i = +el.closest('.w').dataset.i; openMenu(i, i, x, y); }
+    TX_1.addEventListener('contextmenu', function (e) { e.preventDefault(); var r = selRange(); if (r) {
+        lastOpen_1 = 0;
+        if (menu_1.sel)
+            closeMenu();
+        openMenu(r[0], r[1], e.clientX, e.clientY);
+        lastOpen_1 = Date.now();
+        getSelection().removeAllRanges();
+        return;
+    } var w = e.target.closest('.w'); if (w)
+        openAt(w, e.clientX, e.clientY); });
+    onPtr(TX_1, 'down', function (e) { if (e.pointerType === 'mouse')
+        return; var w = e.target.closest('.w'); if (!w)
+        return; var x = e.clientX, y = e.clientY; lp_1 = { x: x, y: y, t: setTimeout(function () { lp_1 = null; try {
+            navigator.vibrate && navigator.vibrate(12);
+        }
+        catch (_) { } openAt(w, x, y); }, 480) }; });
+    onPtr(TX_1, 'move', function (e) { if (lp_1 && Math.hypot(e.clientX - lp_1.x, e.clientY - lp_1.y) > 10) {
+        clearTimeout(lp_1.t);
+        lp_1 = null;
+    } });
+    ['up', 'cancel'].forEach(function (t) { return onPtr(TX_1, t, function () { if (lp_1) {
+        clearTimeout(lp_1.t);
+        lp_1 = null;
+    } }); });
+    TX_1.addEventListener('click', function (e) { if (Date.now() - lastOpen_1 < 700)
+        return; var g = e.target.closest('.g'); if (!g) {
+        if (menu_1.sel)
+            closeMenu();
+        return;
+    } var s = getSelection(); if (s && !s.isCollapsed)
+        return; var n = cur_1.notes.find(function (z) { return z.id === g.dataset.n; }); if (n) {
+        lastOpen_1 = Date.now();
+        if (menu_1.sel)
+            closeMenu();
+        openMenu(n.s, n.e, e.clientX, e.clientY);
+    } });
+    /* ---------- views ---------- */
+    var editing_1 = false;
+    function showPaste(edit) { editing_1 = !!edit; $_1('#workView').classList.add('hide'); $_1('#pasteView').classList.remove('hide'); $_1('#pCancel').classList.toggle('hide', !cur_1); $_1('#pTitle').value = edit && cur_1 ? cur_1.title : ''; $_1('#pText').value = edit && cur_1 ? cur_1.paras.join('\n\n') : ''; $_1('#pWarn').textContent = ''; if (!edit)
+        $_1('#pText').focus(); }
+    function showWork() { $_1('#pasteView').classList.add('hide'); $_1('#workView').classList.remove('hide'); $_1('#rTitle').value = cur_1.title || ''; tokenize(); render(); ls_1.set('wl-active', cur_1.id); loadCMU().then(function () { return render(); }); }
+    $_1('#pText').addEventListener('input', function () { if (editing_1 && cur_1 && cur_1.notes.length) {
+        $_1('#pWarn').textContent = cleanText($_1('#pText').value).join('\n') !== cur_1.paras.join('\n') ? T_1('editWarn', { n: cur_1.notes.length }) : '';
+    } });
+    $_1('#pGo').onclick = function () {
+        var ps = cleanText($_1('#pText').value);
+        if (!ps.length) {
+            toast(T_1('needText'));
+            return;
+        }
+        var title = $_1('#pTitle').value.trim() || ps[0].split(/\s+/).slice(0, 6).join(' ');
+        if (editing_1 && cur_1) {
+            var same = ps.join('\n') === cur_1.paras.join('\n');
+            cur_1.title = title;
+            if (!same) {
+                cur_1.paras = ps;
+                cur_1.notes = [];
+            }
+        }
+        else {
+            cur_1 = { id: uid_1(), title: title, paras: ps, notes: [], at: Date.now() };
+            docs_1[cur_1.id] = cur_1;
+        }
+        cur_1.at = Date.now();
+        save();
+        showWork();
+    };
+    $_1('#pCancel').onclick = function () { if (cur_1)
+        showWork(); };
+    $_1('#editBtn').onclick = function () { return showPaste(true); };
+    $_1('#rTitle').addEventListener('input', function (e) { cur_1.title = e.target.value; save(); });
+    function setFs(v) { fs_1 = Math.max(.85, Math.min(1.6, v)); document.documentElement.style.setProperty('--fs', fs_1); ls_1.set('wl-fs', fs_1); }
+    $_1('#fsUp').onclick = function () { return setFs(fs_1 + .1); };
+    $_1('#fsDown').onclick = function () { return setFs(fs_1 - .1); };
+    setFs(fs_1);
+    var SAMPLE_1 = 'Morning walkaround\n\nBefore the first flight of the day, the mechanic walks slowly around the aircraft with a torch and a checklist. She starts at the left wing and checks the leading edge for dents, cracks or bird strike damage.\n\nUnder the engine cowling, she notices a small drop of oil on the floor. It is probably nothing serious, but she records it in the logbook and asks a colleague to inspect the hose connections.\n\nThe tyres look worn but are still serviceable. Finally, she drains a fuel sample from each tank to check for water. Only when every item on the checklist is signed can the aircraft be released for flight.';
+    $_1('#sampleBtn').onclick = function () { var p = SAMPLE_1.split('\n\n'); $_1('#pTitle').value = p[0]; $_1('#pText').value = p.slice(1).join('\n\n'); toast(T_1('sampleMark')); };
+    /* ---------- library ---------- */
+    function renderLib() {
+        var ds = Object.values(docs_1).sort(function (a, b) { return b.at - a.at; });
+        $_1('#tlist').innerHTML = ds.map(function (d) { return '<li class="' + (cur_1 && cur_1.id === d.id ? 'cur' : '') + '"><button class="tn" data-open="' + d.id + '">' + esc_1(d.title || T_1('untitled')) + '<small>' + esc_1(new Date(d.at).toLocaleDateString(LANG_1 === 'fr' ? 'fr-FR' : 'en-GB')) + ' · ' + esc_1(T_1('notesN', { n: d.notes.length })) + '</small></button><button class="lnk" data-del="' + d.id + '">' + esc_1(T_1('del')) + '</button></li>'; }).join('');
+        $_1('#target').innerHTML = TARGETS_1.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === target_1 ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('');
+    }
+    $_1('#libBtn').onclick = function () { renderLib(); $_1('#lib').classList.remove('hide'); };
+    $_1('#libClose').onclick = function () { return $_1('#lib').classList.add('hide'); };
+    $_1('#lib').addEventListener('click', function (e) {
+        if (e.target.id === 'lib') {
+            $_1('#lib').classList.add('hide');
+            return;
+        }
+        var o = e.target.closest('[data-open]');
+        if (o) {
+            cur_1 = docs_1[o.dataset.open];
+            $_1('#lib').classList.add('hide');
+            showWork();
+            return;
+        }
+        var d = e.target.closest('[data-del]');
+        if (d) {
+            if (d.dataset.armed) {
+                var id = d.dataset.del;
+                delete docs_1[id];
+                save();
+                if (cur_1 && cur_1.id === id) {
+                    cur_1 = null;
+                    showPaste();
+                }
+                renderLib();
+            }
+            else {
+                d.dataset.armed = 1;
+                d.textContent = T_1('sure');
+            }
+        }
+    });
+    $_1('#newBtn').onclick = function () { $_1('#lib').classList.add('hide'); showPaste(false); };
+    $_1('#target').onchange = function (e) { target_1 = e.target.value; ls_1.set('wl-target', target_1); };
+    var downloads_1 = null;
+    if (window.claude && claude.use)
+        claude.use('downloads').then(function (d) { downloads_1 = d; }).catch(function () { });
+    $_1('#expBtn').onclick = function () { return __awaiter(void 0, void 0, void 0, function () {
+        var data, name, e_12, a, e_13;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    data = JSON.stringify({ app: 'word-lens', v: 2, docs: docs_1, syl: SYL_1 }, null, 1);
+                    name = 'word-lens-texts.json';
+                    if (window.EmeraldAndroid && EmeraldAndroid.saveFile) {
+                        try {
+                            EmeraldAndroid.saveFile(name, 'application/json', btoa(unescape(encodeURIComponent(data))));
+                            return [2 /*return*/];
+                        }
+                        catch (e) { }
+                    }
+                    if (!downloads_1) return [3 /*break*/, 4];
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
+                    return [4 /*yield*/, downloads_1.save({ filename: name, data: new Blob([data], { type: 'application/json' }) })];
+                case 2:
+                    _a.sent();
+                    toast(T_1('exported'));
+                    return [2 /*return*/];
+                case 3:
+                    e_12 = _a.sent();
+                    return [3 /*break*/, 4];
+                case 4:
+                    if (!window.claude) {
+                        try {
+                            a = document.createElement('a');
+                            a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+                            a.download = name;
+                            a.click();
+                            toast(T_1('exported'));
+                            return [2 /*return*/];
+                        }
+                        catch (e) { }
+                    }
+                    _a.label = 5;
+                case 5:
+                    _a.trys.push([5, 7, , 8]);
+                    return [4 /*yield*/, navigator.clipboard.writeText(data)];
+                case 6:
+                    _a.sent();
+                    toast(T_1('copied'));
+                    return [3 /*break*/, 8];
+                case 7:
+                    e_13 = _a.sent();
+                    return [3 /*break*/, 8];
+                case 8: return [2 /*return*/];
+            }
+        });
+    }); };
+    $_1('#impIn').onchange = function (e) { var f = e.target.files[0]; if (!f)
+        return; var r = new FileReader(); r.onload = function () { try {
+        var j = JSON.parse(r.result);
+        var k = 0;
+        if (j.syl) {
+            for (var k_1 in j.syl)
+                SYL_1[k_1] = j.syl[k_1];
+            ls_1.set('wl-syl', SYL_1);
+        }
+        for (var id in j.docs) {
+            var d = j.docs[id];
+            if (d && d.paras && d.notes) {
+                docs_1[id] = d;
+                k++;
+            }
+        }
+        save();
+        renderLib();
+        toast(T_1('imported', { n: k }));
+    }
+    catch (x) {
+        toast(T_1('impFail'));
+    } e.target.value = ''; }; r.readAsText(f); };
+    function toast(m) { var t = $_1('#toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(function () { return t.classList.add('hide'); }, 2600); }
+    /* ---------- flashcards: picking ---------- */
+    var picked_1 = function () { return cur_1 ? cur_1.notes.filter(function (n) { return n.pick; }).sort(function (a, b) { return a.s - b.s; }) : []; };
+    function updFoot() { if (!cur_1)
+        return; var k = picked_1().length; $_1('#mkCards').textContent = T_1('mkCards', { n: k }); $_1('#mkCards').disabled = !k; var all = cur_1.notes.length && cur_1.notes.every(function (n) { return n.pick; }); $_1('#pickAll').textContent = T_1(all ? 'pickNone' : 'pickAll'); $_1('#pickAll').disabled = !cur_1.notes.length; }
+    $_1('#pickAll').onclick = function () { var all = cur_1.notes.every(function (n) { return n.pick; }); cur_1.notes.forEach(function (n) { return n.pick = !all; }); save(); renderGloss(); };
+    $_1('#mkCards').onclick = function () { return openDeck(); };
+    /* ---------- flashcards: card faces ---------- */
+    var CW_1 = 1024, CH_1 = 640;
+    function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#000'; }
+    function theme() { return { bg: css('--surface'), soft: css('--bg-soft'), line: css('--line'), lineS: css('--line-strong'), strong: css('--text-strong'), text: css('--text'), em: css('--emerald'), emd: css('--emerald-dark'), ems: css('--emerald-soft'), hl: { y: css('--hl-y'), g: css('--hl-g'), b: css('--hl-b'), p: css('--hl-p') } }; }
+    function cardOf(n) {
+        var ph = phraseOf_1(n.s, n.e);
+        if (!n.ipa) {
+            var ps = ph.split(' ').map(pron);
+            if (ps.every(Boolean)) {
+                n.ipa = ps.map(function (p) { return p.ipa; }).join(' ');
+                n.ipaSrc = 'us';
+            }
+        }
+        return { n: n, en: ph, segs: ph.split(' ').map(function (w) { var r = sylParts(w); return r && r.parts && r.parts.length > 1 ? r.parts.map(function (t, i) { return ({ t: i === r.pri ? t.toUpperCase() : t.toLowerCase(), s: i === r.pri }); }) : [{ t: w, s: false }]; }), ipa: n.ipa, tr: n.tr, pos: n.pos, cm: n.cm, ctx: contextOf(n.s), hl: n.hl };
+    }
+    function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    function wrap(g, runs, maxW, lh, x, y, maxL, align) {
+        var toks = [];
+        runs.forEach(function (r) { return r.t.split(/(\s+)/).forEach(function (w) { if (w)
+            toks.push({ t: w, font: r.font, color: r.color }); }); });
+        var lines = [[]];
+        var lw = 0;
+        toks.forEach(function (k) { g.font = k.font; var w = g.measureText(k.t).width; if (/^\s+$/.test(k.t)) {
+            if (lines[lines.length - 1].length) {
+                lines[lines.length - 1].push(__assign(__assign({}, k), { w: w }));
+                lw += w;
+            }
+            return;
+        } if (lw + w > maxW && lines[lines.length - 1].length) {
+            var L = lines[lines.length - 1];
+            while (L.length && /^\s+$/.test(L[L.length - 1].t))
+                L.pop();
+            lines.push([]);
+            lw = 0;
+        } lines[lines.length - 1].push(__assign(__assign({}, k), { w: w })); lw += w; });
+        var ls = lines;
+        if (ls.length > maxL) {
+            ls = ls.slice(0, maxL);
+            ls[maxL - 1].push({ t: '…', font: ls[maxL - 1][0].font, color: ls[maxL - 1][0].color, w: 20 });
+        }
+        g.textAlign = 'left';
+        ls.forEach(function (L, i) { var tw = L.reduce(function (a, k) { return a + k.w; }, 0); var cx = align === 'center' ? x - tw / 2 : x; L.forEach(function (k) { g.font = k.font; g.fillStyle = k.color; g.fillText(k.t, cx, y + i * lh); cx += k.w; }); });
+        return ls.length;
+    }
+    function fitFont(g, txt, weight, family, max, min, maxW) { var s = max; for (; s > min; s -= 4) {
+        g.font = weight + ' ' + s + 'px ' + family;
+        if (g.measureText(txt).width <= maxW)
+            break;
+    } return s; }
+    function drawStress(g, c, th, cx, cy, max) {
+        var MF = "Montserrat, 'Open Sans', sans-serif";
+        var plain = c.segs.map(function (w) { return w.map(function (s) { return s.t; }).join('·'); }).join(' ');
+        var size = fitFont(g, plain, '700', MF, max, 40, CW_1 - 120);
+        var parts = [];
+        c.segs.forEach(function (w, wi) { if (wi)
+            parts.push({ t: ' ', f: '400', c: th.strong }); w.forEach(function (s, i) { if (i)
+            parts.push({ t: '·', f: '400', c: th.lineS }); parts.push({ t: s.t, f: s.s ? '700' : '400', c: s.s ? th.emd : th.strong }); }); });
+        var tw = 0;
+        parts.forEach(function (p) { g.font = p.f + ' ' + size + 'px ' + MF; p.w = g.measureText(p.t).width; tw += p.w; });
+        var x = cx - tw / 2;
+        g.textBaseline = 'alphabetic';
+        parts.forEach(function (p) { g.font = p.f + ' ' + size + 'px ' + MF; g.fillStyle = p.c; g.fillText(p.t, x, cy); x += p.w; });
+        return size;
+    }
+    var LANGN_1 = { fr: 'FRANÇAIS', es: 'ESPAÑOL', de: 'DEUTSCH', it: 'ITALIANO', pt: 'PORTUGUÊS', nl: 'NEDERLANDS', pl: 'POLSKI', bg: 'БЪЛГАРСКИ' };
+    function face(c, side, dir, th) {
+        var cv = document.createElement('canvas');
+        cv.width = CW_1;
+        cv.height = CH_1;
+        var g = cv.getContext('2d');
+        g.clearRect(0, 0, CW_1, CH_1);
+        rr(g, 4, 4, CW_1 - 8, CH_1 - 8, 36);
+        g.fillStyle = th.bg;
+        g.fill();
+        g.lineWidth = 4;
+        g.strokeStyle = th.line;
+        g.stroke();
+        g.save();
+        rr(g, 4, 4, CW_1 - 8, CH_1 - 8, 36);
+        g.clip();
+        g.fillStyle = th.em;
+        g.fillRect(0, 0, CW_1, 14);
+        g.restore();
+        var showEN = (side === 'front') === (dir === 'en');
+        var OS = "'Open Sans', sans-serif", MF = "Montserrat, 'Open Sans', sans-serif";
+        g.textBaseline = 'alphabetic';
+        g.font = '600 26px ' + OS;
+        g.fillStyle = th.ems;
+        g.textAlign = 'left';
+        g.fillText(showEN ? 'ENGLISH' : (LANGN_1[target_1] || target_1.toUpperCase()), 44, 70);
+        if (c.hl) {
+            g.beginPath();
+            g.arc(CW_1 - 56, 60, 14, 0, 7);
+            g.fillStyle = th.hl[c.hl];
+            g.fill();
+            g.strokeStyle = th.lineS;
+            g.lineWidth = 2;
+            g.stroke();
+        }
+        g.font = '600 22px ' + OS;
+        g.fillStyle = th.lineS;
+        g.textAlign = 'right';
+        g.fillText('Word Lens', CW_1 - 44, CH_1 - 36);
+        g.textAlign = 'left';
+        var ctxRuns = function () { var ws = c.en.toLowerCase().split(' '); var parts = c.ctx.split(/(\s+)/); var runs = []; var i = 0; for (var k = 0; k < parts.length; k++) {
+            var raw = parts[k];
+            var clean = raw.toLowerCase().replace(/[^a-z0-9'’-]/g, '');
+            var hit = false;
+            if (clean === ws[0]) {
+                hit = true;
+                for (var j = 1; j < ws.length; j++) {
+                    var nx = (parts[k + 2 * j] || '').toLowerCase().replace(/[^a-z0-9'’-]/g, '');
+                    if (nx !== ws[j])
+                        hit = false;
+                }
+            }
+            if (hit) {
+                var n = ws.length * 2 - 1;
+                runs.push({ t: parts.slice(k, k + n).join(''), font: '700 32px ' + OS, color: th.emd });
+                k += n - 1;
+            }
+            else
+                runs.push({ t: raw, font: '400 32px ' + OS, color: th.text });
+        } return runs; };
+        if (side === 'front') {
+            if (showEN) {
+                var s = drawStress(g, c, th, CW_1 / 2, c.ipa ? 310 : 350, 128);
+                g.textAlign = 'center';
+                if (c.ipa) {
+                    g.font = '400 44px ' + OS;
+                    g.fillStyle = th.text;
+                    g.fillText('/' + c.ipa + '/', CW_1 / 2, 310 + 80);
+                }
+                if (c.pos) {
+                    g.font = 'italic 400 30px ' + OS;
+                    g.fillStyle = th.ems;
+                    g.fillText(c.pos, CW_1 / 2, c.ipa ? 460 : 430);
+                }
+            }
+            else {
+                g.textAlign = 'center';
+                var t = c.tr || '—';
+                var s = fitFont(g, t, '700', MF, 110, 44, CW_1 - 120);
+                g.font = '700 ' + s + 'px ' + MF;
+                g.fillStyle = th.strong;
+                if (g.measureText(t).width > CW_1 - 120)
+                    wrap(g, [{ t: t, font: g.font, color: th.strong }], CW_1 - 120, s * 1.1, CW_1 / 2, 300, 2, 'center');
+                else
+                    g.fillText(t, CW_1 / 2, 350);
+            }
+        }
+        else {
+            g.textAlign = 'left';
+            if (showEN) {
+                drawStress(g, c, th, CW_1 / 2, 190, 88);
+                g.textAlign = 'center';
+                if (c.ipa) {
+                    g.font = '400 34px ' + OS;
+                    g.fillStyle = th.text;
+                    g.fillText('/' + c.ipa + '/', CW_1 / 2, 248);
+                }
+            }
+            else {
+                g.textAlign = 'center';
+                var t = c.tr || '—';
+                var s = fitFont(g, t, '700', MF, 88, 40, CW_1 - 120);
+                g.font = '700 ' + s + 'px ' + MF;
+                g.fillStyle = th.emd;
+                g.fillText(t, CW_1 / 2, 200);
+            }
+            g.fillStyle = th.line;
+            g.fillRect(120, 282, CW_1 - 240, 2);
+            var y = 346;
+            var nl = wrap(g, ctxRuns(), CW_1 - 140, 46, CW_1 / 2, y, c.cm ? 3 : 5, 'center');
+            y += nl * 46 + 18;
+            if (c.cm) {
+                wrap(g, [{ t: c.cm, font: 'italic 400 30px ' + OS, color: th.ems }], CW_1 - 140, 40, CW_1 / 2, y, 2, 'center');
+            }
+        }
+        return cv;
+    }
+    /* ---------- flashcards: 3D desk ---------- */
+    var D_1 = { open: false, cards: [], queue: [], known: [], missed: new Set(), active: -1, flipped: false, dir: ls_1.get('wl-dir', 'en'), three: null };
+    var RM_1 = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches; };
+    function loadScript(src) { return new Promise(function (res, rej) { if (src.indexOf('three') >= 0 && window.THREE)
+        return res(); if (src.indexOf('jspdf') >= 0 && window.jspdf)
+        return res(); var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+    function openDeck() {
+        return __awaiter(this, void 0, void 0, function () {
+            var ns, from, e_14;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        ns = picked_1();
+                        if (!ns.length) {
+                            toast(T_1('pickFirst'));
+                            return [2 /*return*/];
+                        }
+                        return [4 /*yield*/, loadCMU()];
+                    case 1:
+                        _a.sent();
+                        if (!(document.fonts && document.fonts.ready)) return [3 /*break*/, 3];
+                        return [4 /*yield*/, document.fonts.ready];
+                    case 2:
+                        _a.sent();
+                        _a.label = 3;
+                    case 3:
+                        from = {};
+                        ns.forEach(function (n) { var el = document.querySelector('.g[data-n="' + n.id + '"]'); if (el) {
+                            var r = el.getBoundingClientRect();
+                            if (r.bottom > 0 && r.top < innerHeight)
+                                from[n.id] = [r.left + r.width / 2, r.top + r.height / 2];
+                        } });
+                        if (menu_1.sel)
+                            closeMenu();
+                        if (narrow_1())
+                            $_1('#side').classList.remove('open');
+                        D_1.cards = ns.map(cardOf);
+                        save();
+                        $_1('#deck').classList.remove('hide');
+                        requestAnimationFrame(function () { return $_1('#deck').classList.add('on'); });
+                        D_1.open = true;
+                        $_1('#dEnd').classList.add('hide');
+                        setDirLabel();
+                        _a.label = 4;
+                    case 4:
+                        _a.trys.push([4, 6, , 7]);
+                        return [4 /*yield*/, loadScript('vendor/three.min.js')];
+                    case 5:
+                        _a.sent();
+                        initThree();
+                        return [3 /*break*/, 7];
+                    case 6:
+                        e_14 = _a.sent();
+                        D_1.three = null;
+                        return [3 /*break*/, 7];
+                    case 7:
+                        start(from);
+                        return [2 /*return*/];
+                }
+            });
+        });
+    }
+    function setDirLabel() { var L = (target_1 || 'fr').toUpperCase(); $_1('#dDir').textContent = D_1.dir === 'en' ? 'EN → ' + L : L + ' → EN'; }
+    function initThree() {
+        if (D_1.three)
+            return;
+        var THREE = window.THREE;
+        var cv = $_1('#dCv');
+        var r;
+        try {
+            r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+        }
+        catch (e) {
+            D_1.three = null;
+            return;
+        }
+        r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+        r.outputColorSpace = THREE.SRGBColorSpace;
+        r.shadowMap.enabled = true;
+        r.shadowMap.type = THREE.PCFSoftShadowMap;
+        var sc = new THREE.Scene();
+        var cam = new THREE.PerspectiveCamera(35, 1, .05, 60);
+        cam.position.set(0, 4.1, 4.3);
+        cam.lookAt(0, .35, 0);
+        sc.add(new THREE.AmbientLight(0xffffff, 2.3));
+        var dl = new THREE.DirectionalLight(0xffffff, 1.0);
+        dl.position.set(-2.5, 6, 3);
+        dl.castShadow = true;
+        dl.shadow.mapSize.set(1024, 1024);
+        Object.assign(dl.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+        dl.shadow.radius = 6;
+        sc.add(dl);
+        var tbl = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: .16 }));
+        tbl.rotation.x = -Math.PI / 2;
+        tbl.receiveShadow = true;
+        sc.add(tbl);
+        var geo = new THREE.BoxGeometry(1.6, 1, .014);
+        D_1.three = { THREE: THREE, r: r, sc: sc, cam: cam, geo: geo, meshes: [], hand: new THREE.Vector3(), handQ: new THREE.Quaternion(), aniso: Math.min(8, r.capabilities.getMaxAnisotropy()) };
+        if (window.ResizeObserver) {
+            var ro = new ResizeObserver(resize);
+            ro.observe($_1('#dStage'));
+        }
+        else
+            addEventListener('resize', resize);
+        resize();
+        var last = 0;
+        var loop = function (t) { if (!D_1.open) {
+            D_1.raf = 0;
+            return;
+        } D_1.raf = requestAnimationFrame(loop); tick(t); };
+        D_1.loop = loop;
+        var thObs = new MutationObserver(retheme);
+        thObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        {
+            var mq = matchMedia('(prefers-color-scheme:dark)');
+            if (mq.addEventListener)
+                mq.addEventListener('change', retheme);
+            else if (mq.addListener)
+                mq.addListener(retheme);
+        }
+    }
+    function resize() {
+        var X = D_1.three;
+        if (!X)
+            return;
+        var st = $_1('#dStage');
+        var w = st.clientWidth, h = st.clientHeight;
+        if (!w || !h)
+            return;
+        X.r.setSize(w, h, false);
+        X.cam.aspect = w / h;
+        X.cam.updateProjectionMatrix();
+        var tf = 2 * Math.tan(X.cam.fov * Math.PI / 360);
+        var dist = Math.max(1.6 / (.84 * tf * X.cam.aspect), 1 / (.62 * tf));
+        var fw = new X.THREE.Vector3();
+        X.cam.getWorldDirection(fw);
+        X.hand.copy(X.cam.position).addScaledVector(fw, dist);
+        X.handQ.copy(X.cam.quaternion);
+        X.dist = dist;
+        X.pxw = (tf * dist * X.cam.aspect) / w;
+        if (D_1.active >= 0 && !X.meshes[D_1.active].userData.anim)
+            toHand(D_1.active, 0);
+    }
+    function mats(i) { var X = D_1.three, THREE = X.THREE, th = theme(); var c = D_1.cards[i]; var mk = function (cv) { var t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = X.aniso; return new THREE.MeshLambertMaterial({ map: t, alphaTest: .5 }); }; var edge = new THREE.MeshLambertMaterial({ color: new THREE.Color(th.lineS) }); return [edge, edge, edge, edge, mk(face(c, 'front', D_1.dir, th)), mk(face(c, 'back', D_1.dir, th))]; }
+    function disposeM(m) { (Array.isArray(m.material) ? m.material : [m.material]).forEach(function (x) { if (x.map)
+        x.map.dispose(); x.dispose(); }); }
+    function retheme() { if (!D_1.open)
+        return; if (D_1.three)
+        D_1.three.meshes.forEach(function (m, i) { disposeM(m); m.material = mats(i); });
+    else
+        show2D(); }
+    /* transforms */
+    function slotPos(k, n) { var X = D_1.three, THREE = X.THREE; var m = X.meshes[0]; return new THREE.Vector3(0, .008 + (n - 1 - k) * .016, .15); }
+    function tableQ(seed) { var THREE = D_1.three.THREE; var q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ((seed * 9301 + 49297) % 233280 / 233280 - .5) * .22); return q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2)); }
+    function anim(i, p, q, s, dur, arc, delay) { var X = D_1.three, m = X.meshes[i]; if (RM_1())
+        dur = 0; m.userData.anim = { p0: m.position.clone(), q0: m.quaternion.clone(), s0: m.scale.x, p1: p.clone(), q1: q.clone(), s1: s, t0: performance.now() + (delay || 0), dur: dur, arc: arc || 0 }; }
+    function toHand(i, dur) { var X = D_1.three, THREE = X.THREE; var q = X.handQ.clone(); if (D_1.flipped)
+        q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI)); anim(i, X.hand, q, 1, dur == null ? 650 : dur, dur === 0 ? 0 : .35); }
+    function layStack(dur, skipActive) { var n = D_1.queue.length; D_1.queue.forEach(function (ci, k) { if (skipActive && ci === D_1.active)
+        return; anim(ci, slotPos(k, n), tableQ(ci + 1), 1, dur, 0); }); }
+    var ease_1 = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    function tick(now) {
+        var X = D_1.three;
+        if (!X)
+            return;
+        var busy = false;
+        X.meshes.forEach(function (m, i) { var a = m.userData.anim; if (!a) {
+            if (i === D_1.active && !D_1.drag) {
+                m.position.y = X.hand.y + Math.sin(now / 700) * .008;
+            }
+            return;
+        } busy = true; var t = a.dur ? (now - a.t0) / a.dur : 1; if (t < 0)
+            return; if (t >= 1) {
+            t = 1;
+            m.userData.anim = null;
+        } var e = ease_1(t); m.position.lerpVectors(a.p0, a.p1, e); m.position.y += Math.sin(Math.PI * e) * a.arc; m.quaternion.slerpQuaternions(a.q0, a.q1, e); m.scale.setScalar(a.s0 + (a.s1 - a.s0) * e); if (!m.userData.anim && m.userData.after) {
+            var f = m.userData.after;
+            m.userData.after = null;
+            f();
+        } });
+        if (D_1.drag && D_1.active >= 0) {
+            var m = X.meshes[D_1.active];
+            var dx = D_1.drag.dx * X.pxw;
+            m.position.copy(X.hand);
+            m.position.addScaledVector(new X.THREE.Vector3(1, 0, 0).applyQuaternion(X.handQ), dx);
+            var q = X.handQ.clone();
+            if (D_1.flipped)
+                q.multiply(new X.THREE.Quaternion().setFromAxisAngle(new X.THREE.Vector3(0, 1, 0), Math.PI));
+            q.multiply(new X.THREE.Quaternion().setFromAxisAngle(new X.THREE.Vector3(0, 0, 1), -dx * .25));
+            m.quaternion.copy(q);
+        }
+        X.r.render(X.sc, X.cam);
+    }
+    function start(from) {
+        $_1('#deck').classList.remove('done');
+        D_1.queue = D_1.cards.map(function (c, i) { return i; });
+        D_1.known = [];
+        D_1.missed = new Set();
+        D_1.active = -1;
+        D_1.flipped = false;
+        if (!D_1.three) {
+            show2D(true);
+            nextCard();
+            return;
+        }
+        var X = D_1.three, THREE = X.THREE;
+        X.meshes.forEach(function (m) { X.sc.remove(m); disposeM(m); });
+        X.meshes = [];
+        var st = $_1('#dStage').getBoundingClientRect();
+        var n = D_1.cards.length;
+        D_1.cards.forEach(function (c, i) {
+            var m = new THREE.Mesh(X.geo, mats(i));
+            m.castShadow = true;
+            X.sc.add(m);
+            X.meshes.push(m);
+            var f = from[c.n.id] || [st.left + st.width / 2, st.bottom - 30];
+            var nd = new THREE.Vector2(((f[0] - st.left) / st.width) * 2 - 1, -((f[1] - st.top) / st.height) * 2 + 1);
+            var ray = new THREE.Raycaster();
+            ray.setFromCamera(nd, X.cam);
+            m.position.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 1.1);
+            m.quaternion.copy(X.cam.quaternion);
+            m.scale.setScalar(.06);
+            var k = D_1.queue.indexOf(i);
+            anim(i, slotPos(k, n), tableQ(i + 1), 1, 900, .9, i * 90);
+        });
+        if (!D_1.raf)
+            D_1.raf = requestAnimationFrame(D_1.loop);
+        setTimeout(nextCard, RM_1() ? 0 : 900 + n * 90);
+    }
+    function nextCard() { D_1.flipped = false; if (!D_1.queue.length) {
+        finish();
+        return;
+    } D_1.active = D_1.queue[0]; if (D_1.three)
+        toHand(D_1.active);
+    else
+        show2D(); prog(); }
+    function flip() { if (D_1.active < 0)
+        return; D_1.flipped = !D_1.flipped; if (D_1.three) {
+        var X = D_1.three, THREE = X.THREE;
+        var q = X.handQ.clone();
+        if (D_1.flipped)
+            q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI));
+        anim(D_1.active, X.hand, q, 1, 520, .12);
+    }
+    else
+        show2D(); }
+    function know() {
+        if (D_1.active < 0)
+            return;
+        var i = D_1.active;
+        D_1.active = -1;
+        D_1.queue.shift();
+        D_1.known.push(i);
+        if (D_1.three) {
+            var X = D_1.three, THREE = X.THREE;
+            var k = D_1.known.length - 1;
+            anim(i, new THREE.Vector3(2.5 + ((k % 3) - 1) * .05, .008 + k * .016, .5), tableQ(i + 7), 1, 700, .8);
+            layStack(300);
+        }
+        prog();
+        setTimeout(nextCard, RM_1() ? 0 : 420);
+    }
+    function again() {
+        if (D_1.active < 0)
+            return;
+        var i = D_1.active;
+        D_1.active = -1;
+        D_1.missed.add(i);
+        D_1.queue.push(D_1.queue.shift());
+        if (D_1.three) {
+            var X = D_1.three, THREE_1 = X.THREE;
+            var n_1 = D_1.queue.length;
+            var m_1 = X.meshes[i];
+            var p_1 = slotPos(n_1 - 1, n_1);
+            var side = new THREE_1.Vector3(-2.4, .4, .2);
+            layStack(350, true);
+            anim(i, side, tableQ(i + 3), 1, 380, .3);
+            m_1.userData.after = function () { m_1.position.y = -.02; anim(i, p_1, tableQ(i + 1), 1, 420, 0); };
+            D_1.queue.forEach(function (ci, k) { if (ci !== i)
+                anim(ci, new THREE_1.Vector3(0, .008 + (n_1 - 1 - k) * .016, .15), tableQ(ci + 1), 1, 350, 0); });
+        }
+        prog();
+        setTimeout(nextCard, RM_1() ? 0 : 820);
+    }
+    function prog() { var tot = D_1.cards.length; $_1('#dProg').textContent = T_1(innerWidth < 600 ? 'dProgS' : 'dProg', { k: Math.min(D_1.known.length + 1, tot), n: tot, x: D_1.known.length }); }
+    function finish() { D_1.active = -1; var tot = D_1.cards.length; $_1('#dEndT').textContent = T_1('dDone'); $_1('#dEndP').textContent = T_1('dScore', { x: tot - D_1.missed.size, n: tot }); $_1('#dMissed').classList.toggle('hide', !D_1.missed.size); $_1('#dMissed').textContent = T_1('dMissed', { n: D_1.missed.size }); $_1('#dEnd').classList.remove('hide'); $_1('#deck').classList.add('done'); $_1('#dEnd button').focus(); }
+    function closeDeck() { D_1.open = false; D_1.drag = null; $_1('#deck').classList.remove('on'); setTimeout(function () { return $_1('#deck').classList.add('hide'); }, RM_1() ? 0 : 300); if (D_1.three) {
+        D_1.three.meshes.forEach(function (m) { D_1.three.sc.remove(m); disposeM(m); });
+        D_1.three.meshes = [];
+    } $_1('#mkCards').focus(); }
+    /* 2D fallback (no WebGL) */
+    function show2D() { var fb = $_1('#dFb'); $_1('#dCv').classList.add('hide'); fb.classList.remove('hide'); if (D_1.active < 0) {
+        fb.innerHTML = '';
+        return;
+    } fb.innerHTML = ''; var cv = face(D_1.cards[D_1.active], D_1.flipped ? 'back' : 'front', D_1.dir, theme()); cv.className = 'fbc'; fb.appendChild(cv); }
+    /* input */
+    var STG_1 = $_1('#dStage');
+    onPtr(STG_1, 'down', function (e) { if (D_1.active < 0)
+        return; D_1.drag = { x: e.clientX, y: e.clientY, dx: 0 }; try {
+        STG_1.setPointerCapture(e.pointerId);
+    }
+    catch (_) { } });
+    onPtr(STG_1, 'move', function (e) { if (!D_1.drag)
+        return; D_1.drag.dx = e.clientX - D_1.drag.x; if (!D_1.three && Math.abs(D_1.drag.dx) > 6) {
+        var c = $_1('#dFb canvas');
+        if (c)
+            c.style.transform = 'translateX(' + D_1.drag.dx + 'px) rotate(' + D_1.drag.dx / 30 + 'deg)';
+    } });
+    onPtr(STG_1, 'up', function (e) {
+        var d = D_1.drag;
+        D_1.drag = null;
+        if (!d)
+            return;
+        var w = STG_1.clientWidth;
+        var c = $_1('#dFb canvas');
+        if (c)
+            c.style.transform = '';
+        if (Math.abs(d.dx) < 6 && Math.abs(e.clientY - d.y) < 6) {
+            flip();
+            return;
+        }
+        if (d.dx > w * .18)
+            know();
+        else if (d.dx < -w * .18)
+            again();
+        else if (D_1.three && D_1.active >= 0)
+            toHand(D_1.active, 250);
+    });
+    onPtr(STG_1, 'cancel', function () { D_1.drag = null; if (D_1.three && D_1.active >= 0)
+        toHand(D_1.active, 250); });
+    $_1('#dFlip').onclick = flip;
+    $_1('#dKnow').onclick = know;
+    $_1('#dAgain').onclick = again;
+    $_1('#dClose').onclick = closeDeck;
+    $_1('#dEndClose').onclick = closeDeck;
+    $_1('#dRestart').onclick = function () { $_1('#dEnd').classList.add('hide'); restartWith(D_1.cards.map(function (c, i) { return i; })); };
+    $_1('#dMissed').onclick = function () { $_1('#dEnd').classList.add('hide'); restartWith(__spreadArray([], __read(D_1.missed), false)); };
+    function restartWith(ix) { D_1.cards = ix.map(function (i) { return D_1.cards[i]; }); start({}); }
+    $_1('#dShuf').title = T_1('shuffle');
+    $_1('#dShuf').onclick = function () {
+        var _a;
+        for (var i = D_1.cards.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            _a = __read([D_1.cards[j], D_1.cards[i]], 2), D_1.cards[i] = _a[0], D_1.cards[j] = _a[1];
+        }
+        $_1('#dEnd').classList.add('hide');
+        start({});
+    };
+    $_1('#dDir').onclick = function () { D_1.dir = D_1.dir === 'en' ? 'tr' : 'en'; ls_1.set('wl-dir', D_1.dir); setDirLabel(); if (D_1.three)
+        D_1.three.meshes.forEach(function (m, i) { disposeM(m); m.material = mats(i); }); if (D_1.flipped)
+        flip();
+    else if (!D_1.three)
+        show2D(); };
+    document.addEventListener('keydown', function (e) {
+        if (!D_1.open)
+            return;
+        if (e.target.closest && e.target.closest('input,textarea,select'))
+            return;
+        if (e.key === 'Escape') {
+            e.stopImmediatePropagation();
+            closeDeck();
+        }
+        else if (e.key === ' ' || e.key === 'Enter') {
+            if (e.target.tagName === 'BUTTON' && e.key === 'Enter')
+                return;
+            e.preventDefault();
+            flip();
+        }
+        else if (e.key === 'ArrowRight') {
+            know();
+        }
+        else if (e.key === 'ArrowLeft') {
+            again();
+        }
+    }, true);
+    /* ---------- downloads: PDF fold cards + CSV ---------- */
+    function saveFile(name, mime, data) {
+        return __awaiter(this, void 0, void 0, function () {
+            var blob, b64, e_15, a;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+                        if (!(window.EmeraldAndroid && EmeraldAndroid.saveFile)) return [3 /*break*/, 2];
+                        return [4 /*yield*/, new Promise(function (r) { var fr = new FileReader(); fr.onload = function () { return r(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); })];
+                    case 1:
+                        b64 = _a.sent();
+                        try {
+                            EmeraldAndroid.saveFile(name, mime, b64);
+                            return [2 /*return*/, true];
+                        }
+                        catch (e) { }
+                        _a.label = 2;
+                    case 2:
+                        if (!downloads_1) return [3 /*break*/, 6];
+                        _a.label = 3;
+                    case 3:
+                        _a.trys.push([3, 5, , 6]);
+                        return [4 /*yield*/, downloads_1.save({ filename: name, data: blob })];
+                    case 4:
+                        _a.sent();
+                        toast(T_1('exported'));
+                        return [2 /*return*/, true];
+                    case 5:
+                        e_15 = _a.sent();
+                        return [2 /*return*/, false];
+                    case 6:
+                        if (!window.claude) {
+                            try {
+                                a = document.createElement('a');
+                                a.href = URL.createObjectURL(blob);
+                                a.download = name;
+                                document.body.appendChild(a);
+                                a.click();
+                                a.remove();
+                                toast(T_1('exported'));
+                                return [2 /*return*/, true];
+                            }
+                            catch (e) { }
+                        }
+                        toast(T_1('dlFail'));
+                        return [2 /*return*/, false];
+                }
+            });
+        });
+    }
+    var fileBase_1 = function () { return 'word-lens-' + ((cur_1.title || 'cards').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'cards'); };
+    function deckCards() { return D_1.open && D_1.cards.length ? D_1.cards : picked_1().map(cardOf); }
+    $_1('#dCsv').onclick = function () { return __awaiter(void 0, void 0, void 0, function () {
+        var cs, q, rows;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    cs = deckCards();
+                    q = function (s) { return '"' + String(s || '').replace(/"/g, '""') + '"'; };
+                    rows = [['Front', 'Back', 'Example', 'Notes'].join(',')].concat(cs.map(function (c) { return [c.en, c.tr, c.ctx, [c.ipa ? '/' + c.ipa + '/' : '', c.segs.map(function (w) { return w.map(function (s) { return s.t; }).join('·'); }).join(' '), c.pos, c.cm].filter(Boolean).join(' — ')].map(q).join(','); }));
+                    return [4 /*yield*/, saveFile(fileBase_1() + '.csv', 'text/csv', '﻿' + rows.join('\r\n'))];
+                case 1:
+                    _a.sent();
+                    return [2 /*return*/];
+            }
+        });
+    }); };
+    var fontsB64_1 = null;
+    $_1('#dPdf').onclick = function () { return __awaiter(void 0, void 0, void 0, function () { var b, e_16; return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                b = $_1('#dPdf');
+                b.disabled = true;
+                _a.label = 1;
+            case 1:
+                _a.trys.push([1, 7, , 8]);
+                return [4 /*yield*/, loadScript('vendor/jspdf.umd.min.js')];
+            case 2:
+                _a.sent();
+                if (!!fontsB64_1) return [3 /*break*/, 5];
+                return [4 /*yield*/, fetch('vendor/pdf-fonts.json')];
+            case 3: return [4 /*yield*/, (_a.sent()).json()];
+            case 4:
+                fontsB64_1 = _a.sent();
+                _a.label = 5;
+            case 5: return [4 /*yield*/, saveFile(fileBase_1() + '.pdf', 'application/pdf', buildPdf(deckCards()))];
+            case 6:
+                _a.sent();
+                return [3 /*break*/, 8];
+            case 7:
+                e_16 = _a.sent();
+                toast(T_1('dlFail'));
+                return [3 /*break*/, 8];
+            case 8:
+                b.disabled = false;
+                return [2 /*return*/];
+        }
+    }); }); };
+    function buildPdf(cs) {
+        var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+        ['normal', 'bold', 'italic'].forEach(function (s) { doc.addFileToVFS('DV-' + s + '.ttf', fontsB64_1[s]); doc.addFont('DV-' + s + '.ttf', 'DV', s); });
+        var EM = [69, 120, 101], EMS = [114, 177, 160], GR = [119, 119, 119], DK = [50, 50, 50];
+        var W = 180, H = 58, X0 = 15, top = 24, per = 4;
+        cs.forEach(function (c, i) {
+            var k = i % per;
+            if (k === 0) {
+                if (i)
+                    doc.addPage();
+                doc.setFont('DV', 'bold');
+                doc.setFontSize(10);
+                doc.setTextColor.apply(doc, __spreadArray([], __read(EM), false));
+                doc.text('Word Lens · ' + (cur_1.title || ''), X0, 14);
+                doc.setFont('DV', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor.apply(doc, __spreadArray([], __read(GR), false));
+                doc.text(T_1('pdfHow'), X0, 19);
+                doc.text((Math.floor(i / per) + 1) + '/' + Math.ceil(cs.length / per), X0 + W, 14, { align: 'right' });
+            }
+            var y = top + k * (H + 8);
+            doc.setDrawColor(187, 187, 187);
+            doc.setLineDashPattern([1, 1], 0);
+            doc.setLineWidth(.2);
+            doc.rect(X0, y, W, H);
+            doc.setDrawColor(73, 177, 144);
+            doc.setLineDashPattern([2.5, 1.5], 0);
+            doc.line(X0 + W / 2, y + 2, X0 + W / 2, y + H - 2);
+            doc.setLineDashPattern([], 0);
+            var cx = X0 + W / 4, cx2 = X0 + 3 * W / 4;
+            // front: English with stress
+            var segs = [];
+            c.segs.forEach(function (w, wi) { if (wi)
+                segs.push({ t: ' ', b: false }); w.forEach(function (s, j) { if (j)
+                segs.push({ t: '·', b: false, g: true }); segs.push({ t: s.t, b: s.s }); }); });
+            var fs = 20;
+            var width = function (f) { doc.setFontSize(f); return segs.reduce(function (a, s) { doc.setFont('DV', s.b ? 'bold' : 'normal'); return a + doc.getTextWidth(s.t); }, 0); };
+            while (fs > 10 && width(fs) > W / 2 - 12)
+                fs -= 1;
+            var x = cx - width(fs) / 2;
+            doc.setFontSize(fs);
+            segs.forEach(function (s) { doc.setFont('DV', s.b ? 'bold' : 'normal'); doc.setTextColor.apply(doc, __spreadArray([], __read((s.b ? EM : s.g ? [187, 187, 187] : DK)), false)); doc.text(s.t, x, y + H / 2); x += doc.getTextWidth(s.t); });
+            doc.setFont('DV', 'normal');
+            doc.setFontSize(11);
+            doc.setTextColor.apply(doc, __spreadArray([], __read(GR), false));
+            if (c.ipa)
+                doc.text('/' + c.ipa + '/', cx, y + H / 2 + 8, { align: 'center' });
+            if (c.pos) {
+                doc.setFont('DV', 'italic');
+                doc.setFontSize(9);
+                doc.setTextColor.apply(doc, __spreadArray([], __read(EMS), false));
+                doc.text(c.pos, cx, y + H / 2 + 14, { align: 'center' });
+            }
+            // back
+            doc.setFont('DV', 'bold');
+            doc.setFontSize(15);
+            doc.setTextColor.apply(doc, __spreadArray([], __read(EM), false));
+            var tl = doc.splitTextToSize(c.tr || '—', W / 2 - 12).slice(0, 2);
+            doc.text(tl, cx2, y + 13, { align: 'center' });
+            doc.setFont('DV', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor.apply(doc, __spreadArray([], __read(GR), false));
+            var sl = doc.splitTextToSize(c.ctx, W / 2 - 12);
+            var sy = y + 13 + tl.length * 6 + 2;
+            doc.text(sl.slice(0, c.cm ? 4 : 6), cx2, sy, { align: 'center' });
+            if (c.cm) {
+                doc.setFont('DV', 'italic');
+                doc.setFontSize(8.5);
+                doc.setTextColor.apply(doc, __spreadArray([], __read(EMS), false));
+                doc.text(doc.splitTextToSize(c.cm, W / 2 - 12).slice(0, 2), cx2, y + H - 8, { align: 'center' });
+            }
+        });
+        return doc.output('blob');
+    }
+    $_1('#lgEN').onclick = function () { return setLang('en'); };
+    $_1('#lgFR').onclick = function () { return setLang('fr'); };
+    addEventListener('resize', function () { if (menu_1.sel)
+        place(); });
+    {
+        var lk = $_1('#logoLink');
+        if (DESKTOP) {
+            lk.removeAttribute('href');
+            lk.removeAttribute('title');
+        }
+        else if (IN_SUITE)
+            lk.href = '../index.html';
+    }
+    applyStatic();
+    renderChips();
+    var act = ls_1.get('wl-active', null);
+    cur_1 = act && docs_1[act] ? docs_1[act] : null;
+    if (cur_1)
+        showWork();
+    else
+        showPaste(false);
+}
+</script>
+</body>
+</html>

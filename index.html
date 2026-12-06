@@ -347,6 +347,10 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
       <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="15" y="7" width="26" height="30" rx="4"/><path d="M8 14v24a4 4 0 0 0 4 4h22"/><path d="M21 17h14M21 24h14M21 31h8"/></svg></span>
       <h2 data-i18n="fc_t">Vocabulary Flashcards</h2><p data-i18n="fc_d">Study the vocabulary from your sessions with flashcards, or print them as PDF cards.</p><span class="go" data-i18n="open">Open →</span>
     </a>
+    <a class="card" data-k="wl" href="word-lens/index.html">
+      <span class="circle" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 12h22M8 19h16M8 26h12M8 33h10"/><circle cx="31" cy="29" r="8"/><path d="M37 35l6 6"/><path d="M28 29h6"/></svg></span>
+      <h2 data-i18n="wl_t">Word Lens</h2><p data-i18n="wl_d"></p><span class="go" data-i18n="open"></span>
+    </a>
   </section>
 
   <section class="to" id="to" aria-label="Tools">
@@ -419,6 +423,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             td_t: "Talk Deck", td_d: "Cartes d'expression orale par niveau CECRL, jeu « Just a Minute », banque de phrases et tirage au sort des participants.",
             wy_t: "Would You Rather…?", wy_d: "Jeu d'expression orale en deux équipes : choisir, expliquer et défendre son camp face à des dilemmes, avec points et chronomètre.",
             lg_t: "Language Golf", lg_d: "Mini-golf en 3D : complétez la phrase avec le bon mot, et plus le mot est long, plus le coup est puissant.",
+            wl_t: "Word Lens", wl_d: "Collez un texte en anglais : surlignez, traduisez, voyez l'accent tonique et commentez les mots, puis transformez-les en cartes mémoire 3D ou en PDF.",
             fc_t: "Cartes de vocabulaire", fc_d: "Révisez le vocabulaire de vos séances avec des cartes mémoire, ou imprimez-les en PDF.", pod_t: "Podcasts et radio", pod_d: "Trouvez des podcasts en anglais sur tous les sujets, ou écoutez la radio anglophone en direct.", trainer: "Espace formateur", legacy: "Ancien site", hdr: "Outils de pratique Emerald" },
         en: { langGroup: "Language", title: "English Practise Tools", open: "Open →",
             intro: "Explore our suite of practise tools.",
@@ -441,6 +446,7 @@ html[data-theme=dark] .to{--gA:.42;--gB:.16;--orb:#3A4541;--surface:#181D1B}
             td_t: "Talk Deck", td_d: "Speaking cards by CEFR level, a Just a Minute game, a phrase bank and a random speaker picker.",
             wy_t: "Would You Rather…?", wy_d: "A two-team speaking game: choose, explain and defend your side on dilemmas, with points and timers.",
             lg_t: "Language Golf", lg_d: "3D mini golf: fill the gap with a correct word, and the longer the word, the harder the putt.",
+            wl_t: "Word Lens", wl_d: "Paste an English text: highlight, translate, see the word stress and comment on words, then turn them into 3D flashcards or a PDF.",
             fc_t: "Vocabulary Flashcards", fc_d: "Study the vocabulary from your sessions with flashcards, or print them as PDF cards.", pod_t: "Podcasts & Radio", pod_d: "Find English-language podcasts on any topic, or listen to live English-language radio.", trainer: "Trainer area", legacy: "Legacy site", hdr: "Emerald Practise Tools" }
     };
     var LANG = "en";
@@ -1199,7 +1205,7 @@ var __values = (this && this.__values) || function(o) {
     var CATS = [
         { id: "spk", rgb: "73,177,144", tools: ["ws", "rip", "tt", "pr"] },
         { id: "lis", rgb: "69,120,101", tools: ["ll", "pod"] },
-        { id: "lrn", rgb: "176,138,74", tools: ["fc"] },
+        { id: "lrn", rgb: "176,138,74", tools: ["fc", "wl"] },
         { id: "gam", rgb: "199,119,46", tools: ["jp", "tp", "td", "lg", "wy"] },
         { id: "und", rgb: "47,138,108", tools: [] }
     ];
