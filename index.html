@@ -217,6 +217,10 @@ html{-webkit-tap-highlight-color:transparent}
 .to-pause{position:absolute;right:0;top:0;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:24px;background:var(--bg);color:var(--emerald-dark);font:600 .85rem var(--font-body);cursor:pointer}
 .to-pause:hover{border-color:var(--emerald)}.to-pause svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .to-pause .ic-play{display:none;fill:currentColor;stroke:none}.to-pause[aria-pressed="true"] .ic-play{display:inline}.to-pause[aria-pressed="true"] .ic-pause{display:none}
+/* first paint: nothing slides in from the top-left corner; the Sun fades in where it sits */
+.to-stage.to-boot .to-ob,.to-stage.to-boot .to-sc,.to-stage.to-boot .to-lab,.to-stage.to-boot .to-mlab,.to-stage.to-boot .to-ring,.to-stage.to-boot .to-bub{transition:none!important}
+.to-stage.to-boot #toSun{opacity:0!important}
+.to-stage.to-intro #toSun{transition:opacity 1s ease!important}
 .to-stage.still .to-moonr,.to-stage.still .to-bub::before{animation-play-state:paused}.to-stage.flying #toPlanets .to-ob{transition:opacity .5s}
 .comet-cv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .comet-labs{position:absolute;left:0;top:0;width:0;height:0}
@@ -562,7 +566,13 @@ var __values = (this && this.__values) || function(o) {
             title: { en: "The Rule of Three in debating", fr: "La règle de trois dans le débat" },
             per: { en: "Debating skills", fr: "Techniques de débat" },
             sum: { en: "Why do good speakers always seem to have three reasons? Let’s have a look at one of the oldest tricks in debating.",
-                fr: "Pourquoi les bons orateurs semblent-ils toujours avoir trois raisons ? Découvrons l’une des plus vieilles astuces du débat." } }
+                fr: "Pourquoi les bons orateurs semblent-ils toujours avoir trois raisons ? Découvrons l’une des plus vieilles astuces du débat." } },
+        { n: 10, branch: "skills", url: BASE + "debate-language.html",
+            short: { en: ["Debate", "language"], fr: ["Le langage", "du débat"] },
+            title: { en: "Debate language: say it the right way", fr: "Le langage du débat : les bonnes formules" },
+            per: { en: "Debating skills", fr: "Techniques de débat" },
+            sum: { en: "“You’re wrong” rarely wins a debate. Let’s practise the polite ways to agree, disagree, interrupt and sum up.",
+                fr: "« You’re wrong » permet rarement de gagner un débat. Entraînons-nous aux façons polies d’être d’accord, de ne pas l’être, d’interrompre et de conclure." } }
     ];
     // Planets. Orbits are not fixed: the branch with the most explainers gets the outer orbit
     // (more moons need more room). On a tie, the earlier branch in this list stays further in.
@@ -2006,7 +2016,16 @@ var __values = (this && this.__values) || function(o) {
     else
         window.addEventListener("resize", render);
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    stage.classList.add("to-boot");
     render();
+    /* wait two frames so the first ResizeObserver layout also lands without transitions, then fade the Sun in */
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            stage.classList.add("to-intro");
+            stage.classList.remove("to-boot");
+            setTimeout(function () { stage.classList.remove("to-intro"); }, 1100);
+        });
+    });
 })();
 </script>
 <script>(function () { var a = document.getElementById("siteSwitch"); if (a)
