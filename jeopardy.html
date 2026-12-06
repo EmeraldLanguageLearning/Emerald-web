@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+<head><script src="legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><script src="app-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Jeopardy · Emerald Language Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Emerald Jeopardy: one screen, trainer runs the game, 2–6 teams answer aloud. */
+:root{
+  --emerald:#49B190; --emerald-hover:#3f9c7e; --emerald-link:#53AC90; --emerald-dark:#457865; --emerald-soft:#72B1A0;
+  --emerald-tint:rgba(73,177,144,.14);
+  --text-strong:#323232; --text:#6b6b6b; --bg:#FFFFFF; --bg-soft:#F9F9F9; --surface:#FFFFFF;
+  --line:#DADADA; --line-strong:#BBBBBB; --bad:#C2553F; --bad-tint:rgba(194,85,63,.12); --gold:#C7772E;
+  --tile-used:#EEF2F0;
+  --font-head:'Montserrat',sans-serif; --font-body:'Open Sans',sans-serif;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --emerald-soft:#7FC2AF; --emerald-tint:rgba(73,177,144,.2);
+  --text-strong:#ECEFEE; --text:#A9B3AF; --bg:#121614; --bg-soft:#1B201E; --surface:#181D1B;
+  --line:#2C3330; --line-strong:#46504C; --bad:#E07A63; --bad-tint:rgba(224,122,99,.16); --gold:#E3A35F; --tile-used:#1A201D;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --emerald-link:#6CCBAA; --emerald-dark:#8FD6BD; --emerald-soft:#7FC2AF; --emerald-tint:rgba(73,177,144,.2);
+    --text-strong:#ECEFEE; --text:#A9B3AF; --bg:#121614; --bg-soft:#1B201E; --surface:#181D1B;
+    --line:#2C3330; --line-strong:#46504C; --bad:#E07A63; --bad-tint:rgba(224,122,99,.16); --gold:#E3A35F; --tile-used:#1A201D;
+    color-scheme:dark;
+  }
+  :root:not([data-theme=light]) .brand-logo,:root:not([data-theme=light]) .sq-logo{background:#fff;border-radius:6px;padding:4px 8px;box-sizing:content-box}
+  :root:not([data-theme=light]) .app-home{background:transparent!important;color:#8FD6BD!important}
+}
+:root[data-theme=dark] .brand-logo,:root[data-theme=dark] .sq-logo{background:#fff;border-radius:6px;padding:4px 8px;box-sizing:content-box}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--font-body)}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{width:min(92%,1080px);margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+.site{background:var(--surface);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.site-in{display:flex;align-items:center;gap:16px;padding-block:10px}
+.brand-logo{height:52px;width:auto;display:block}
+.site-title{margin:0;flex:1;font:400 1.15rem/1.2 var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:var(--emerald-dark)}
+.lang{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden;flex:none}
+.lang button{border:0;background:var(--surface);color:var(--emerald-dark);font:600 .85rem var(--font-body);padding:7px 12px;cursor:pointer;min-width:44px}
+.lang button[aria-pressed=true]{background:var(--emerald);color:#fff}
+@media (max-width:600px){.brand-logo{height:40px}.site-title{font-size:.95rem;letter-spacing:.08em}}
+@media (max-width:420px){.site-title{display:none}.site-in{justify-content:space-between}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:4px;border:1px solid var(--emerald);background:var(--emerald);color:#fff;font:600 .95rem var(--font-body);cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--emerald-hover);border-color:var(--emerald-hover)}
+.btn.ghost{background:transparent;color:var(--emerald-dark)}
+.btn.ghost:hover{background:var(--emerald-tint)}
+.btn.plain{background:transparent;border-color:var(--line-strong);color:var(--text-strong)}
+.btn.plain:hover{background:var(--bg-soft)}
+.btn.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.danger:hover{background:var(--bad-tint)}
+.btn.big{min-height:54px;padding:12px 28px;font-size:1.05rem}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:.85rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:4px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:var(--text-strong)}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--emerald-link);outline-offset:2px}
+
+h2.sec{font:300 clamp(1.6rem,4vw,2.4rem)/1.3 var(--font-head);text-transform:uppercase;letter-spacing:.06em;color:var(--emerald-dark);text-align:center;margin:28px 0 8px}
+.lede{text-align:center;max-width:640px;margin:0 auto 24px}
+.card{background:var(--bg-soft);border-radius:4px;padding:20px 22px;margin-bottom:18px;border:1px solid var(--line)}
+.card h3{margin:0 0 12px;font:700 1rem/1.3 var(--font-head);color:var(--text-strong);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.card h3 .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--emerald);color:#fff;font-size:.9rem;letter-spacing:0}
+.muted{font-size:.88rem;color:var(--text)}
+
+/* Home */
+#home{text-align:center;padding:30px 0 50px}
+.sq-logo{width:120px;height:auto;display:block;margin:10px auto 0}
+.home-title{font:700 clamp(2.2rem,7vw,3.6rem)/1.1 var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:var(--emerald-dark);margin:22px 0 6px}
+.home-sub{max-width:560px;margin:0 auto 28px}
+.home-actions{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:340px;margin:0 auto}
+.home-actions .btn{width:100%}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:64px;text-align:center}
+.feat{background:var(--bg-soft);border-radius:4px;padding:56px 18px 18px;position:relative;margin-top:36px}
+.feat .circ{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center}
+.feat .circ svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h4{margin:0 0 6px;font:700 1rem var(--font-head);color:var(--text-strong)}
+.feat p{margin:0;font-size:.92rem;line-height:1.75}
+
+/* Setup */
+#setup{padding-bottom:40px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.team-in{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.team-in .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.team-in input[type=text]{border:0;background:transparent;flex:1;min-width:0;padding:8px 2px;min-height:40px;outline:none}
+.stepper{display:inline-flex;align-items:center;gap:10px}
+.stepper output{font:700 1.2rem var(--font-head);min-width:24px;text-align:center;color:var(--text-strong)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:.9rem;color:var(--text-strong)}
+.chip[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.chip:hover{border-color:var(--emerald)}
+.grp{margin-top:16px}
+.grp h4{margin:0 0 8px;font:600 .8rem var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-dark)}
+.sel-list{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px;padding:8px;border:1px dashed var(--line-strong);border-radius:4px;background:var(--surface);margin:10px 0 4px}
+.sel-item{display:inline-flex;align-items:center;gap:6px;background:var(--emerald-tint);border:1px solid var(--emerald);border-radius:4px;padding:4px 4px 4px 10px;font-size:.9rem;color:var(--text-strong)}
+.sel-item b{color:var(--emerald-dark)}
+.sel-item button{border:0;background:transparent;cursor:pointer;width:30px;height:30px;border-radius:4px;color:var(--text-strong)}
+.sel-item button:hover{background:var(--emerald-tint)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.opt input[type=checkbox]{width:22px;height:22px;accent-color:var(--emerald);margin-top:3px;flex:none}
+.opt span b{color:var(--text-strong);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select,input[type=text],input[type=number],textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:9px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5}
+.start-bar{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;align-items:center}
+.warn{color:var(--bad);font-size:.9rem}
+
+/* Board */
+#board{display:flex;flex-direction:column;height:calc(100dvh - 73px);min-height:420px}
+@supports not (height:100dvh){#board{height:calc(100vh - 73px)}}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 0}
+.bar .bname{flex:1;font:700 .95rem var(--font-head);color:var(--text-strong);text-transform:uppercase;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid-wrap{flex:1;overflow:auto;min-height:0}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(108px,1fr));grid-template-rows:auto repeat(5,minmax(58px,1fr));gap:8px;height:100%;min-height:380px}
+.cat{background:var(--bg-soft);border:1px solid var(--line);border-bottom:3px solid var(--emerald);border-radius:4px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
+.cat .cn{font:700 clamp(.72rem,1.5vw,1rem)/1.25 var(--font-head);color:var(--text-strong);text-transform:uppercase;letter-spacing:.03em}
+.cat .ct{font-size:.72rem;color:var(--emerald-dark);line-height:1.3}
+.tile{border:0;border-radius:4px;background:var(--emerald);color:#fff;font:700 clamp(1.3rem,3.6vw,2.4rem)/1 var(--font-head);cursor:pointer;transition:transform .12s,background .12s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.tile:hover{background:var(--emerald-hover);transform:translateY(-1px)}
+.tile.used{background:var(--tile-used);border:1px dashed var(--line);color:transparent;cursor:default;box-shadow:none;transform:none}
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(var(--cols),minmax(54px,1fr));gap:5px;min-height:340px}
+  .cat{padding:6px 3px}.cat .cn{font-size:.6rem;letter-spacing:0;word-break:break-word;hyphens:auto}.cat .ct{display:none}
+  .tile{font-size:1.05rem}
+  .score{min-width:90px}.score .ts{font-size:1.2rem}
+  .bar .btn.sm{padding:5px 9px}
+}
+.scores{display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));overflow-x:auto}
+.score{flex:1 1 0;min-width:120px;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:4px;background:var(--surface);padding:6px 8px;cursor:pointer;text-align:center}
+.score:hover{background:var(--bg-soft)}
+.score .tn{font-size:.85rem;font-weight:600;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.score .ts{font:700 1.5rem/1.2 var(--font-head);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.score .ts.neg{color:var(--bad)}
+
+/* Clue overlay */
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;overflow:auto}
+.ov-top{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ov-top .where{flex:1;font:700 .95rem var(--font-head);color:var(--emerald-dark);text-transform:uppercase;letter-spacing:.06em}
+.ov-top .val{font:700 1.4rem var(--font-head);color:var(--text-strong)}
+.ov-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-dark);background:var(--emerald-tint);border-radius:999px;padding:5px 12px}
+.badge svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clue-q{font:400 clamp(1.5rem,4.2vw,3rem)/1.3 var(--font-head);color:var(--text-strong);margin:18px 0 8px;max-width:960px}
+.clue-t{font-size:clamp(1rem,2.2vw,1.35rem);color:var(--text);margin:0 0 6px;max-width:820px}
+.qform{font-size:.9rem;color:var(--emerald-dark);margin:4px 0 0}
+.timer{position:relative;width:86px;height:86px;margin:18px auto 6px;border:0;background:transparent;cursor:pointer;padding:0}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:7}
+.timer .tr-bg{stroke:var(--line)}
+.timer .tr-fg{stroke:var(--emerald);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.timer.out .tr-fg{stroke:var(--bad)}
+.timer .tv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.5rem var(--font-head);color:var(--text-strong);font-variant-numeric:tabular-nums}
+.timer.out .tv{color:var(--bad)}
+.timer.paused .tv{opacity:.5}
+.ans{margin-top:16px;padding:14px 22px;border-radius:4px;background:var(--emerald-tint);border:1px solid var(--emerald);max-width:820px}
+.ans .al{font:600 .75rem var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-dark)}
+.ans .av{font:700 clamp(1.15rem,3vw,1.8rem)/1.35 var(--font-head);color:var(--text-strong)}
+.marks{border-top:1px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom))}
+.marks-h{font:600 .8rem var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--emerald-dark);margin:0 0 8px;text-align:center}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.mt{border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:4px;padding:6px 8px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.mt .mn{font-weight:600;color:var(--text-strong);font-size:.9rem;display:flex;justify-content:space-between;gap:6px}
+.mt .mn span:last-child{font-family:var(--font-head);font-variant-numeric:tabular-nums}
+.mt .mb{display:flex;gap:6px}
+.mk{flex:1;min-height:40px;border-radius:4px;border:1px solid var(--line-strong);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;font-size:.82rem;font-weight:600;color:var(--text-strong)}
+.mk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mk:disabled{opacity:.4;cursor:not-allowed}
+.mk.ok[aria-pressed=true]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.mk.no[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.mk.bo[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+@media (max-width:600px){.mk .mkl{display:none}.mrow{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
+.ov-foot{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.dd-title{font:700 clamp(2.4rem,8vw,5rem)/1 var(--font-head);text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin:6px 0 10px}
+.dd-form{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:14px;width:min(100%,560px)}
+.dd-form input{width:160px;text-align:center;font:700 1.3rem var(--font-head)}
+
+/* Results */
+#results{padding:10px 0 50px;text-align:center}
+.podium{list-style:none;padding:0;margin:0 auto 24px;max-width:560px;display:grid;gap:10px}
+.podium li{display:flex;align-items:center;gap:14px;background:var(--bg-soft);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:4px;padding:12px 16px;text-align:left}
+.podium .rk{font:700 1.4rem var(--font-head);color:var(--emerald-dark);width:34px}
+.podium .nm{flex:1;font-weight:600;color:var(--text-strong);font-size:1.05rem}
+.podium .pt{font:700 1.4rem var(--font-head);color:var(--text-strong)}
+.podium li.win{background:var(--emerald-tint);border-color:var(--emerald)}
+.podium li.win .rk{color:var(--gold)}
+
+/* Library / editor */
+.lib-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:18px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.set{background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.set .sh{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.set h4{margin:0;font:700 1rem/1.3 var(--font-head);color:var(--text-strong)}
+.set .tag{font-size:.72rem;font-weight:600;color:var(--emerald-dark);white-space:nowrap}
+.set ol{margin:0;padding-left:20px;font-size:.85rem;line-height:1.5}
+.set ol li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.set .sa{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.ed-row{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding:12px 0}
+.ed-row .v{font:700 1.2rem var(--font-head);color:var(--emerald-dark);padding-top:8px}
+.ed-row .f{display:grid;gap:6px}
+.ed-row label{font-size:.78rem;font-weight:600;color:var(--text-strong)}
+.ed-row input,.ed-row textarea{width:100%}
+.ed-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.ed-top label{display:grid;gap:4px;font-size:.8rem;font-weight:600;color:var(--text-strong)}
+@media (max-width:640px){.ed-top{grid-template-columns:1fr}.ed-row{grid-template-columns:1fr}.ed-row .v{padding-top:0}}
+
+/* Help */
+.help ol{padding-left:22px}.help li{margin-bottom:8px}
+.help b{color:var(--text-strong)}
+
+/* Dialog */
+.dlg-back{position:fixed;inset:0;z-index:40;background:rgba(10,20,16,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:var(--surface);border-radius:4px;border:1px solid var(--line);width:min(100%,520px);max-height:90vh;overflow:auto;padding:20px 22px}
+.dlg h3{margin:0 0 12px;font:700 1.05rem var(--font-head);color:var(--text-strong)}
+.dlg .acts{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+.adj{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text-strong);color:var(--bg);padding:10px 18px;border-radius:4px;z-index:60;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap site-in">
+    <img class="brand-logo" src="data:image/png;base64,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" alt="Emerald Language Learning" width="306" height="90">
+    <h1 class="site-title">Jeopardy</h1>
+    <div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<main class="wrap screen" id="home">
+  <img class="sq-logo" src="data:image/png;base64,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" alt="Emerald Language Learning" width="251" height="257">
+  <h2 class="home-title">Jeopardy</h2>
+  <p class="home-sub" data-i18n="homeSub"></p>
+  <div class="home-actions">
+    <button class="btn big" id="hNew" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="newGame"></span></button>
+    <button class="btn big ghost" id="hResume" type="button" hidden><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg><span data-i18n="resume"></span></button>
+    <button class="btn plain" id="hLib" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span data-i18n="wordSets"></span></button>
+    <button class="btn plain" id="hHelp" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span data-i18n="howTo"></span></button>
+  </div>
+  <div class="feats">
+    <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h4 data-i18n="f1t"></h4><p data-i18n="f1d"></p></div>
+    <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><path d="M5 17l4-10 4 10M6.5 13h5"/><path d="M16 8h4M18 6v4"/></svg></span><h4 data-i18n="f2t"></h4><p data-i18n="f2d"></p></div>
+    <div class="feat"><span class="circ"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 4.5"/></svg></span><h4 data-i18n="f3t"></h4><p data-i18n="f3d"></p></div>
+  </div>
+</main>
+
+<!-- SETUP -->
+<main class="wrap screen" id="setup" hidden>
+  <h2 class="sec" data-i18n="newGame"></h2>
+  <section class="card">
+    <h3><span class="num">1</span><span data-i18n="teams"></span></h3>
+    <div class="stepper">
+      <button class="iconbtn" type="button" id="tMinus" data-i18n-aria="fewer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <output id="tCount">2</output>
+      <button class="iconbtn" type="button" id="tPlus" data-i18n-aria="more"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <span class="muted" data-i18n="teamsHint"></span>
+    </div>
+    <div class="teams" id="teamInputs"></div>
+  </section>
+  <section class="card">
+    <h3><span class="num">2</span><span data-i18n="board"></span></h3>
+    <p class="muted" data-i18n="presetsHint"></p>
+    <div class="chips" id="presetChips"></div>
+    <div class="sel-list" id="selList" aria-live="polite"></div>
+    <p class="muted" id="selCount"></p>
+    <div id="setGroups"></div>
+  </section>
+  <section class="card">
+    <h3><span class="num">3</span><span data-i18n="rules"></span></h3>
+    <div class="opts">
+      <div class="row">
+        <label for="oTimer"><b data-i18n="timer"></b></label>
+        <select id="oTimer"></select>
+        <label for="oStep"><b data-i18n="values"></b></label>
+        <select id="oStep"><option value="100">100 – 500</option><option value="200">200 – 1000</option></select>
+      </div>
+      <label class="opt"><input type="checkbox" id="oDD"><span><b data-i18n="oDD"></b><br><span class="muted" data-i18n="oDDd"></span></span></label>
+      <label class="opt"><input type="checkbox" id="oNeg"><span><b data-i18n="oNeg"></b><br><span class="muted" data-i18n="oNegd"></span></span></label>
+      <label class="opt"><input type="checkbox" id="oBonus"><span><b data-i18n="oBonus"></b><br><span class="muted" data-i18n="oBonusd"></span></span></label>
+      <label class="opt"><input type="checkbox" id="oQ"><span><b data-i18n="oQ"></b><br><span class="muted" data-i18n="oQd"></span></span></label>
+    </div>
+  </section>
+  <div class="start-bar">
+    <span class="warn" id="startWarn"></span>
+    <button class="btn plain" type="button" data-go="home" data-i18n="back"></button>
+    <button class="btn big" type="button" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></svg><span data-i18n="start"></span></button>
+  </div>
+</main>
+
+<!-- BOARD -->
+<main class="wrap screen" id="board" hidden>
+  <div class="bar">
+    <span class="bname" id="bName"></span>
+    <button class="btn sm plain" type="button" id="bHome"><span data-i18n="menu"></span></button>
+    <button class="btn sm danger" type="button" id="bEnd"><span data-i18n="endGame"></span></button>
+  </div>
+  <div class="grid-wrap"><div class="grid" id="grid"></div></div>
+  <div class="scores" id="scores" role="list"></div>
+</main>
+
+<!-- RESULTS -->
+<main class="wrap screen" id="results" hidden>
+  <h2 class="sec" data-i18n="results"></h2>
+  <p class="lede" id="winLine"></p>
+  <ol class="podium" id="podium"></ol>
+  <div class="home-actions">
+    <button class="btn big" type="button" id="rAgain"><span data-i18n="playAgain"></span></button>
+    <button class="btn plain" type="button" id="rNew"><span data-i18n="newGame"></span></button>
+    <button class="btn plain" type="button" data-go="home"><span data-i18n="menu"></span></button>
+  </div>
+</main>
+
+<!-- LIBRARY -->
+<main class="wrap screen" id="library" hidden>
+  <h2 class="sec" data-i18n="wordSets"></h2>
+  <p class="lede" data-i18n="libLede"></p>
+  <div class="lib-tools">
+    <button class="btn" type="button" id="lNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="newSet"></span></button>
+    <button class="btn ghost" type="button" id="lExport"><span data-i18n="export"></span></button>
+    <button class="btn ghost" type="button" id="lImport"><span data-i18n="import"></span></button>
+    <button class="btn plain" type="button" data-go="home"><span data-i18n="back"></span></button>
+  </div>
+  <div class="chips" id="libFilter" style="justify-content:center;margin-bottom:18px"></div>
+  <div class="sets" id="sets"></div>
+</main>
+
+<!-- EDITOR -->
+<main class="wrap screen" id="editor" hidden>
+  <h2 class="sec" id="edTitle"></h2>
+  <section class="card">
+    <div class="ed-top">
+      <label><span data-i18n="setName"></span><input type="text" id="edName" maxlength="40"></label>
+      <label><span data-i18n="setGroup"></span><select id="edGroup"></select></label>
+      <label><span data-i18n="setType"></span><select id="edType"></select></label>
+    </div>
+    <p class="muted" id="edTypeHelp"></p>
+    <div id="edRows"></div>
+  </section>
+  <div class="start-bar">
+    <span class="warn" id="edWarn"></span>
+    <button class="btn plain" type="button" id="edCancel" data-i18n="cancel"></button>
+    <button class="btn" type="button" id="edSave" data-i18n="save"></button>
+  </div>
+</main>
+
+<!-- HELP -->
+<main class="wrap screen help" id="help" hidden>
+  <h2 class="sec" data-i18n="howTo"></h2>
+  <section class="card" data-i18n-html="helpHtml"></section>
+  <div class="start-bar"><button class="btn" type="button" data-go="home" data-i18n="back"></button></div>
+</main>
+
+<!-- CLUE OVERLAY -->
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovWhere">
+  <div class="wrap ov-top">
+    <span class="where" id="ovWhere"></span>
+    <span class="val" id="ovVal"></span>
+    <button class="iconbtn" type="button" id="ovX" data-i18n-aria="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="wrap ov-body" id="ovBody"></div>
+  <div class="wrap marks" id="ovMarks" hidden></div>
+</div>
+
+<div id="dlgHost"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>/* Built-in word sets for Emerald Jeopardy.
+   type "sentence": the learner says a sentence using the grammar point (a = model sentence).
+   type "clue": the learner finds the word or phrase (a = answer).
+   Each set has 5 clues, values 100–500 (easy → hard). */
+var BUILTIN_SETS = [
+    // ---------- CEFR grammar ----------
+    { id: "g-a1", group: "grammar", type: "sentence", name: "A1 Grammar", clues: [
+            { q: "To be (am / is / are)", t: "Introduce yourself and a colleague.", a: "I am an engineer and my colleague is a technician." },
+            { q: "Present simple (he / she + -s)", t: "Describe a colleague's daily routine.", a: "She starts work at eight o'clock every day." },
+            { q: "There is / there are", t: "Describe your office or your home.", a: "There is a big desk and there are two windows." },
+            { q: "Can / can't (ability)", t: "Say one thing you can do and one thing you can't do.", a: "I can speak French, but I can't play the piano." },
+            { q: "Possessive adjectives (my, his, her, our, their)", t: "Talk about your team.", a: "Our manager is friendly and her office is next to mine." }
+        ] },
+    { id: "g-a2", group: "grammar", type: "sentence", name: "A2 Grammar", clues: [
+            { q: "Past simple (regular and irregular verbs)", t: "Say what you did last weekend.", a: "Last weekend I went to the mountains and visited my parents." },
+            { q: "Comparatives (-er than / more … than)", t: "Compare two cities or two jobs.", a: "Toulouse is sunnier than Paris, but Paris is bigger." },
+            { q: "Going to (plans)", t: "Say what you are going to do next week.", a: "Next week I'm going to visit a client in Munich." },
+            { q: "Present continuous (happening now)", t: "Say what people around you are doing right now.", a: "My colleague is talking on the phone right now." },
+            { q: "Superlatives (the -est / the most …)", t: "Talk about the best or worst thing in your job.", a: "The most difficult part of my job is writing reports." }
+        ] },
+    { id: "g-b1", group: "grammar", type: "sentence", name: "B1 Grammar", clues: [
+            { q: "Present perfect + ever / never", t: "Ask about or describe an experience.", a: "Have you ever seen a rocket launch? I've never seen one." },
+            { q: "Present perfect + for / since", t: "Say how long you have done something.", a: "I have worked in this team since 2019." },
+            { q: "First conditional (if + present, will)", t: "Talk about a possible future result.", a: "If the weather is bad, they will postpone the launch." },
+            { q: "Past continuous + past simple", t: "Describe an action that was interrupted.", a: "I was driving to work when my manager called me." },
+            { q: "Must / have to / don't have to", t: "Explain the rules at your workplace.", a: "We have to wear a badge, but we don't have to wear a suit." }
+        ] },
+    { id: "g-b2", group: "grammar", type: "sentence", name: "B2 Grammar", clues: [
+            { q: "Second conditional (if + past, would)", t: "Imagine an unreal situation.", a: "If I had more time, I would learn to fly." },
+            { q: "Passive voice", t: "Describe a process or how something is made.", a: "The satellite was tested in Toulouse before it was shipped to Kourou." },
+            { q: "Reported speech", t: "Report what someone told you.", a: "My manager said that the meeting had been cancelled." },
+            { q: "Used to / would (past habits)", t: "Talk about a habit you had in the past.", a: "When I was a student, I used to work in a restaurant." },
+            { q: "Present perfect continuous", t: "Say what you have been doing recently and for how long.", a: "I've been working on this report all morning." }
+        ] },
+    { id: "g-c1", group: "grammar", type: "sentence", name: "C1 Grammar", clues: [
+            { q: "Third conditional", t: "Talk about a past situation that didn't happen.", a: "If we had checked the data, we wouldn't have lost so much time." },
+            { q: "Mixed conditional", t: "Link a past cause to a present result.", a: "If I had studied engineering, I would be working in the space sector now." },
+            { q: "Past modals of deduction (must have / can't have / might have)", t: "Explain what probably happened.", a: "The engine must have overheated; it can't have been the software." },
+            { q: "Inversion after negative adverbials (Not only… / Never have I…)", t: "Make a strong statement.", a: "Not only did the launch succeed, but it was also on time." },
+            { q: "Cleft sentences (What I need is… / It was … who…)", t: "Emphasise one part of your sentence.", a: "What we really need is more time for testing." }
+        ] },
+    { id: "g-c2", group: "grammar", type: "sentence", name: "C2 Grammar", clues: [
+            { q: "Wish / if only + past perfect", t: "Express a regret about the past.", a: "I wish I had accepted that job offer." },
+            { q: "Subjunctive (It is essential that he be…)", t: "Express a requirement formally.", a: "It is essential that every crew member be informed before take-off." },
+            { q: "Participle clauses (Having finished…, Built in…)", t: "Combine two actions in one sentence.", a: "Having finished the tests, the team shipped the satellite." },
+            { q: "Conditional inversion (Had I known… / Should you need…)", t: "Make a formal conditional without 'if'.", a: "Had I known about the delay, I would have taken the train." },
+            { q: "Hedging (It would appear that… / arguably / to some extent)", t: "Give a careful, cautious opinion.", a: "It would appear that the problem is more complex than we thought." }
+        ] },
+    // ---------- CNES: Old Space & New Space ----------
+    { id: "s-old", group: "cnes", type: "clue", name: "Old Space", clues: [
+            { q: "The French national space agency, created in 1961.", a: "CNES (Centre national d'études spatiales)" },
+            { q: "A rocket that puts satellites into orbit. Europe's family of them is called Ariane.", a: "A launcher (a launch vehicle)" },
+            { q: "The town in French Guiana where Europe launches its rockets.", a: "Kourou" },
+            { q: "The large company that manages a whole space programme and hires subcontractors.", a: "The prime contractor" },
+            { q: "Equipment that has already worked successfully in space, so engineers trust it.", a: "Flight heritage (flight-proven hardware)" }
+        ] },
+    { id: "s-new", group: "cnes", type: "clue", name: "New Space", clues: [
+            { q: "A small, standard-sized satellite built from 10 cm cubes.", a: "A CubeSat" },
+            { q: "A rocket stage that lands after the flight and can fly again.", a: "A reusable stage (a reusable launcher)" },
+            { q: "A large group of satellites working together, for example to provide internet from space.", a: "A constellation" },
+            { q: "Sharing one rocket between several small satellites from different customers.", a: "A rideshare (mission)" },
+            { q: "Money that private investors put into a young, risky company with high potential.", a: "Venture capital" }
+        ] },
+    { id: "s-orbit", group: "cnes", type: "clue", name: "Satellites & Orbits", clues: [
+            { q: "The curved path an object follows around the Earth.", a: "An orbit" },
+            { q: "An orbit about 36,000 km high where a satellite seems to stay above the same point on Earth.", a: "Geostationary orbit (GEO)" },
+            { q: "Data a satellite sends to the ground about its health and status.", a: "Telemetry" },
+            { q: "Old satellites, rocket stages and fragments that stay in orbit.", a: "Space debris" },
+            { q: "The part of a space system on Earth: antennas, control centres and operators.", a: "The ground segment" }
+        ] },
+    { id: "s-launch", group: "cnes", type: "clue", name: "Launch & Missions", clues: [
+            { q: "The moment a rocket leaves the launch pad.", a: "Lift-off" },
+            { q: "The period of time when a launch is possible.", a: "A launch window" },
+            { q: "Informal verb: to cancel a launch attempt at the last minute.", a: "To scrub (a launch)" },
+            { q: "A test in a chamber that reproduces the vacuum and temperatures of space.", a: "A thermal vacuum test" },
+            { q: "Bringing a satellite down at the end of its life so that it burns up in the atmosphere.", a: "Deorbiting (a controlled re-entry)" }
+        ] },
+    // ---------- ENAC / ATC / ICAO ----------
+    { id: "a-alpha", group: "atc", type: "clue", name: "ICAO Alphabet & Numbers", clues: [
+            { q: "How do you say the letter B in the ICAO alphabet?", a: "Bravo" },
+            { q: "How do pilots and controllers pronounce the number 9?", a: "Niner" },
+            { q: "The ICAO word for the letter A has an unusual spelling. How is it written?", a: "Alfa (with an F)" },
+            { q: "Read this heading the ICAO way: 350", a: "Tree fife zero" },
+            { q: "Read this frequency the ICAO way: 118.5", a: "One one eight decimal fife" }
+        ] },
+    { id: "a-phrase", group: "atc", type: "clue", name: "ATC Phraseology", clues: [
+            { q: "One word meaning 'I have received all of your last transmission'.", a: "Roger" },
+            { q: "Short form meaning 'I understand your message and will comply'.", a: "Wilco" },
+            { q: "The ICAO word for 'yes'.", a: "Affirm" },
+            { q: "What you say when you need the whole message repeated.", a: "Say again" },
+            { q: "Repeating a clearance back to the controller to confirm it.", a: "A readback" }
+        ] },
+    { id: "a-emerg", group: "atc", type: "clue", name: "Emergencies & Squawks", clues: [
+            { q: "The distress call, said three times.", a: "Mayday" },
+            { q: "The urgency call (serious, but no immediate danger), said three times.", a: "Pan-pan" },
+            { q: "The transponder code for a general emergency.", a: "7700" },
+            { q: "The transponder code for radio communication failure.", a: "7600" },
+            { q: "The transponder code for unlawful interference (hijacking).", a: "7500" }
+        ] },
+    { id: "a-airport", group: "atc", type: "clue", name: "Airport & ICAO English", clues: [
+            { q: "The area where aircraft park, load and refuel.", a: "The apron" },
+            { q: "The paths aircraft use between the runway and the apron.", a: "Taxiways" },
+            { q: "A recorded broadcast with weather and runway information for an airport.", a: "ATIS" },
+            { q: "When an aircraft, vehicle or person is on a runway without permission.", a: "A runway incursion" },
+            { q: "The minimum ICAO language proficiency level that pilots and controllers need.", a: "Level 4 (Operational)" }
+        ] },
+    // ---------- General English ----------
+    { id: "e-travel", group: "general", type: "clue", name: "Travel", clues: [
+            { q: "The document you show at passport control.", a: "A passport" },
+            { q: "The place at the airport where you leave your suitcase before a flight.", a: "The check-in desk (bag drop)" },
+            { q: "A stop between two flights on a long journey.", a: "A layover (a stopover)" },
+            { q: "When an airline sells more seats than the plane has.", a: "Overbooking (the flight is overbooked)" },
+            { q: "Moving to a better seat class for free or for a small fee.", a: "An upgrade" }
+        ] },
+    { id: "e-work", group: "general", type: "clue", name: "At Work", clues: [
+            { q: "A planned discussion with colleagues.", a: "A meeting" },
+            { q: "The last date or time to finish a task.", a: "A deadline" },
+            { q: "To give one of your tasks to someone else.", a: "To delegate" },
+            { q: "A short daily meeting where everyone says what they are working on.", a: "A stand-up (meeting)" },
+            { q: "The written record of what was said and decided in a meeting.", a: "The minutes" }
+        ] },
+    { id: "e-food", group: "general", type: "clue", name: "Food & Cooking", clues: [
+            { q: "The first course of a meal.", a: "A starter (US: an appetizer)" },
+            { q: "To cook bread or cakes in the oven.", a: "To bake" },
+            { q: "A person who doesn't eat meat or fish.", a: "A vegetarian" },
+            { q: "To cook food gently in liquid, just below boiling.", a: "To simmer" },
+            { q: "Food that remains after a meal, often eaten the next day.", a: "Leftovers" }
+        ] },
+    { id: "e-phrasal", group: "general", type: "clue", name: "Phrasal Verbs", clues: [
+            { q: "The car stopped working on the motorway: it ___ ___.", a: "Broke down" },
+            { q: "To search for a word in a dictionary.", a: "To look up" },
+            { q: "To continue doing something.", a: "To carry on" },
+            { q: "To accept something unpleasant without complaining.", a: "To put up with" },
+            { q: "To finally be in a situation you didn't plan: 'We ___ ___ living in Toulouse.'", a: "Ended up" }
+        ] },
+    { id: "e-idioms", group: "general", type: "clue", name: "Idioms", clues: [
+            { q: "Very easy: 'The test was a piece of ___.'", a: "Cake" },
+            { q: "Very happy: 'I was over the ___.'", a: "Moon" },
+            { q: "To reveal a secret: 'to let the cat out of the ___'.", a: "Bag" },
+            { q: "Feeling a little ill: 'I'm under the ___ today.'", a: "Weather" },
+            { q: "To start again because a plan failed: 'back to the ___ board'.", a: "Drawing" }
+        ] },
+    { id: "e-false", group: "general", type: "clue", name: "False Friends", clues: [
+            { q: "French 'une librairie' in English.", a: "A bookshop (not a library)" },
+            { q: "French 'sensible' in English.", a: "Sensitive (not sensible)" },
+            { q: "French 'actuellement' in English.", a: "Currently / at the moment (not actually)" },
+            { q: "French 'éventuellement' in English.", a: "Possibly / if necessary (not eventually)" },
+            { q: "French 'assister à une réunion' in English.", a: "To attend a meeting (not to assist)" }
+        ] }
+];
+/* Suggested boards (category ids, in column order). */
+var PRESETS = [
+    { id: "p-cnes", name: "CNES: Old & New Space", sets: ["s-old", "s-new", "s-orbit", "s-launch", "g-b1"] },
+    { id: "p-atc", name: "ENAC / ATC / ICAO", sets: ["a-alpha", "a-phrase", "a-emerg", "a-airport", "g-b1"] },
+    { id: "p-gram", name: "Grammar ladder A1–C2", sets: ["g-a1", "g-a2", "g-b1", "g-b2", "g-c1", "g-c2"] },
+    { id: "p-gen", name: "General English", sets: ["e-travel", "e-work", "e-food", "e-phrasal", "e-idioms", "e-false"] },
+    { id: "p-aero", name: "Aerospace mix", sets: ["s-old", "s-new", "a-phrase", "a-emerg", "g-b2"] }
+];
+/* ---------- strings (interface only; learning content stays in English) ---------- */
+var STR = {
+    en: {
+        langGroup: "Language", homeSub: "A team quiz board for your English sessions. Pick a board, call on a team, and score their answers.",
+        newGame: "New game", resume: "Resume game", wordSets: "Word sets", howTo: "How to play", back: "Back", menu: "Menu",
+        f1t: "Grammar by CEFR level", f1d: "From A1 to C2: teams must say a sentence using the grammar point.",
+        f2t: "Aerospace vocabulary", f2d: "CNES Old Space and New Space, plus ENAC, ATC and ICAO English.",
+        f3t: "Your own sets", f3d: "Edit any set or write your own. They stay on this device.",
+        teams: "Teams", teamsHint: "2 to 6 teams", fewer: "One team fewer", more: "One team more", teamN: "Team {n}",
+        board: "Board", presetsHint: "Start from a suggested board, or pick 2 to 6 categories below. Tap a selected category to remove it.",
+        colCount: "{n} / 6 categories", rules: "Rules", timer: "Timer", values: "Values", off: "Off", sec: "{n} s",
+        oDD: "Daily Double", oDDd: "One hidden tile: the team chooses a bet, then wins or loses it.",
+        oNeg: "Wrong answers lose points", oNegd: "A wrong answer takes away the tile's value.",
+        oBonus: "Sentence bonus on word clues", oBonusd: "+50% when the team also uses the answer in a correct sentence.",
+        oQ: "Answer as a question", oQd: "Shows a reminder: “What is a launcher?”",
+        start: "Start the game", needCols: "Choose at least 2 categories.", needNames: "Give every team a name.",
+        endGame: "End game", endConfirm: "End the game now and see the results?",
+        sayS: "Say a sentence", findA: "Find the answer", sayTask: "Say a sentence using this grammar point.",
+        qformTip: "Answer as a question: “What is…?” / “Who is…?”",
+        showAns: "Show the answer", showEx: "Show an example", answer: "Answer", example: "Example sentence",
+        whoScored: "Who answered?", right: "Right", wrong: "Wrong", bonus: "Sentence", done: "Back to the board",
+        close: "Close", timerAria: "Timer: tap to pause or restart",
+        dd: "Daily Double", ddWho: "Which team plays?", ddBet: "Bet (up to {max})", ddGo: "Show the clue", ddPts: "Bet: {n}",
+        results: "Results", winner: "{t} wins!", tie: "It's a tie between {t}!", playAgain: "Play again (same board)",
+        adjTitle: "Score: {t}", rename: "Team name", setScore: "Score", ok: "OK", cancel: "Cancel", save: "Save",
+        libLede: "Edit any set or create your own. Changes are saved on this device and show up in new games.",
+        all: "All", newSet: "New set", edit: "Edit", duplicate: "Duplicate", del: "Delete", reset: "Reset",
+        edited: "edited", builtin: "built-in", delConfirm: "Delete “{n}”?", resetConfirm: "Undo your changes to “{n}”?",
+        newSetTitle: "New set", editSetTitle: "Edit set", setName: "Name", setGroup: "Group", setType: "Type",
+        typeSentence: "Say a sentence (grammar)", typeClue: "Clue → answer (words)",
+        typeHelpSentence: "Each tile shows a grammar point and a task; the team says a sentence. “Example” is the model sentence shown to the trainer.",
+        typeHelpClue: "Each tile shows a clue; the team finds the word or phrase.",
+        fPoint: "Grammar point", fTask: "Task (optional)", fExample: "Example sentence", fClue: "Clue", fAnswer: "Answer",
+        needName: "Give the set a name.", needClues: "Fill in every clue and answer.",
+        copy: "Copy", copied: "Copied", exportTitle: "Export my sets", exportHelp: "Copy this text and paste it into Import on another device.",
+        importTitle: "Import sets", importHelp: "Paste the text exported from another device.", importBtn: "Import",
+        importOk: "{n} sets imported.", importBad: "This text isn't a valid export.", nothingExport: "You haven't changed or created any sets yet.",
+        copyOf: "{n} (copy)", saved: "Saved", missingSet: "Some categories no longer exist and were skipped.",
+        groups: { grammar: "CEFR grammar", cnes: "CNES · Space", atc: "ENAC · ATC · ICAO", general: "General English", custom: "My sets" },
+        helpHtml: "<ol><li><b>New game</b>: name the teams, choose a suggested board or your own categories, and set the rules.</li><li>A team picks a category and a value. Tap the tile to show the clue to the class.</li><li><b>Grammar tiles</b>: the team says a sentence using the grammar point. <b>Word tiles</b>: the team finds the word or phrase.</li><li>Tap <b>Show the answer</b> (or <b>Show an example</b>), then mark each team <b>Right</b> or <b>Wrong</b>. Several teams can try in turn.</li><li><b>Daily Double</b>: one hidden tile. Choose the team and its bet; it wins or loses the bet.</li><li>Tap a team's score at the bottom to correct it or rename the team.</li><li>The game is saved as you play: leave and come back with <b>Resume game</b>.</li><li><b>Word sets</b>: edit the suggested sets or create your own, and move them to another device with Export / Import.</li></ol>"
+    },
+    fr: {
+        langGroup: "Langue", homeSub: "Un plateau de quiz par équipes pour vos séances d'anglais. Choisissez un plateau, donnez la parole à une équipe et notez ses réponses.",
+        newGame: "Nouvelle partie", resume: "Reprendre la partie", wordSets: "Thèmes", howTo: "Comment jouer", back: "Retour", menu: "Menu",
+        f1t: "Grammaire par niveau CECRL", f1d: "De A1 à C2 : les équipes doivent dire une phrase avec le point de grammaire.",
+        f2t: "Vocabulaire aérospatial", f2d: "CNES Old Space et New Space, et l'anglais de l'ENAC, du contrôle aérien et de l'OACI.",
+        f3t: "Vos propres thèmes", f3d: "Modifiez un thème ou créez le vôtre. Ils restent sur cet appareil.",
+        teams: "Équipes", teamsHint: "de 2 à 6 équipes", fewer: "Une équipe de moins", more: "Une équipe de plus", teamN: "Équipe {n}",
+        board: "Plateau", presetsHint: "Partez d'un plateau suggéré, ou choisissez de 2 à 6 catégories ci-dessous. Touchez une catégorie choisie pour la retirer.",
+        colCount: "{n} / 6 catégories", rules: "Règles", timer: "Minuteur", values: "Valeurs", off: "Désactivé", sec: "{n} s",
+        oDD: "Daily Double", oDDd: "Une case cachée : l'équipe choisit une mise, puis la gagne ou la perd.",
+        oNeg: "Les mauvaises réponses font perdre des points", oNegd: "Une mauvaise réponse retire la valeur de la case.",
+        oBonus: "Bonus phrase sur les cases de vocabulaire", oBonusd: "+50 % si l'équipe utilise aussi la réponse dans une phrase correcte.",
+        oQ: "Répondre par une question", oQd: "Affiche un rappel : « What is a launcher? »",
+        start: "Lancer la partie", needCols: "Choisissez au moins 2 catégories.", needNames: "Donnez un nom à chaque équipe.",
+        endGame: "Terminer", endConfirm: "Terminer la partie maintenant et voir les résultats ?",
+        sayS: "Dites une phrase", findA: "Trouvez la réponse", sayTask: "Dites une phrase avec ce point de grammaire.",
+        qformTip: "Répondez par une question : « What is…? » / « Who is…? »",
+        showAns: "Afficher la réponse", showEx: "Afficher un exemple", answer: "Réponse", example: "Phrase d'exemple",
+        whoScored: "Qui a répondu ?", right: "Juste", wrong: "Faux", bonus: "Phrase", done: "Retour au plateau",
+        close: "Fermer", timerAria: "Minuteur : touchez pour mettre en pause ou relancer",
+        dd: "Daily Double", ddWho: "Quelle équipe joue ?", ddBet: "Mise (jusqu'à {max})", ddGo: "Afficher la question", ddPts: "Mise : {n}",
+        results: "Résultats", winner: "{t} gagne !", tie: "Égalité entre {t} !", playAgain: "Rejouer (même plateau)",
+        adjTitle: "Score : {t}", rename: "Nom de l'équipe", setScore: "Score", ok: "OK", cancel: "Annuler", save: "Enregistrer",
+        libLede: "Modifiez un thème ou créez le vôtre. Les modifications sont enregistrées sur cet appareil et apparaissent dans les nouvelles parties.",
+        all: "Tous", newSet: "Nouveau thème", edit: "Modifier", duplicate: "Dupliquer", del: "Supprimer", reset: "Rétablir",
+        edited: "modifié", builtin: "intégré", delConfirm: "Supprimer « {n} » ?", resetConfirm: "Annuler vos modifications de « {n} » ?",
+        newSetTitle: "Nouveau thème", editSetTitle: "Modifier le thème", setName: "Nom", setGroup: "Groupe", setType: "Type",
+        typeSentence: "Dire une phrase (grammaire)", typeClue: "Indice → réponse (vocabulaire)",
+        typeHelpSentence: "Chaque case affiche un point de grammaire et une consigne ; l'équipe dit une phrase. « Exemple » est la phrase modèle montrée au formateur.",
+        typeHelpClue: "Chaque case affiche un indice ; l'équipe trouve le mot ou l'expression.",
+        fPoint: "Point de grammaire", fTask: "Consigne (facultatif)", fExample: "Phrase d'exemple", fClue: "Indice", fAnswer: "Réponse",
+        needName: "Donnez un nom au thème.", needClues: "Remplissez chaque indice et chaque réponse.",
+        copy: "Copier", copied: "Copié", exportTitle: "Exporter mes thèmes", exportHelp: "Copiez ce texte et collez-le dans Importer sur un autre appareil.",
+        importTitle: "Importer des thèmes", importHelp: "Collez le texte exporté depuis un autre appareil.", importBtn: "Importer",
+        importOk: "{n} thèmes importés.", importBad: "Ce texte n'est pas un export valide.", nothingExport: "Vous n'avez encore modifié ni créé aucun thème.",
+        copyOf: "{n} (copie)", saved: "Enregistré", missingSet: "Certaines catégories n'existent plus et ont été ignorées.",
+        groups: { grammar: "Grammaire CECRL", cnes: "CNES · Spatial", atc: "ENAC · Contrôle aérien · OACI", general: "Anglais général", custom: "Mes thèmes" },
+        helpHtml: "<ol><li><b>Nouvelle partie</b> : nommez les équipes, choisissez un plateau suggéré ou vos propres catégories, puis réglez les règles.</li><li>Une équipe choisit une catégorie et une valeur. Touchez la case pour montrer la question à la classe.</li><li><b>Cases de grammaire</b> : l'équipe dit une phrase avec le point de grammaire. <b>Cases de vocabulaire</b> : l'équipe trouve le mot ou l'expression.</li><li>Touchez <b>Afficher la réponse</b> (ou <b>Afficher un exemple</b>), puis notez chaque équipe <b>Juste</b> ou <b>Faux</b>. Plusieurs équipes peuvent tenter leur chance.</li><li><b>Daily Double</b> : une case cachée. Choisissez l'équipe et sa mise ; elle gagne ou perd sa mise.</li><li>Touchez le score d'une équipe en bas de l'écran pour le corriger ou renommer l'équipe.</li><li>La partie est enregistrée au fil du jeu : quittez et revenez avec <b>Reprendre la partie</b>.</li><li><b>Thèmes</b> : modifiez les thèmes suggérés ou créez les vôtres, et transférez-les sur un autre appareil avec Exporter / Importer.</li></ol>"
+    }
+};
+var LANG = 'en';
+try {
+    LANG = localStorage.getItem('ell-lang') === 'fr' ? 'fr' : 'en';
+}
+catch (e) { }
+function T(k, v) {
+    var s = STR[LANG][k];
+    if (s == null)
+        s = STR.en[k];
+    if (s == null)
+        return k;
+    if (v)
+        for (var p in v)
+            s = s.split('{' + p + '}').join(v[p]);
+    return s;
+}
+function G(g) { return (STR[LANG].groups[g]) || g; }
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function load(k, d) { try {
+    var v = localStorage.getItem(k);
+    return v ? JSON.parse(v) : d;
+}
+catch (e) {
+    return d;
+} }
+function store(k, v) { try {
+    localStorage.setItem(k, JSON.stringify(v));
+}
+catch (e) { } }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+var ICON = {
+    say: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+    find: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+    no: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
+};
+var TEAM_COLORS = ['#49B190', '#4A8FD6', '#D9823B', '#9A6BD0', '#D9607A', '#B8A030'];
+var GROUP_ORDER = ['grammar', 'cnes', 'atc', 'general', 'custom'];
+/* ---------- library (built-in sets + edits + own sets) ---------- */
+var lib = load('ejeo-lib', { over: {}, custom: [] });
+if (!lib.over)
+    lib.over = {};
+if (!lib.custom)
+    lib.custom = [];
+function saveLib() { store('ejeo-lib', lib); }
+function allSets() { return BUILTIN_SETS.map(function (s) { return lib.over[s.id] || s; }).concat(lib.custom); }
+function getSet(id) { var a = allSets(); for (var i = 0; i < a.length; i++)
+    if (a[i].id === id)
+        return a[i]; return null; }
+function isBuiltin(id) { for (var i = 0; i < BUILTIN_SETS.length; i++)
+    if (BUILTIN_SETS[i].id === id)
+        return true; return false; }
+/* ---------- screens ---------- */
+var screen = 'home';
+function show(id) {
+    screen = id;
+    var s = document.querySelectorAll('.screen');
+    for (var i = 0; i < s.length; i++)
+        s[i].hidden = s[i].id !== id;
+    if (id === 'home')
+        renderHome();
+    if (id === 'setup')
+        renderSetup();
+    if (id === 'board')
+        renderBoard();
+    if (id === 'results')
+        renderResults();
+    if (id === 'library')
+        renderLibrary();
+    window.scrollTo(0, 0);
+}
+document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (b)
+        show(b.getAttribute('data-go'));
+});
+/* ---------- language ---------- */
+function applyStatic() {
+    document.documentElement.lang = LANG;
+    var n = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < n.length; i++)
+        n[i].textContent = T(n[i].getAttribute('data-i18n'));
+    n = document.querySelectorAll('[data-i18n-html]');
+    for (i = 0; i < n.length; i++)
+        n[i].innerHTML = T(n[i].getAttribute('data-i18n-html'));
+    n = document.querySelectorAll('[data-i18n-aria]');
+    for (i = 0; i < n.length; i++)
+        n[i].setAttribute('aria-label', T(n[i].getAttribute('data-i18n-aria')));
+    var lb = document.querySelectorAll('.lang button');
+    for (i = 0; i < lb.length; i++)
+        lb[i].setAttribute('aria-pressed', lb[i].getAttribute('data-lang') === LANG ? 'true' : 'false');
+    var tsel = $('oTimer'), cur = tsel.value || String(setup.opts.timer);
+    tsel.innerHTML = [0, 15, 30, 45, 60, 90].map(function (v) { return '<option value="' + v + '">' + (v ? T('sec', { n: v }) : T('off')) + '</option>'; }).join('');
+    tsel.value = cur;
+}
+function setLang(l) {
+    LANG = l;
+    try {
+        localStorage.setItem('ell-lang', l);
+    }
+    catch (e) { }
+    applyStatic();
+    show(screen);
+    if (!$('ov').hidden)
+        renderClue();
+}
+document.querySelector('.lang').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b)
+        setLang(b.getAttribute('data-lang'));
+});
+/* ---------- toast & dialogs ---------- */
+var toastT = 0;
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+function dialog(html, wire) {
+    var host = $('dlgHost');
+    host.innerHTML = '<div class="dlg-back"><div class="dlg" role="dialog" aria-modal="true">' + html + '</div></div>';
+    var back = host.firstChild, close = function () { host.innerHTML = ''; };
+    back.addEventListener('click', function (e) { if (e.target === back)
+        close(); });
+    wire(back.firstChild, close);
+    var f = back.querySelector('input,textarea,button');
+    if (f)
+        f.focus();
+    return close;
+}
+function confirmBox(msg, yesLabel, onYes) {
+    dialog('<p style="margin:0;color:var(--text-strong)">' + esc(msg) + '</p><div class="acts"><button class="btn plain" type="button" data-a="no">' + T('cancel') + '</button><button class="btn" type="button" data-a="yes">' + esc(yesLabel) + '</button></div>', function (d, close) {
+        d.querySelector('[data-a=no]').onclick = close;
+        d.querySelector('[data-a=yes]').onclick = function () { close(); onYes(); };
+    });
+}
+/* ---------- home ---------- */
+var game = load('ejeo-game', null);
+function saveGame() { store('ejeo-game', game); }
+function gameActive() { return game && game.cols && game.used && game.used.length < game.cols.length * 5 && !game.over; }
+function renderHome() { $('hResume').hidden = !gameActive(); }
+$('hNew').onclick = function () { show('setup'); };
+$('hResume').onclick = function () { show('board'); };
+$('hLib').onclick = function () { libFilter = 'all'; show('library'); };
+$('hHelp').onclick = function () { show('help'); };
+/* ---------- setup ---------- */
+var setup = load('ejeo-setup', null) || { teams: ['', ''], sel: PRESETS[0].sets.slice(), preset: PRESETS[0].id,
+    opts: { timer: 30, step: 100, dd: true, neg: false, bonus: true, qform: false } };
+function saveSetup() { store('ejeo-setup', setup); }
+function renderSetup() {
+    // teams
+    $('tCount').textContent = setup.teams.length;
+    $('teamInputs').innerHTML = setup.teams.map(function (n, i) {
+        return '<label class="team-in"><span class="dot" style="background:' + TEAM_COLORS[i] + '"></span><span class="vh">' + esc(T('teamN', { n: i + 1 })) +
+            '</span><input type="text" maxlength="24" data-ti="' + i + '" value="' + esc(n) + '" placeholder="' + esc(T('teamN', { n: i + 1 })) + '"></label>';
+    }).join('');
+    // presets
+    $('presetChips').innerHTML = PRESETS.map(function (p) {
+        return '<button type="button" class="chip" data-preset="' + p.id + '" aria-pressed="' + (setup.preset === p.id) + '">' + esc(p.name) + '</button>';
+    }).join('');
+    renderSel();
+    // all sets grouped
+    var sets = allSets();
+    $('setGroups').innerHTML = GROUP_ORDER.map(function (g) {
+        var gs = sets.filter(function (s) { return s.group === g; });
+        if (!gs.length)
+            return '';
+        return '<div class="grp"><h4>' + esc(G(g)) + '</h4><div class="chips">' + gs.map(function (s) {
+            return '<button type="button" class="chip" data-set="' + esc(s.id) + '" aria-pressed="' + (setup.sel.indexOf(s.id) >= 0) + '">' + esc(s.name) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    // options
+    $('oTimer').value = String(setup.opts.timer);
+    $('oStep').value = String(setup.opts.step);
+    $('oDD').checked = setup.opts.dd;
+    $('oNeg').checked = setup.opts.neg;
+    $('oBonus').checked = setup.opts.bonus;
+    $('oQ').checked = setup.opts.qform;
+    $('startWarn').textContent = '';
+}
+function renderSel() {
+    setup.sel = setup.sel.filter(function (id) { return getSet(id); });
+    $('selList').innerHTML = setup.sel.map(function (id, i) {
+        var s = getSet(id);
+        return '<span class="sel-item"><b>' + (i + 1) + '</b> ' + esc(s.name) + '<button type="button" data-unsel="' + esc(id) + '" aria-label="' + esc(s.name) + ' ×">×</button></span>';
+    }).join('');
+    $('selCount').textContent = T('colCount', { n: setup.sel.length });
+    var chips = $('setGroups').querySelectorAll('[data-set]');
+    for (var i = 0; i < chips.length; i++)
+        chips[i].setAttribute('aria-pressed', setup.sel.indexOf(chips[i].getAttribute('data-set')) >= 0);
+    var pc = $('presetChips').querySelectorAll('[data-preset]');
+    for (i = 0; i < pc.length; i++)
+        pc[i].setAttribute('aria-pressed', pc[i].getAttribute('data-preset') === setup.preset);
+}
+$('setup').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b)
+        return;
+    if (b.id === 'tPlus' && setup.teams.length < 6) {
+        setup.teams.push('');
+        renderSetup();
+    }
+    else if (b.id === 'tMinus' && setup.teams.length > 2) {
+        setup.teams.pop();
+        renderSetup();
+    }
+    else if (b.hasAttribute('data-preset')) {
+        var p = PRESETS.filter(function (x) { return x.id === b.getAttribute('data-preset'); })[0];
+        setup.preset = p.id;
+        setup.sel = p.sets.slice();
+        renderSel();
+    }
+    else if (b.hasAttribute('data-set')) {
+        var id = b.getAttribute('data-set'), k = setup.sel.indexOf(id);
+        if (k >= 0)
+            setup.sel.splice(k, 1);
+        else if (setup.sel.length < 6)
+            setup.sel.push(id);
+        else {
+            toast(T('colCount', { n: 6 }));
+            return;
+        }
+        setup.preset = null;
+        renderSel();
+    }
+    else if (b.hasAttribute('data-unsel')) {
+        setup.sel.splice(setup.sel.indexOf(b.getAttribute('data-unsel')), 1);
+        setup.preset = null;
+        renderSel();
+    }
+    saveSetup();
+});
+$('teamInputs').addEventListener('input', function (e) { var i = e.target.getAttribute('data-ti'); if (i != null) {
+    setup.teams[+i] = e.target.value;
+    saveSetup();
+} });
+['oTimer', 'oStep'].forEach(function (id) { $(id).onchange = function () { setup.opts[id === 'oTimer' ? 'timer' : 'step'] = +$(id).value; saveSetup(); }; });
+[['oDD', 'dd'], ['oNeg', 'neg'], ['oBonus', 'bonus'], ['oQ', 'qform']].forEach(function (p) { $(p[0]).onchange = function () { setup.opts[p[1]] = $(p[0]).checked; saveSetup(); }; });
+$('startBtn').onclick = function () {
+    if (setup.sel.length < 2) {
+        $('startWarn').textContent = T('needCols');
+        return;
+    }
+    var preset = PRESETS.filter(function (x) { return x.id === setup.preset; })[0];
+    game = {
+        name: preset ? preset.name : setup.sel.map(function (id) { return getSet(id).name; }).join(' · '),
+        teams: setup.teams.map(function (n, i) { return { name: (n || '').trim() || T('teamN', { n: i + 1 }), score: 0, color: TEAM_COLORS[i] }; }),
+        cols: setup.sel.map(function (id) { return clone(getSet(id)); }),
+        opts: clone(setup.opts), used: [], dd: null, over: false
+    };
+    placeDD();
+    saveGame();
+    show('board');
+};
+function placeDD() {
+    game.dd = null;
+    if (!game.opts.dd)
+        return;
+    // a hidden tile in the lower three rows, as on the show
+    game.dd = [Math.floor(Math.random() * game.cols.length), 2 + Math.floor(Math.random() * 3)];
+}
+/* ---------- board ---------- */
+function val(r) { return (r + 1) * game.opts.step; }
+function isUsed(c, r) { return game.used.indexOf(c + '-' + r) >= 0; }
+function renderBoard() {
+    if (!game) {
+        show('home');
+        return;
+    }
+    $('bName').textContent = game.name;
+    var g = $('grid');
+    g.style.setProperty('--cols', game.cols.length);
+    var h = '';
+    game.cols.forEach(function (s) {
+        h += '<div class="cat"><span class="cn">' + esc(s.name) + '</span><span class="ct">' + esc(s.type === 'sentence' ? T('sayS') : T('findA')) + '</span></div>';
+    });
+    for (var r = 0; r < 5; r++)
+        game.cols.forEach(function (s, c) {
+            var u = isUsed(c, r);
+            h += '<button type="button" class="tile' + (u ? ' used' : '') + '" data-c="' + c + '" data-r="' + r + '"' + (u ? ' disabled aria-disabled="true"' : '') +
+                ' aria-label="' + esc(s.name + ', ' + val(r)) + '">' + val(r) + '</button>';
+        });
+    g.innerHTML = h;
+    renderScores();
+}
+function renderScores() {
+    $('scores').innerHTML = game.teams.map(function (t, i) {
+        return '<button type="button" class="score" role="listitem" data-team="' + i + '" style="--tc:' + t.color + '"><span class="tn">' + esc(t.name) +
+            '</span><span class="ts' + (t.score < 0 ? ' neg' : '') + '">' + t.score + '</span></button>';
+    }).join('');
+}
+$('grid').addEventListener('click', function (e) {
+    var b = e.target.closest('.tile');
+    if (!b || b.disabled)
+        return;
+    openClue(+b.getAttribute('data-c'), +b.getAttribute('data-r'));
+});
+$('scores').addEventListener('click', function (e) { var b = e.target.closest('[data-team]'); if (b)
+    adjustTeam(+b.getAttribute('data-team')); });
+function adjustTeam(i) {
+    var t = game.teams[i], st = game.opts.step;
+    dialog('<h3>' + esc(T('adjTitle', { t: t.name })) + '</h3>' +
+        '<label class="muted">' + T('rename') + '<br><input type="text" id="adjName" maxlength="24" style="width:100%" value="' + esc(t.name) + '"></label>' +
+        '<div class="adj"><button class="btn plain" data-d="' + (-st) + '">−' + st + '</button><button class="btn plain" data-d="' + (-st / 2) + '">−' + st / 2 + '</button>' +
+        '<button class="btn plain" data-d="' + (st / 2) + '">+' + st / 2 + '</button><button class="btn plain" data-d="' + st + '">+' + st + '</button></div>' +
+        '<label class="muted">' + T('setScore') + '<br><input type="number" id="adjScore" step="50" style="width:100%" value="' + t.score + '"></label>' +
+        '<div class="acts"><button class="btn plain" data-a="no">' + T('cancel') + '</button><button class="btn" data-a="ok">' + T('ok') + '</button></div>', function (d, close) {
+        var sc = d.querySelector('#adjScore');
+        d.querySelector('.adj').onclick = function (e) { var b = e.target.closest('[data-d]'); if (b)
+            sc.value = (+sc.value || 0) + (+b.getAttribute('data-d')); };
+        d.querySelector('[data-a=no]').onclick = close;
+        d.querySelector('[data-a=ok]').onclick = function () {
+            t.name = d.querySelector('#adjName').value.trim() || t.name;
+            t.score = Math.round(+sc.value || 0);
+            saveGame();
+            renderScores();
+            close();
+        };
+    });
+}
+$('bHome').onclick = function () { show('home'); };
+$('bEnd').onclick = function () { confirmBox(T('endConfirm'), T('endGame'), function () { game.over = true; saveGame(); show('results'); }); };
+/* ---------- clue ---------- */
+var cur = null, tick = 0, audio = null;
+function openClue(c, r) {
+    var isDD = !!(game.dd && game.dd[0] === c && game.dd[1] === r);
+    cur = { c: c, r: r, dd: isDD, stage: isDD ? 'wager' : 'clue', team: 0, wager: val(r), marks: {}, bonus: {}, applied: {}, shown: false,
+        left: game.opts.timer, running: false };
+    $('ov').hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderClue();
+    if (!isDD)
+        startTimer();
+    $('ovX').focus();
+}
+function clueData() { var s = game.cols[cur.c]; return { set: s, clue: s.clues[cur.r] }; }
+function pts() { return cur.dd ? cur.wager : val(cur.r); }
+function renderClue() {
+    var d = clueData(), s = d.set, q = d.clue;
+    $('ovWhere').textContent = s.name;
+    $('ovVal').textContent = cur.dd ? T('ddPts', { n: cur.wager }) : val(cur.r);
+    var b = '';
+    if (cur.stage === 'wager') {
+        var maxBet = Math.max(game.teams[cur.team].score, game.opts.step * 5);
+        b = '<div class="dd-title">' + T('dd') + '</div>' +
+            '<div class="dd-form"><b style="color:var(--text-strong)">' + T('ddWho') + '</b><div class="chips" style="justify-content:center">' +
+            game.teams.map(function (t, i) { return '<button type="button" class="chip" data-ddteam="' + i + '" aria-pressed="' + (cur.team === i) + '">' + esc(t.name) + '</button>'; }).join('') +
+            '</div><label for="ddBet"><b style="color:var(--text-strong)">' + T('ddBet', { max: maxBet }) + '</b></label>' +
+            '<input type="number" id="ddBet" min="0" step="50" max="' + maxBet + '" value="' + Math.min(cur.wager, maxBet) + '">' +
+            '<button type="button" class="btn big" id="ddGo">' + T('ddGo') + '</button></div>';
+        $('ovBody').innerHTML = b;
+        $('ovMarks').hidden = true;
+        return;
+    }
+    var sent = s.type === 'sentence';
+    b += '<span class="badge">' + (sent ? ICON.say + T('sayS') : ICON.find + T('findA')) + '</span>';
+    b += '<p class="clue-q" lang="en">' + esc(q.q) + '</p>';
+    if (sent)
+        b += '<p class="clue-t" lang="en">' + esc(q.t || '') + '</p><p class="qform">' + T('sayTask') + '</p>';
+    else if (game.opts.qform)
+        b += '<p class="qform">' + T('qformTip') + '</p>';
+    if (game.opts.timer) {
+        var C = 2 * Math.PI * 38, frac = cur.left / game.opts.timer;
+        b += '<button type="button" class="timer' + (cur.left <= 0 ? ' out' : '') + (cur.running ? '' : ' paused') + '" id="tmr" aria-label="' + esc(T('timerAria')) + '">' +
+            '<svg viewBox="0 0 86 86"><circle class="tr-bg" cx="43" cy="43" r="38"/><circle class="tr-fg" cx="43" cy="43" r="38" stroke-dasharray="' + C.toFixed(1) +
+            '" stroke-dashoffset="' + (C * (1 - frac)).toFixed(1) + '"/></svg><span class="tv">' + Math.max(0, cur.left) + '</span></button>';
+    }
+    if (cur.shown)
+        b += '<div class="ans"><div class="al">' + (sent ? T('example') : T('answer')) + '</div><div class="av" lang="en">' + esc(q.a) + '</div></div>';
+    else
+        b += '<div class="ov-foot"><button type="button" class="btn big ghost" id="showA">' + (sent ? T('showEx') : T('showAns')) + '</button></div>';
+    $('ovBody').innerHTML = b;
+    renderMarks();
+}
+function renderMarks() {
+    var sent = game.cols[cur.c].type === 'sentence', bonusOn = game.opts.bonus && !sent && !cur.dd;
+    var list = cur.dd ? [cur.team] : game.teams.map(function (t, i) { return i; });
+    var h = '<p class="marks-h">' + T('whoScored') + '</p><div class="mrow">';
+    list.forEach(function (i) {
+        var t = game.teams[i], m = cur.marks[i];
+        h += '<div class="mt" style="--tc:' + t.color + '"><div class="mn"><span>' + esc(t.name) + '</span><span>' + t.score + '</span></div><div class="mb">' +
+            '<button type="button" class="mk ok" data-mk="ok" data-t="' + i + '" aria-label="' + esc(t.name + ': ' + T('right')) + '" aria-pressed="' + (m === 'ok') + '">' + ICON.ok + '<span class="mkl">' + T('right') + '</span>' + '</button>' +
+            '<button type="button" class="mk no" data-mk="no" data-t="' + i + '" aria-label="' + esc(t.name + ': ' + T('wrong')) + '" aria-pressed="' + (m === 'no') + '">' + ICON.no + '<span class="mkl">' + T('wrong') + '</span>' + '</button>' +
+            (bonusOn ? '<button type="button" class="mk bo" data-mk="bo" data-t="' + i + '" aria-label="' + esc(t.name + ': ' + T('bonus')) + '" aria-pressed="' + !!cur.bonus[i] + '"' + (m === 'ok' ? '' : ' disabled') + '>' + ICON.plus + '<span class="mkl">' + T('bonus') + '</span>' + '</button>' : '') +
+            '</div></div>';
+    });
+    h += '</div><div class="ov-foot"><button type="button" class="btn big" id="doneBtn">' + T('done') + '</button></div>';
+    $('ovMarks').innerHTML = h;
+    $('ovMarks').hidden = false;
+}
+function applyMarks() {
+    var p = pts();
+    game.teams.forEach(function (t, i) {
+        var m = cur.marks[i], d = 0;
+        if (m === 'ok')
+            d = p + (cur.bonus[i] ? Math.round(p / 2) : 0);
+        else if (m === 'no' && (game.opts.neg || cur.dd))
+            d = -p;
+        t.score += d - (cur.applied[i] || 0);
+        cur.applied[i] = d;
+    });
+    saveGame();
+}
+$('ovBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b)
+        return;
+    if (b.hasAttribute('data-ddteam')) {
+        cur.team = +b.getAttribute('data-ddteam');
+        cur.wager = Math.min(+($('ddBet').value) || 0, Math.max(game.teams[cur.team].score, game.opts.step * 5));
+        renderClue();
+    }
+    else if (b.id === 'ddGo') {
+        var maxBet = Math.max(game.teams[cur.team].score, game.opts.step * 5);
+        cur.wager = Math.max(0, Math.min(maxBet, Math.round(+($('ddBet').value) || 0)));
+        cur.stage = 'clue';
+        renderClue();
+        startTimer();
+    }
+    else if (b.id === 'showA') {
+        cur.shown = true;
+        stopTimer();
+        renderClue();
+    }
+    else if (b.id === 'tmr') {
+        if (cur.left <= 0) {
+            cur.left = game.opts.timer;
+            startTimer();
+        }
+        else if (cur.running)
+            stopTimer();
+        else
+            startTimer();
+        renderClue();
+    }
+});
+$('ovMarks').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.disabled)
+        return;
+    if (b.id === 'doneBtn') {
+        closeClue(true);
+        return;
+    }
+    var i = +b.getAttribute('data-t'), k = b.getAttribute('data-mk');
+    if (k === 'bo')
+        cur.bonus[i] = !cur.bonus[i];
+    else {
+        cur.marks[i] = cur.marks[i] === k ? null : k;
+        if (cur.marks[i] !== 'ok')
+            cur.bonus[i] = false;
+    }
+    if (k === 'ok' && cur.marks[i] === 'ok' && !cur.shown) {
+        cur.shown = true;
+        stopTimer();
+        renderClue();
+    }
+    applyMarks();
+    renderMarks();
+});
+function anyMark() { for (var k in cur.marks)
+    if (cur.marks[k])
+        return true; return false; }
+function closeClue(useIt) {
+    stopTimer();
+    if (cur.stage === 'clue' && (useIt || anyMark() || cur.shown))
+        game.used.push(cur.c + '-' + cur.r);
+    saveGame();
+    cur = null;
+    $('ov').hidden = true;
+    document.body.style.overflow = '';
+    if (game.used.length >= game.cols.length * 5) {
+        game.over = true;
+        saveGame();
+        show('results');
+    }
+    else
+        renderBoard();
+}
+$('ovX').onclick = function () { closeClue(false); };
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+        if ($('dlgHost').firstChild)
+            $('dlgHost').innerHTML = '';
+        else if (!$('ov').hidden)
+            closeClue(false);
+    }
+});
+/* timer */
+function startTimer() {
+    if (!game.opts.timer || !cur)
+        return;
+    stopTimer();
+    cur.running = true;
+    tick = setInterval(function () {
+        if (!cur)
+            return stopTimer();
+        cur.left--;
+        if (cur.left <= 0) {
+            cur.left = 0;
+            stopTimer();
+            beep();
+        }
+        var t = $('tmr');
+        if (!t)
+            return;
+        var C = 2 * Math.PI * 38;
+        t.querySelector('.tr-fg').setAttribute('stroke-dashoffset', (C * (1 - cur.left / game.opts.timer)).toFixed(1));
+        t.querySelector('.tv').textContent = cur.left;
+        t.className = 'timer' + (cur.left <= 0 ? ' out' : '') + (cur.running ? '' : ' paused');
+    }, 1000);
+}
+function stopTimer() { clearInterval(tick); tick = 0; if (cur)
+    cur.running = false; }
+function beep() {
+    try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC)
+            return;
+        audio = audio || new AC();
+        [0, 0.25].forEach(function (when) {
+            var o = audio.createOscillator(), g = audio.createGain();
+            o.frequency.value = 660;
+            g.gain.setValueAtTime(0.0001, audio.currentTime + when);
+            g.gain.exponentialRampToValueAtTime(0.25, audio.currentTime + when + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + when + 0.2);
+            o.connect(g);
+            g.connect(audio.destination);
+            o.start(audio.currentTime + when);
+            o.stop(audio.currentTime + when + 0.22);
+        });
+    }
+    catch (e) { }
+}
+/* ---------- results ---------- */
+function renderResults() {
+    if (!game) {
+        show('home');
+        return;
+    }
+    var ranked = game.teams.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) { return b.t.score - a.t.score; });
+    var top = ranked[0].t.score, winners = ranked.filter(function (x) { return x.t.score === top; }).map(function (x) { return x.t.name; });
+    $('winLine').textContent = winners.length > 1 ? T('tie', { t: winners.join(', ') }) : T('winner', { t: winners[0] });
+    var rank = 0, prev = null;
+    $('podium').innerHTML = ranked.map(function (x, k) {
+        if (x.t.score !== prev) {
+            rank = k + 1;
+            prev = x.t.score;
+        }
+        return '<li class="' + (x.t.score === top ? 'win' : '') + '" style="--tc:' + x.t.color + '"><span class="rk">' + rank + '</span><span class="nm">' + esc(x.t.name) + '</span><span class="pt">' + x.t.score + '</span></li>';
+    }).join('');
+}
+$('rAgain').onclick = function () { game.used = []; game.over = false; game.teams.forEach(function (t) { t.score = 0; }); placeDD(); saveGame(); show('board'); };
+$('rNew').onclick = function () { show('setup'); };
+/* ---------- library ---------- */
+var libFilter = 'all';
+function renderLibrary() {
+    var sets = allSets();
+    $('libFilter').innerHTML = ['all'].concat(GROUP_ORDER).filter(function (g) { return g === 'all' || sets.some(function (s) { return s.group === g; }); })
+        .map(function (g) { return '<button type="button" class="chip" data-f="' + g + '" aria-pressed="' + (libFilter === g) + '">' + esc(g === 'all' ? T('all') : G(g)) + '</button>'; }).join('');
+    $('sets').innerHTML = sets.filter(function (s) { return libFilter === 'all' || s.group === libFilter; }).map(function (s) {
+        var b = isBuiltin(s.id), ed = b && lib.over[s.id];
+        return '<div class="set"><div class="sh"><h4 lang="en">' + esc(s.name) + '</h4><span class="tag">' + esc(G(s.group)) + (ed ? ' · ' + T('edited') : '') + '</span></div>' +
+            '<span class="muted">' + esc(s.type === 'sentence' ? T('sayS') : T('findA')) + '</span>' +
+            '<ol lang="en">' + s.clues.map(function (c) { return '<li>' + esc(c.q) + '</li>'; }).join('') + '</ol>' +
+            '<div class="sa"><button class="btn sm" data-ed="' + esc(s.id) + '">' + T('edit') + '</button><button class="btn sm ghost" data-dup="' + esc(s.id) + '">' + T('duplicate') + '</button>' +
+            (ed ? '<button class="btn sm plain" data-reset="' + esc(s.id) + '">' + T('reset') + '</button>' : '') +
+            (!b ? '<button class="btn sm danger" data-del="' + esc(s.id) + '">' + T('del') + '</button>' : '') + '</div></div>';
+    }).join('');
+}
+$('library').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b)
+        return;
+    var id;
+    if (b.hasAttribute('data-f')) {
+        libFilter = b.getAttribute('data-f');
+        renderLibrary();
+    }
+    else if ((id = b.getAttribute('data-ed')))
+        openEditor(getSet(id), false);
+    else if ((id = b.getAttribute('data-dup'))) {
+        var c = clone(getSet(id));
+        c.id = 'u-' + Date.now().toString(36);
+        c.name = T('copyOf', { n: c.name });
+        c.group = 'custom';
+        openEditor(c, true);
+    }
+    else if ((id = b.getAttribute('data-reset')))
+        confirmBox(T('resetConfirm', { n: getSet(id).name }), T('reset'), function () { delete lib.over[id]; saveLib(); renderLibrary(); });
+    else if ((id = b.getAttribute('data-del')))
+        confirmBox(T('delConfirm', { n: getSet(id).name }), T('del'), function () {
+            lib.custom = lib.custom.filter(function (s) { return s.id !== id; });
+            saveLib();
+            renderLibrary();
+        });
+});
+$('lNew').onclick = function () {
+    openEditor({ id: 'u-' + Date.now().toString(36), group: 'custom', type: 'clue', name: '', clues: [0, 1, 2, 3, 4].map(function () { return { q: '', a: '' }; }) }, true);
+};
+$('lExport').onclick = function () {
+    var data = { format: 'emerald-jeopardy', version: 1, over: lib.over, custom: lib.custom };
+    if (!Object.keys(lib.over).length && !lib.custom.length) {
+        toast(T('nothingExport'));
+        return;
+    }
+    dialog('<h3>' + T('exportTitle') + '</h3><p class="muted">' + T('exportHelp') + '</p><textarea id="exTxt" rows="8" readonly>' + esc(JSON.stringify(data)) + '</textarea>' +
+        '<div class="acts"><button class="btn plain" data-a="no">' + T('close') + '</button><button class="btn" data-a="copy">' + T('copy') + '</button></div>', function (d, close) {
+        d.querySelector('[data-a=no]').onclick = close;
+        d.querySelector('[data-a=copy]').onclick = function () {
+            var ta = d.querySelector('#exTxt');
+            ta.select();
+            var ok = function () { toast(T('copied')); };
+            if (navigator.clipboard && navigator.clipboard.writeText)
+                navigator.clipboard.writeText(ta.value).then(ok, function () { try {
+                    document.execCommand('copy');
+                    ok();
+                }
+                catch (e) { } });
+            else {
+                try {
+                    document.execCommand('copy');
+                    ok();
+                }
+                catch (e) { }
+            }
+        };
+    });
+};
+$('lImport').onclick = function () {
+    dialog('<h3>' + T('importTitle') + '</h3><p class="muted">' + T('importHelp') + '</p><textarea id="imTxt" rows="8"></textarea><p class="warn" id="imWarn"></p>' +
+        '<div class="acts"><button class="btn plain" data-a="no">' + T('cancel') + '</button><button class="btn" data-a="ok">' + T('importBtn') + '</button></div>', function (d, close) {
+        d.querySelector('[data-a=no]').onclick = close;
+        d.querySelector('[data-a=ok]').onclick = function () {
+            try {
+                var data = JSON.parse(d.querySelector('#imTxt').value);
+                if (!data || data.format !== 'emerald-jeopardy')
+                    throw 0;
+                var n = 0, okSet = function (s) { return s && s.id && s.name && s.clues && s.clues.length === 5; };
+                for (var id in (data.over || {}))
+                    if (isBuiltin(id) && okSet(data.over[id])) {
+                        lib.over[id] = data.over[id];
+                        n++;
+                    }
+                (data.custom || []).forEach(function (s) {
+                    if (!okSet(s))
+                        return;
+                    lib.custom = lib.custom.filter(function (x) { return x.id !== s.id; });
+                    lib.custom.push(s);
+                    n++;
+                });
+                saveLib();
+                close();
+                renderLibrary();
+                toast(T('importOk', { n: n }));
+            }
+            catch (e) {
+                d.querySelector('#imWarn').textContent = T('importBad');
+            }
+        };
+    });
+};
+/* ---------- editor ---------- */
+var edSet = null, edNew = false;
+function openEditor(s, isNew) { edSet = clone(s); edNew = isNew; show('editor'); renderEditor(); }
+function renderEditor() {
+    $('edTitle').textContent = edNew ? T('newSetTitle') : T('editSetTitle');
+    $('edName').value = edSet.name;
+    $('edGroup').innerHTML = GROUP_ORDER.map(function (g) { return '<option value="' + g + '">' + esc(G(g)) + '</option>'; }).join('');
+    $('edGroup').value = edSet.group;
+    $('edType').innerHTML = '<option value="clue">' + T('typeClue') + '</option><option value="sentence">' + T('typeSentence') + '</option>';
+    $('edType').value = edSet.type;
+    renderEdRows();
+    $('edWarn').textContent = '';
+}
+function renderEdRows() {
+    var sent = edSet.type === 'sentence';
+    $('edTypeHelp').textContent = sent ? T('typeHelpSentence') : T('typeHelpClue');
+    $('edRows').innerHTML = edSet.clues.map(function (c, i) {
+        return '<div class="ed-row"><span class="v">' + (i + 1) * 100 + '</span><div class="f">' +
+            '<label for="eq' + i + '">' + (sent ? T('fPoint') : T('fClue')) + '</label><textarea rows="2" id="eq' + i + '" data-k="q" data-i="' + i + '" lang="en">' + esc(c.q) + '</textarea>' +
+            (sent ? '<label for="et' + i + '">' + T('fTask') + '</label><input type="text" id="et' + i + '" data-k="t" data-i="' + i + '" lang="en" value="' + esc(c.t || '') + '">' : '') +
+            '<label for="ea' + i + '">' + (sent ? T('fExample') : T('fAnswer')) + '</label><input type="text" id="ea' + i + '" data-k="a" data-i="' + i + '" lang="en" value="' + esc(c.a) + '">' +
+            '</div></div>';
+    }).join('');
+}
+$('edRows').addEventListener('input', function (e) { var k = e.target.getAttribute('data-k'); if (k)
+    edSet.clues[+e.target.getAttribute('data-i')][k] = e.target.value; });
+$('edName').oninput = function () { edSet.name = this.value; };
+$('edGroup').onchange = function () { edSet.group = this.value; };
+$('edType').onchange = function () { edSet.type = this.value; renderEdRows(); };
+$('edCancel').onclick = function () { show('library'); };
+$('edSave').onclick = function () {
+    edSet.name = edSet.name.trim();
+    if (!edSet.name) {
+        $('edWarn').textContent = T('needName');
+        return;
+    }
+    if (edSet.clues.some(function (c) { return !c.q.trim() || !c.a.trim(); })) {
+        $('edWarn').textContent = T('needClues');
+        return;
+    }
+    edSet.clues.forEach(function (c) { c.q = c.q.trim(); c.a = c.a.trim(); if (c.t != null)
+        c.t = c.t.trim(); if (edSet.type !== 'sentence')
+        delete c.t; });
+    if (isBuiltin(edSet.id))
+        lib.over[edSet.id] = edSet;
+    else {
+        lib.custom = lib.custom.filter(function (s) { return s.id !== edSet.id; });
+        lib.custom.push(edSet);
+    }
+    saveLib();
+    toast(T('saved'));
+    show('library');
+};
+/* ---------- start ---------- */
+applyStatic();
+show(gameActive() ? 'home' : 'home');
+</script>
+</body>
+</html>
