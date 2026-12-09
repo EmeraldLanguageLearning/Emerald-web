@@ -91,8 +91,8 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(-
 .w{border-radius:3px;cursor:default}
 .w.sel{background:var(--emerald);color:#fff}
 .g{position:relative;border-radius:3px;cursor:pointer;padding:1px 0}
-.g.un{text-decoration:underline;-webkit-text-decoration-color:var(--emerald);text-decoration:underline 2px var(--emerald);text-underline-offset:.3em}
-.g.cmo{text-decoration:underline;-webkit-text-decoration-style:dotted;text-decoration:underline dotted 2px var(--emerald);text-underline-offset:.3em}
+.g.un .w{text-decoration:underline;-webkit-text-decoration-color:var(--emerald);text-decoration:underline 2px var(--emerald);text-underline-offset:.3em}
+.g.cmo .w{text-decoration:underline;-webkit-text-decoration-style:dotted;text-decoration:underline dotted 2px var(--emerald);text-underline-offset:.3em}
 .g.h-y{background:var(--hl-y)}.g.h-g{background:var(--hl-g)}.g.h-b{background:var(--hl-b)}.g.h-p{background:var(--hl-p)}
 .ann{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .05em);white-space:nowrap;font-size:.64em;line-height:1.2;color:var(--emerald-dark);font-weight:600;pointer-events:none;background:var(--bg);padding:0 3px;border-radius:3px}
 .syl{opacity:.8}
@@ -101,19 +101,51 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(-
 .g.has-ann .str::before{display:none}
 .dotsep{opacity:.45;font-weight:400}
 .cmk{display:inline-block;width:.7em;height:.7em;margin-left:2px;vertical-align:super;color:var(--emerald)}
+#allBtn{display:inline-flex;align-items:center;gap:6px}
+#menu.bulk .mrange,#menu.bulk [data-p=cm]{display:none}
+#menu.bulk .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cnt{font-size:.75rem;font-weight:700;color:var(--emerald-soft);margin-left:6px}
+/* a translated word makes room for its translation, so neighbouring glosses never overlap */
+.g.has-ann{display:inline-block;line-height:1.3;text-align:center;vertical-align:baseline;padding-top:.1em}
+.g.has-ann .ann{position:static;transform:none;display:block;background:none;padding:0 2px}
+.wt{max-width:760px;margin:26px auto 0;background:var(--bg-soft);border:1px solid var(--line);border-top:3px solid var(--emerald);border-radius:4px;padding:16px 20px 18px}
+.wth{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wt h2{font-family:Montserrat,sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.03em;color:var(--emerald-dark);margin:0}
+.wt .src{font-size:.8rem;color:var(--emerald-soft);margin:4px 0 10px}
+#wtBody p{margin:0 0 .9em;color:var(--ink);font-size:calc(1.02rem*var(--fs));line-height:1.75}
+#wtBody p:last-child{margin-bottom:0}
+.howto{max-width:760px;margin:0 auto 18px;background:var(--bg-soft);border:1px solid var(--line);border-left:3px solid var(--emerald);border-radius:4px;padding:8px 16px}
+.howto summary{cursor:pointer;font-family:Montserrat,sans-serif;font-weight:700;color:var(--emerald-dark);min-height:36px;display:flex;align-items:center}
+.howto ol{margin:4px 0 8px;padding-left:20px;font-size:.92rem;line-height:1.6;color:var(--ink)}
+.howto li{margin-bottom:5px}.howto b{color:var(--text-strong)}
+#resetBtn{color:#b0603a}#resetBtn.armed{background:#b0603a;border-color:#b0603a;color:#fff}
+#menu .act[data-p=full]{display:none}#menu.bulk.whole .act[data-p=full]{display:flex}
+#menu.bulk.whole .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g.pulse{animation:pulse 1.1s ease-in-out infinite;box-shadow:0 0 0 3px var(--emerald)}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(73,177,144,.25)}}
 </style>
 <main class="work hide" id="workView">
   <section class="reader">
+    <details class="howto" id="howto" open>
+      <summary data-i18n="howTitle">How to use Word Lens</summary>
+      <ol>
+        <li data-i18n-html="how1"></li><li data-i18n-html="how2"></li><li data-i18n-html="how3"></li><li data-i18n-html="how4"></li><li data-i18n-html="how5"></li>
+      </ol>
+    </details>
     <div class="rbar">
       <input id="rTitle" aria-label="Title">
       <button class="tool" id="fsDown" aria-label="Smaller text">A−</button>
       <button class="tool" id="fsUp" aria-label="Larger text">A+</button>
+      <button class="tool" id="allBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m16 17 2 2 4-4"/></svg><span data-i18n="allText">Whole text</span></button>
       <button class="tool" id="editBtn" data-i18n="editText">Edit text</button>
+      <button class="tool" id="resetBtn" data-i18n="resetAnn">Reset annotations</button>
     </div>
-    <p class="hint" data-i18n="hint">Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.</p>
     <article class="text" id="text"></article>
+    <section class="wt hide" id="wt" aria-live="polite">
+      <div class="wth"><h2 id="wtTitle"></h2><span class="sp"></span><button class="tool" id="wtCopy" data-i18n="copyTr">Copy</button><button class="tool" id="wtAgain" data-i18n="retrans">Translate again</button><button class="mx" id="wtHide" aria-label="Hide">✕</button></div>
+      <p class="src" id="wtSrc"></p>
+      <div id="wtBody"></div>
+    </section>
   </section>
 
 <style>
@@ -211,6 +243,7 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:30;background:var(-
     <button class="act" data-p="hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg><span data-i18n="aHl">Highlight</span></button>
     <button class="act" data-p="tr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-i18n="aTr">Translate</span></button>
     <button class="act" data-p="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M4 20c1.5-5 3-7 4-7s2 3 4 3 3-6 4-6 2.5 4 4 10"/></svg><span data-i18n="aSt">Stress</span></button>
+    <button class="act" data-p="full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span data-i18n="aFull">Full translation</span></button>
     <button class="act" data-p="cm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="aCm">Comment</span></button>
   </div>
   <div class="mpanel" id="mPanel"></div>
@@ -389,15 +422,16 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             localStorage.setItem(k, JSON.stringify(v));
         }
         catch (e) { } } };
-    var STR_1 = { en: { myTexts: 'My texts', pasteTitle: 'Paste your text', pasteLead: 'Paste any English text. Formatting is removed and paragraphs are kept.', titleLbl: 'Title (optional)', textLbl: 'Text', sample: 'Try a sample text', cancel: 'Cancel', startReading: 'Start reading', editText: 'Edit text', hint: 'Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.', myWords: 'My words', aHl: 'Highlight', aTr: 'Translate', aSt: 'Stress', aCm: 'Comment', remove: 'Remove note', addBefore: 'Add the word before', addAfter: 'Add the word after', dropFirst: 'Remove the first word', dropLast: 'Remove the last word', cancelSel: 'Cancel the selection', newText: 'New text', transInto: 'Translate into', backup: 'Backup', export: 'Export my texts', import: 'Import', credits: 'Credits', privacy: 'Your texts and notes stay on this device. Use Export to move them to another device.', close: 'Close', fAll: 'All', fTr: 'Translated', fCm: 'Comments', empty: 'No words yet. Long-press a word in the text to add it here.', untitled: 'Untitled text', notesN: '{n} notes', open: 'Open', del: 'Delete', sure: 'Sure?', loading: 'Translating…', trFail: 'No translation found. Type your own.', typeTr: 'Your translation', src_saved: 'saved earlier', src_claude: 'suggested by Claude', src_online: 'MyMemory (online)', src_google: 'Google Translate (online)', src_chosen: 'chosen from the suggestions', otherMeanings: 'Other meanings, tap to choose:', retrans: 'Translate again', ipaUKoff: 'UK (offline)', src_offline: 'built-in word list', src_edited: 'your translation', stNone: 'Syllable split not sure for this word: check the IPA, or fix it yourself.', sylFix: 'Fix syllables', modeSplit: 'Split', modeStress: 'Stress', helpSplit: 'Tap a letter to start a new syllable there (tap again to join).', helpStress: 'Tap the stressed syllable.', sylSave: 'Save', sylReset: 'Use the dictionary', sylSaved: 'Saved: used in all your texts and flashcards.', sylFrom: 'Syllables:', syl_you: 'your correction', syl_claude: 'suggested by Claude', syl_dict: 'dictionary', ipaUK: 'UK', ipaUS: 'US (offline)', cmPh: 'Your comment…', replaces: 'Replaces {n} overlapping note(s).', editWarn: 'Saving a changed text removes its {n} notes.', needText: 'Paste a text first.', exported: 'Export saved.', copied: 'Export copied to the clipboard.', imported: '{n} text(s) imported.', impFail: 'This file could not be read.', hlNone: 'None', say: 'Listen', sampleMark: 'Sample text written for Word Lens.', stressOf: 'stress on syllable {i} of {n}', pickOne: 'Add to flashcards', pickAll: 'Select all', pickNone: 'Clear all', mkCards: 'Flashcards ({n})', pickFirst: 'Tick the words you want first.', cards: 'Flashcards', shuffle: 'Shuffle', dHint: 'Tap the card to flip it. Swipe right if you know it, left to see it again.', dAgain: '← Again', dFlip: 'Flip', dKnow: 'Know →', dProg: 'Card {k} of {n} · known {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Deck done', dScore: 'You knew {x} of {n} cards the first time.', dMissed: 'Practise the {n} missed', dRestart: 'Start again', dlFail: 'The file could not be saved.', pdfHow: 'Cut along the dotted lines, fold on the green line: English on one side, translation on the other.' },
-        fr: { myTexts: 'Mes textes', pasteTitle: 'Collez votre texte', pasteLead: 'Collez un texte en anglais. La mise en forme est supprimée, les paragraphes sont conservés.', titleLbl: 'Titre (facultatif)', textLbl: 'Texte', sample: 'Essayer un texte exemple', cancel: 'Annuler', startReading: 'Commencer la lecture', editText: 'Modifier le texte', hint: 'Appui long sur un mot (clic droit sur ordinateur) pour l’annoter. Sélectionnez plusieurs mots pour annoter une expression.', myWords: 'Mes mots', aHl: 'Surligner', aTr: 'Traduire', aSt: 'Accent', aCm: 'Commentaire', remove: 'Supprimer la note', addBefore: 'Ajouter le mot précédent', addAfter: 'Ajouter le mot suivant', dropFirst: 'Retirer le premier mot', dropLast: 'Retirer le dernier mot', cancelSel: 'Annuler la sélection', newText: 'Nouveau texte', transInto: 'Traduire en', backup: 'Sauvegarde', export: 'Exporter mes textes', import: 'Importer', credits: 'Crédits', privacy: 'Vos textes et vos notes restent sur cet appareil. Utilisez Exporter pour les transférer sur un autre appareil.', close: 'Fermer', fAll: 'Tous', fTr: 'Traduits', fCm: 'Commentaires', empty: 'Aucun mot pour l’instant. Faites un appui long sur un mot du texte pour l’ajouter ici.', untitled: 'Texte sans titre', notesN: '{n} notes', open: 'Ouvrir', del: 'Supprimer', sure: 'Confirmer ?', loading: 'Traduction…', trFail: 'Aucune traduction trouvée. Saisissez la vôtre.', typeTr: 'Votre traduction', src_saved: 'déjà enregistrée', src_claude: 'proposée par Claude', src_online: 'MyMemory (en ligne)', src_google: 'Google Traduction (en ligne)', src_chosen: 'choisie parmi les suggestions', otherMeanings: 'Autres sens, touchez pour choisir :', retrans: 'Retraduire', ipaUKoff: 'UK (hors ligne)', src_offline: 'liste de mots intégrée', src_edited: 'votre traduction', stNone: 'Découpage incertain pour ce mot : vérifiez l’API, ou corrigez-le vous-même.', sylFix: 'Corriger les syllabes', modeSplit: 'Couper', modeStress: 'Accent', helpSplit: 'Touchez une lettre pour commencer une nouvelle syllabe (touchez à nouveau pour joindre).', helpStress: 'Touchez la syllabe accentuée.', sylSave: 'Enregistrer', sylReset: 'Utiliser le dictionnaire', sylSaved: 'Enregistré : utilisé dans tous vos textes et cartes.', sylFrom: 'Syllabes :', syl_you: 'votre correction', syl_claude: 'proposées par Claude', syl_dict: 'dictionnaire', ipaUK: 'UK', ipaUS: 'US (hors ligne)', cmPh: 'Votre commentaire…', replaces: 'Remplace {n} note(s) qui se chevauchent.', editWarn: 'Enregistrer un texte modifié supprime ses {n} notes.', needText: 'Collez d’abord un texte.', exported: 'Export enregistré.', copied: 'Export copié dans le presse-papiers.', imported: '{n} texte(s) importé(s).', impFail: 'Impossible de lire ce fichier.', hlNone: 'Aucun', say: 'Écouter', sampleMark: 'Texte exemple rédigé pour Word Lens.', stressOf: 'accent sur la syllabe {i} sur {n}', pickOne: 'Ajouter aux cartes', pickAll: 'Tout cocher', pickNone: 'Tout décocher', mkCards: 'Cartes ({n})', pickFirst: 'Cochez d’abord les mots voulus.', cards: 'Cartes', shuffle: 'Mélanger', dHint: 'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.', dAgain: '← À revoir', dFlip: 'Retourner', dKnow: 'Je sais →', dProg: 'Carte {k} sur {n} · sues {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Paquet terminé', dScore: 'Vous connaissiez {x} cartes sur {n} du premier coup.', dMissed: 'Revoir les {n} manquées', dRestart: 'Recommencer', dlFail: 'Impossible d’enregistrer le fichier.', pdfHow: 'Découpez le long des pointillés, pliez sur la ligne verte : anglais d’un côté, traduction de l’autre.' } };
+    var STR_1 = { en: { myTexts: 'My texts', pasteTitle: 'Paste your text', pasteLead: 'Paste any English text. Formatting is removed and paragraphs are kept.', titleLbl: 'Title (optional)', textLbl: 'Text', sample: 'Try a sample text', cancel: 'Cancel', startReading: 'Start reading', editText: 'Edit text', hint: 'Long-press a word (right-click on a computer) to annotate it. Select several words to annotate a phrase.', myWords: 'My words', aHl: 'Highlight', aTr: 'Translate', aSt: 'Stress', aCm: 'Comment', remove: 'Remove note', addBefore: 'Add the word before', addAfter: 'Add the word after', dropFirst: 'Remove the first word', dropLast: 'Remove the last word', cancelSel: 'Cancel the selection', newText: 'New text', transInto: 'Translate into', backup: 'Backup', export: 'Export my texts', import: 'Import', credits: 'Credits', privacy: 'Your texts and notes stay on this device. Use Export to move them to another device.', close: 'Close', fAll: 'All', fTr: 'Translated', fCm: 'Comments', empty: 'No words yet. Long-press a word in the text to add it here.', untitled: 'Untitled text', notesN: '{n} notes', open: 'Open', del: 'Delete', sure: 'Sure?', loading: 'Translating…', trFail: 'No translation found. Type your own.', typeTr: 'Your translation', src_saved: 'saved earlier', src_claude: 'suggested by Claude', src_online: 'MyMemory (online)', src_google: 'Google Translate (online)', src_chosen: 'chosen from the suggestions', otherMeanings: 'Other meanings, tap to choose:', retrans: 'Translate again', aFull: 'Full translation', resetAnn: 'Reset annotations', resetSure: 'Sure? Tap again', resetDone: 'All annotations on this text were removed.', howTitle: 'How to use Word Lens', how1: 'Paste an English text (<b>My texts › New text</b>).', how2: '<b>Long-press a word</b> (right-click on a computer) to highlight it, translate it, show its stress or add a comment. For a phrase, select several words, or use ＋/− in the menu.', how3: '<b>Whole text</b> marks up every word at once: Translate, Stress, Highlight. <b>Full translation</b> shows the whole text translated in a box under it.', how4: '<b>My words</b> lists what you marked up: tap a word to find it in the text, the speaker to hear it. Tick words, then <b>Flashcards</b> for 3D cards, a PDF or a CSV.', how5: '<b>Reset annotations</b> removes every note on this text. Your texts stay on this device only.', wholeTitle: 'Translation ({lang})', trPara: 'Translating paragraph {i} of {n}…', wholeOffline: 'Translating the whole text needs an internet connection. Tap Translate again once you are online.', wholeStale: 'This translation is in {lang}: tap Translate again for the language chosen in My texts.', copyTr: 'Copy', copiedTr: 'Translation copied.', allText: 'Whole text', bulkAll: 'Whole text: {n} words', bulkSel: 'Selection: {n} words', bulkNote: 'Each word gets its own note. Small words (the, a, is, of…) are left out.', bulkTr: 'Translating word {i} of {n}…', stop: 'Stop', bulkDel: 'Remove all these notes', bulkDelSure: 'Tap again to remove {n} notes', ipaUKoff: 'UK (offline)', src_offline: 'built-in word list', src_edited: 'your translation', stNone: 'Syllable split not sure for this word: check the IPA, or fix it yourself.', sylFix: 'Fix syllables', modeSplit: 'Split', modeStress: 'Stress', helpSplit: 'Tap a letter to start a new syllable there (tap again to join).', helpStress: 'Tap the stressed syllable.', sylSave: 'Save', sylReset: 'Use the dictionary', sylSaved: 'Saved: used in all your texts and flashcards.', sylFrom: 'Syllables:', syl_you: 'your correction', syl_claude: 'suggested by Claude', syl_dict: 'dictionary', ipaUK: 'UK', ipaUS: 'US (offline)', cmPh: 'Your comment…', replaces: 'Replaces {n} overlapping note(s).', editWarn: 'Saving a changed text removes its {n} notes.', needText: 'Paste a text first.', exported: 'Export saved.', copied: 'Export copied to the clipboard.', imported: '{n} text(s) imported.', impFail: 'This file could not be read.', hlNone: 'None', say: 'Listen', sampleMark: 'Sample text written for Word Lens.', stressOf: 'stress on syllable {i} of {n}', pickOne: 'Add to flashcards', pickAll: 'Select all', pickNone: 'Clear all', mkCards: 'Flashcards ({n})', pickFirst: 'Tick the words you want first.', cards: 'Flashcards', shuffle: 'Shuffle', dHint: 'Tap the card to flip it. Swipe right if you know it, left to see it again.', dAgain: '← Again', dFlip: 'Flip', dKnow: 'Know →', dProg: 'Card {k} of {n} · known {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Deck done', dScore: 'You knew {x} of {n} cards the first time.', dMissed: 'Practise the {n} missed', dRestart: 'Start again', dlFail: 'The file could not be saved.', pdfHow: 'Cut along the dotted lines, fold on the green line: English on one side, translation on the other.' },
+        fr: { myTexts: 'Mes textes', pasteTitle: 'Collez votre texte', pasteLead: 'Collez un texte en anglais. La mise en forme est supprimée, les paragraphes sont conservés.', titleLbl: 'Titre (facultatif)', textLbl: 'Texte', sample: 'Essayer un texte exemple', cancel: 'Annuler', startReading: 'Commencer la lecture', editText: 'Modifier le texte', hint: 'Appui long sur un mot (clic droit sur ordinateur) pour l’annoter. Sélectionnez plusieurs mots pour annoter une expression.', myWords: 'Mes mots', aHl: 'Surligner', aTr: 'Traduire', aSt: 'Accent', aCm: 'Commentaire', remove: 'Supprimer la note', addBefore: 'Ajouter le mot précédent', addAfter: 'Ajouter le mot suivant', dropFirst: 'Retirer le premier mot', dropLast: 'Retirer le dernier mot', cancelSel: 'Annuler la sélection', newText: 'Nouveau texte', transInto: 'Traduire en', backup: 'Sauvegarde', export: 'Exporter mes textes', import: 'Importer', credits: 'Crédits', privacy: 'Vos textes et vos notes restent sur cet appareil. Utilisez Exporter pour les transférer sur un autre appareil.', close: 'Fermer', fAll: 'Tous', fTr: 'Traduits', fCm: 'Commentaires', empty: 'Aucun mot pour l’instant. Faites un appui long sur un mot du texte pour l’ajouter ici.', untitled: 'Texte sans titre', notesN: '{n} notes', open: 'Ouvrir', del: 'Supprimer', sure: 'Confirmer ?', loading: 'Traduction…', trFail: 'Aucune traduction trouvée. Saisissez la vôtre.', typeTr: 'Votre traduction', src_saved: 'déjà enregistrée', src_claude: 'proposée par Claude', src_online: 'MyMemory (en ligne)', src_google: 'Google Traduction (en ligne)', src_chosen: 'choisie parmi les suggestions', otherMeanings: 'Autres sens, touchez pour choisir :', retrans: 'Retraduire', aFull: 'Traduction complète', resetAnn: 'Effacer les annotations', resetSure: 'Sûr ? Touchez encore', resetDone: 'Toutes les annotations de ce texte ont été supprimées.', howTitle: 'Comment utiliser Word Lens', how1: 'Collez un texte en anglais (<b>Mes textes › Nouveau texte</b>).', how2: '<b>Appui long sur un mot</b> (clic droit sur ordinateur) pour le surligner, le traduire, voir son accent tonique ou ajouter un commentaire. Pour une expression, sélectionnez plusieurs mots, ou utilisez ＋/− dans le menu.', how3: '<b>Texte entier</b> annote tous les mots d’un coup : Traduire, Accent, Surligner. <b>Traduction complète</b> affiche tout le texte traduit dans un encadré en dessous.', how4: '<b>Mes mots</b> liste ce que vous avez annoté : touchez un mot pour le retrouver dans le texte, le haut-parleur pour l’écouter. Cochez des mots, puis <b>Cartes</b> pour des cartes 3D, un PDF ou un CSV.', how5: '<b>Effacer les annotations</b> supprime toutes les notes de ce texte. Vos textes restent uniquement sur cet appareil.', wholeTitle: 'Traduction ({lang})', trPara: 'Traduction du paragraphe {i} sur {n}…', wholeOffline: 'La traduction du texte entier nécessite une connexion internet. Touchez Retraduire une fois en ligne.', wholeStale: 'Cette traduction est en {lang} : touchez Retraduire pour la langue choisie dans Mes textes.', copyTr: 'Copier', copiedTr: 'Traduction copiée.', allText: 'Texte entier', bulkAll: 'Texte entier : {n} mots', bulkSel: 'Sélection : {n} mots', bulkNote: 'Chaque mot reçoit sa propre note. Les petits mots (the, a, is, of…) sont ignorés.', bulkTr: 'Traduction du mot {i} sur {n}…', stop: 'Arrêter', bulkDel: 'Supprimer toutes ces notes', bulkDelSure: 'Touchez à nouveau pour supprimer {n} notes', ipaUKoff: 'UK (hors ligne)', src_offline: 'liste de mots intégrée', src_edited: 'votre traduction', stNone: 'Découpage incertain pour ce mot : vérifiez l’API, ou corrigez-le vous-même.', sylFix: 'Corriger les syllabes', modeSplit: 'Couper', modeStress: 'Accent', helpSplit: 'Touchez une lettre pour commencer une nouvelle syllabe (touchez à nouveau pour joindre).', helpStress: 'Touchez la syllabe accentuée.', sylSave: 'Enregistrer', sylReset: 'Utiliser le dictionnaire', sylSaved: 'Enregistré : utilisé dans tous vos textes et cartes.', sylFrom: 'Syllabes :', syl_you: 'votre correction', syl_claude: 'proposées par Claude', syl_dict: 'dictionnaire', ipaUK: 'UK', ipaUS: 'US (hors ligne)', cmPh: 'Votre commentaire…', replaces: 'Remplace {n} note(s) qui se chevauchent.', editWarn: 'Enregistrer un texte modifié supprime ses {n} notes.', needText: 'Collez d’abord un texte.', exported: 'Export enregistré.', copied: 'Export copié dans le presse-papiers.', imported: '{n} texte(s) importé(s).', impFail: 'Impossible de lire ce fichier.', hlNone: 'Aucun', say: 'Écouter', sampleMark: 'Texte exemple rédigé pour Word Lens.', stressOf: 'accent sur la syllabe {i} sur {n}', pickOne: 'Ajouter aux cartes', pickAll: 'Tout cocher', pickNone: 'Tout décocher', mkCards: 'Cartes ({n})', pickFirst: 'Cochez d’abord les mots voulus.', cards: 'Cartes', shuffle: 'Mélanger', dHint: 'Touchez la carte pour la retourner. Glissez à droite si vous la connaissez, à gauche pour la revoir.', dAgain: '← À revoir', dFlip: 'Retourner', dKnow: 'Je sais →', dProg: 'Carte {k} sur {n} · sues {x}', dProgS: '{k}/{n} · ✓{x}', dDone: 'Paquet terminé', dScore: 'Vous connaissiez {x} cartes sur {n} du premier coup.', dMissed: 'Revoir les {n} manquées', dRestart: 'Recommencer', dlFail: 'Impossible d’enregistrer le fichier.', pdfHow: 'Découpez le long des pointillés, pliez sur la ligne verte : anglais d’un côté, traduction de l’autre.' } };
     var LANG_1 = ls_1.get('ell-lang', 'en') === 'fr' ? 'fr' : 'en';
     var T_1 = function (k, v) { var s = (STR_1[LANG_1][k] != null ? STR_1[LANG_1][k] : STR_1.en[k]) || k; if (v)
         for (var x in v)
             s = s.split('{' + x + '}').join(v[x]); return s; };
-    function applyStatic() { document.documentElement.lang = LANG_1; document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = T_1(e.dataset.i18n); }); $_1('#lgEN').setAttribute('aria-pressed', LANG_1 === 'en'); $_1('#lgFR').setAttribute('aria-pressed', LANG_1 === 'fr'); $_1('#pText').placeholder = LANG_1 === 'fr' ? 'Collez votre texte ici…' : 'Paste your text here…'; }
-    function setLang(l) { LANG_1 = l; ls_1.set('ell-lang', l); applyStatic(); renderChips(); renderGloss(); renderLib(); if (menu_1.sel)
-        renderMenu(); if (D_1.open) {
+    function applyStatic() { document.documentElement.lang = LANG_1; document.querySelectorAll('[data-i18n]').forEach(function (e) { e.textContent = T_1(e.dataset.i18n); }); document.querySelectorAll('[data-i18n-html]').forEach(function (e) { e.innerHTML = T_1(e.dataset.i18nHtml); }); $_1('#lgEN').setAttribute('aria-pressed', LANG_1 === 'en'); $_1('#lgFR').setAttribute('aria-pressed', LANG_1 === 'fr'); $_1('#pText').placeholder = LANG_1 === 'fr' ? 'Collez votre texte ici…' : 'Paste your text here…'; }
+    function setLang(l) { LANG_1 = l; ls_1.set('ell-lang', l); applyStatic(); renderWhole(); renderChips(); renderGloss(); renderLib(); if (menu_1.sel)
+        renderMenu(); if (menu_1.bulk)
+        renderBulk(); if (D_1.open) {
         prog();
         if (!$_1('#dEnd').classList.contains('hide'))
             finish();
@@ -730,6 +764,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }).join('');
         $_1('#text').innerHTML = html;
         renderGloss();
+        renderWhole();
     }
     /* ---------- glossary ---------- */
     var filter_1 = 'all';
@@ -739,15 +774,22 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         if (!cur_1)
             return;
         var ns = cur_1.notes.slice().sort(function (a, b) { return a.s - b.s; }).filter(function (n) { return filter_1 === 'all' || (filter_1 === 'tr' ? n.tr : n.cm); });
-        $_1('#gcount').textContent = cur_1.notes.length;
+        var gk = function (n) { return phraseOf_1(n.s, n.e).toLowerCase(); };
+        $_1('#gcount').textContent = new Set(cur_1.notes.map(gk)).size;
+        var seen = {}, groups = [];
+        ns.forEach(function (n) { var k = gk(n); if (seen[k]) {
+            seen[k].c++;
+            return;
+        } seen[k] = { n: n, c: 1 }; groups.push(seen[k]); });
         updFoot();
         if (!ns.length) {
             $_1('#glist').innerHTML = '<li class="empty">' + esc_1(T_1('empty')) + '</li>';
             return;
         }
-        $_1('#glist').innerHTML = ns.map(function (n) {
+        $_1('#glist').innerHTML = groups.map(function (G) {
+            var n = G.n;
             var ph = phraseOf_1(n.s, n.e);
-            var ws = ph.split(' ').map(function (w) { return stressPlain(w).h; }).join(' ');
+            var ws = ph.split(' ').map(function (w) { return stressPlain(w).h; }).join(' ') + (G.c > 1 ? '<span class="cnt">×' + G.c + '</span>' : '');
             var ipa = n.ipa ? '/' + esc_1(n.ipa) + '/ <span class="src">' + esc_1(ipaLbl_1(n.ipaSrc)) + '</span>' : '';
             return '<li class="gi' + (n.id === pulseId_1 ? ' on' : '') + '" data-n="' + n.id + '"><button class="pick" data-pick="' + n.id + '" aria-pressed="' + !!n.pick + '" aria-label="' + esc_1(T_1('pickOne')) + '" title="' + esc_1(T_1('pickOne')) + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><button class="gmain" data-go="' + n.id + '"><span class="gw">' + (n.hl ? '<span class="dot" style="background:' + HLC_1[n.hl] + '"></span>' : '') + ws + '</span>' + (n.pos ? '<span class="pos">' + esc_1(n.pos) + '</span>' : '') + (ipa ? '<div class="gipa">' + ipa + '</div>' : '') + (n.tr ? '<div class="gtr">' + esc_1(n.tr) + '</div>' : '') + (n.cm ? '<div class="gcm">' + esc_1(n.cm) + '</div>' : '') + '</button><button class="say" data-say="' + n.id + '" aria-label="' + esc_1(T_1('say')) + '" title="' + esc_1(T_1('say')) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></li>';
         }).join('');
@@ -757,11 +799,14 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     $_1('#glist').addEventListener('click', function (e) {
         var pk = e.target.closest('[data-pick]');
         if (pk) {
-            var n = cur_1.notes.find(function (x) { return x.id === pk.dataset.pick; });
-            if (n) {
-                n.pick = !n.pick;
+            var n_1 = cur_1.notes.find(function (x) { return x.id === pk.dataset.pick; });
+            if (n_1) {
+                n_1.pick = !n_1.pick;
+                var k_1 = phraseOf_1(n_1.s, n_1.e).toLowerCase();
+                cur_1.notes.forEach(function (z) { if (phraseOf_1(z.s, z.e).toLowerCase() === k_1)
+                    z.pick = n_1.pick; });
                 save();
-                pk.setAttribute('aria-pressed', n.pick);
+                pk.setAttribute('aria-pressed', n_1.pick);
                 updFoot();
             }
             return;
@@ -977,6 +1022,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         return n; cur_1.notes = cur_1.notes.filter(function (x) { return !(x.s <= menu_1.sel.e && x.e >= menu_1.sel.s); }); n = { id: uid_1(), s: menu_1.sel.s, e: menu_1.sel.e, hl: '', tr: '', trSrc: '', st: false, ipa: '', ipaSrc: '', pos: '', cm: '' }; cur_1.notes.push(n); menu_1.sel.id = n.id; return n; }
     var isEmpty_1 = function (n) { return !n.hl && !n.tr && !n.st && !n.cm; };
     function openMenu(s, e, x, y) {
+        if (menu_1.bulk)
+            closeMenu();
         menu_1.sel = { s: s, e: e, id: null };
         var n = noteOf();
         if (n)
@@ -998,7 +1045,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         if (sheet) {
             M_1.style.left = '';
             M_1.style.top = '';
-            var w = document.querySelector('.w[data-i="' + menu_1.sel.s + '"]');
+            var w = menu_1.sel && document.querySelector('.w[data-i="' + menu_1.sel.s + '"]');
             if (w) {
                 var wr = w.getBoundingClientRect(), top = innerHeight - M_1.offsetHeight - 16;
                 if (wr.bottom > top)
@@ -1015,7 +1062,17 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         M_1.style.left = Math.max(10, x) + 'px';
         M_1.style.top = y + 'px';
     }
-    function closeMenu() { if (!menu_1.sel)
+    function closeMenu() { if (menu_1.bulk) {
+        if (menu_1.bulk.busy)
+            menu_1.bulk.stop = true;
+        menu_1.bulk = null;
+        M_1.classList.remove('bulk');
+        M_1.classList.add('hide');
+        tidy();
+        save();
+        render();
+        return;
+    } if (!menu_1.sel)
         return; var n = noteOf(); if (n && isEmpty_1(n) && !menu_1.busy)
         cur_1.notes = cur_1.notes.filter(function (x) { return x !== n; }); menu_1.sel = null; M_1.classList.add('hide'); save(); render(); }
     function renderMenu() {
@@ -1070,11 +1127,276 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         if (c)
             c.addEventListener('input', function () { var n = ensureNote(); n.cm = c.value; save(); render(); });
     }
+    /* ---------- whole text / several paragraphs: mark up word by word ---------- */
+    var SMALL_1 = new Set("a an the and or but nor so yet if then than as of to in on at by for with from into onto over under up down out off about above below after before during through between among against per via is are was were be been being am do does did done have has had having will would shall should can could may might must i you he she it we they me him her us them my your his its our their mine yours hers ours theirs this that these those there here what which who whom whose when where why how all any each every some no not none both either neither such very too also just only even still quite rather much many more most less few lot lots one ones own same other another yes oh ok mr mrs ms dr".split(' '));
+    var isContent_1 = function (i) { var w = words_1[i].x.toLowerCase().replace(/[’]/g, "'"); return w.length > 1 && !/^\d+$/.test(w) && w.indexOf("'") < 0 && !SMALL_1.has(w); };
+    function single(i, make) { var n = cur_1.notes.find(function (z) { return z.s === i && z.e === i; }); if (n)
+        return n; if (cur_1.notes.some(function (z) { return z.s <= i && z.e >= i; }))
+        return null; if (!make)
+        return null; n = { id: uid_1(), s: i, e: i, hl: '', tr: '', trSrc: '', st: false, ipa: '', ipaSrc: '', pos: '', cm: '' }; cur_1.notes.push(n); return n; }
+    function tidy() { if (cur_1)
+        cur_1.notes = cur_1.notes.filter(function (n) { return !isEmpty_1(n); }); }
+    var bulkNotes_1 = function () { return menu_1.bulk.ws.map(function (i) { return single(i, false); }).filter(Boolean); };
+    function openBulk(s, e, x, y) {
+        if (menu_1.sel)
+            closeMenu();
+        if (menu_1.bulk)
+            closeMenu();
+        var ws = [];
+        for (var i = s; i <= e; i++)
+            if (isContent_1(i))
+                ws.push(i);
+        if (!ws.length)
+            return;
+        menu_1.bulk = { s: s, e: e, ws: ws, busy: null, stop: false, panel: null, arm: false };
+        menu_1.x = x;
+        menu_1.y = y;
+        M_1.classList.add('bulk');
+        M_1.classList.toggle('whole', s === 0 && e === words_1.length - 1);
+        M_1.classList.remove('hide');
+        renderBulk();
+        place();
+        loadCMU();
+    }
+    function renderBulk() {
+        var B = menu_1.bulk;
+        if (!B)
+            return;
+        var ns = bulkNotes_1(), on = function (k) { return ns.length === B.ws.length && ns.every(function (n) { return n[k]; }); };
+        $_1('#mPhrase').textContent = T_1(B.s === 0 && B.e === words_1.length - 1 ? 'bulkAll' : 'bulkSel', { n: B.ws.length });
+        $_1('#mWarn').textContent = '';
+        M_1.querySelectorAll('.act').forEach(function (b) { return b.setAttribute('aria-pressed', b.dataset.p === 'full' ? !!(wholeBusy_1 || (cur_1.trans && !cur_1.trans.hidden && cur_1.trans.paras)) : on(b.dataset.p)); });
+        var h = '';
+        if (B.busy)
+            h = '<p>' + esc_1(T_1('bulkTr', { i: B.busy.i, n: B.busy.n })) + '</p><button class="btn o" data-a="bstop">' + esc_1(T_1('stop')) + '</button>';
+        else {
+            if (B.panel === 'hl')
+                h += '<div class="sw">' + ['y', 'g', 'b', 'p'].map(function (c) { return '<button class="swb" data-hl="' + c + '" style="background:' + HLC_1[c] + '" aria-pressed="' + (ns.length === B.ws.length && ns.every(function (n) { return n.hl === c; })) + '" aria-label="' + c + '"></button>'; }).join('') + '<button class="swb swn" data-hl="" aria-label="' + esc_1(T_1('hlNone')) + '" title="' + esc_1(T_1('hlNone')) + '"></button></div>';
+            h += '<p class="src">' + esc_1(T_1('bulkNote')) + '</p>';
+            if (ns.length)
+                h += '<button class="lnk" data-a="bdel">' + esc_1(B.arm ? T_1('bulkDelSure', { n: ns.length }) : T_1('bulkDel')) + '</button>';
+        }
+        $_1('#mPanel').innerHTML = h;
+    }
+    function bulkClick(e) {
+        return __awaiter(this, void 0, void 0, function () {
+            var B, a, hl, c_1, del_1, t, p, ns, allOn_1, tr;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        B = menu_1.bulk;
+                        a = e.target.closest('[data-a]');
+                        if (a && a.dataset.a === 'bstop') {
+                            B.stop = true;
+                            return [2 /*return*/];
+                        }
+                        if (B.busy)
+                            return [2 /*return*/];
+                        hl = e.target.closest('[data-hl]');
+                        if (hl) {
+                            c_1 = hl.dataset.hl;
+                            B.ws.forEach(function (i) { var n = single(i, !!c_1); if (n)
+                                n.hl = c_1; });
+                            tidy();
+                            save();
+                            render();
+                            renderBulk();
+                            return [2 /*return*/];
+                        }
+                        if (a && a.dataset.a === 'bdel') {
+                            if (!B.arm) {
+                                B.arm = true;
+                                renderBulk();
+                                return [2 /*return*/];
+                            }
+                            del_1 = new Set(bulkNotes_1());
+                            cur_1.notes = cur_1.notes.filter(function (n) { return !del_1.has(n); });
+                            B.arm = false;
+                            save();
+                            render();
+                            renderBulk();
+                            return [2 /*return*/];
+                        }
+                        t = e.target.closest('.act');
+                        if (!t)
+                            return [2 /*return*/];
+                        B.arm = false;
+                        p = t.dataset.p;
+                        if (p === 'hl') {
+                            B.panel = 'hl';
+                            if (!bulkNotes_1().some(function (n) { return n.hl; }))
+                                B.ws.forEach(function (i) { var n = single(i, true); if (n)
+                                    n.hl = 'y'; });
+                            save();
+                            render();
+                            renderBulk();
+                            return [2 /*return*/];
+                        }
+                        if (!(p === 'st')) return [3 /*break*/, 2];
+                        return [4 /*yield*/, loadCMU()];
+                    case 1:
+                        _a.sent();
+                        ns = bulkNotes_1(), allOn_1 = ns.length === B.ws.length && ns.every(function (n) { return n.st; });
+                        B.ws.forEach(function (i) { var n = single(i, !allOn_1); if (!n)
+                            return; n.st = !allOn_1; if (n.st && !n.ipa) {
+                            var o = offlineIPA(words_1[i].x);
+                            if (o) {
+                                n.ipa = o.ipa;
+                                n.ipaSrc = o.src;
+                            }
+                        } });
+                        tidy();
+                        save();
+                        render();
+                        renderBulk();
+                        return [2 /*return*/];
+                    case 2:
+                        if (p === 'tr')
+                            bulkTranslate();
+                        if (!(p === 'full')) return [3 /*break*/, 7];
+                        tr = cur_1.trans;
+                        if (wholeBusy_1)
+                            return [2 /*return*/];
+                        if (!(tr && tr.paras && !tr.hidden)) return [3 /*break*/, 3];
+                        tr.hidden = true;
+                        save();
+                        renderWhole();
+                        return [3 /*break*/, 6];
+                    case 3:
+                        if (!(tr && tr.paras && tr.lang === target_1)) return [3 /*break*/, 4];
+                        tr.hidden = false;
+                        save();
+                        renderWhole();
+                        $_1('#wt').scrollIntoView({ behavior: RM_1() ? 'auto' : 'smooth', block: 'nearest' });
+                        return [3 /*break*/, 6];
+                    case 4: return [4 /*yield*/, translateWhole()];
+                    case 5:
+                        _a.sent();
+                        _a.label = 6;
+                    case 6:
+                        renderBulk();
+                        _a.label = 7;
+                    case 7: return [2 /*return*/];
+                }
+            });
+        });
+    }
+    function bulkTranslate() {
+        return __awaiter(this, void 0, void 0, function () {
+            var B, d, todo, lang, _loop_1, k, k, i, n, r;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        B = menu_1.bulk, d = cur_1;
+                        todo = B.ws.filter(function (i) { var n = single(i, false); return n ? !n.tr : !cur_1.notes.some(function (z) { return z.s <= i && z.e >= i; }); });
+                        B.busy = { i: 0, n: todo.length };
+                        B.stop = false;
+                        renderBulk();
+                        if (!sample_1) return [3 /*break*/, 4];
+                        lang = langName(target_1);
+                        _loop_1 = function (k) {
+                            var part, v_1, e_12;
+                            return __generator(this, function (_b) {
+                                switch (_b.label) {
+                                    case 0:
+                                        part = todo.slice(k, k + 25);
+                                        _b.label = 1;
+                                    case 1:
+                                        _b.trys.push([1, 3, , 4]);
+                                        return [4 /*yield*/, sample_1.json('You help English learners with vocabulary. For each item, translate the English word as it is used in its sentence into ' + lang + '. Reply with JSON only: an array of ' + part.length + ' objects in the same order, each {"translation": 1 to 4 words in ' + lang + ', "ipa": British English IPA of the word with stress marks, no slashes, "pos": part of speech in English, one word}.\n\n' + JSON.stringify(part.map(function (i) { return ({ word: words_1[i].x, sentence: contextOf(i) }); })), { modelTier: 'quick' })];
+                                    case 2:
+                                        v_1 = _b.sent();
+                                        if (Array.isArray(v_1))
+                                            part.forEach(function (i, j) { var x = v_1[j]; if (!x || !x.translation)
+                                                return; var n = single(i, true); if (!n)
+                                                return; n.tr = String(x.translation); n.trSrc = 'claude'; if (x.ipa && !n.ipa) {
+                                                n.ipa = String(x.ipa).replace(/\//g, '');
+                                                n.ipaSrc = 'uk';
+                                            } if (x.pos && !n.pos)
+                                                n.pos = String(x.pos).slice(0, 14); });
+                                        return [3 /*break*/, 4];
+                                    case 3:
+                                        e_12 = _b.sent();
+                                        return [3 /*break*/, 4];
+                                    case 4:
+                                        B.busy.i = Math.min(k + 25, todo.length);
+                                        if (cur_1 === d) {
+                                            render();
+                                            if (menu_1.bulk === B)
+                                                renderBulk();
+                                        }
+                                        return [2 /*return*/];
+                                }
+                            });
+                        };
+                        k = 0;
+                        _a.label = 1;
+                    case 1:
+                        if (!(k < todo.length && !B.stop)) return [3 /*break*/, 4];
+                        return [5 /*yield**/, _loop_1(k)];
+                    case 2:
+                        _a.sent();
+                        _a.label = 3;
+                    case 3:
+                        k += 25;
+                        return [3 /*break*/, 1];
+                    case 4:
+                        k = 0;
+                        _a.label = 5;
+                    case 5:
+                        if (!(k < todo.length && !B.stop)) return [3 /*break*/, 8];
+                        i = todo[k];
+                        n = single(i, true);
+                        if (!n || n.tr)
+                            return [3 /*break*/, 7];
+                        B.busy.i = k + 1;
+                        if (menu_1.bulk === B)
+                            renderBulk();
+                        return [4 /*yield*/, translate(n)];
+                    case 6:
+                        r = _a.sent();
+                        if (r) {
+                            n.tr = r.tr;
+                            n.trSrc = r.src;
+                            if (r.alts)
+                                n.alts = r.alts;
+                            trCache_1[target_1 + ':' + words_1[i].x.toLowerCase()] = r.tr;
+                        }
+                        if (k % 5 === 4 && cur_1 === d)
+                            render();
+                        _a.label = 7;
+                    case 7:
+                        k++;
+                        return [3 /*break*/, 5];
+                    case 8:
+                        ls_1.set('wl-trcache', trCache_1);
+                        tidy();
+                        save();
+                        B.busy = null;
+                        if (cur_1 === d)
+                            render();
+                        if (menu_1.bulk === B)
+                            renderBulk();
+                        return [2 /*return*/];
+                }
+            });
+        });
+    }
+    $_1('#allBtn').onclick = function (e) { if (menu_1.bulk) {
+        closeMenu();
+        return;
+    } var r = e.currentTarget.getBoundingClientRect(); openBulk(0, words_1.length - 1, r.left, r.bottom); };
     M_1.addEventListener('click', function (e) { return __awaiter(void 0, void 0, void 0, function () {
         var ac, n, sa, E, n, x, j_1, ix, stressedLetterBefore, a, hl, n, p, n, c, n, n;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
+                    if (!menu_1.bulk) return [3 /*break*/, 2];
+                    return [4 /*yield*/, bulkClick(e)];
+                case 1:
+                    _a.sent();
+                    return [2 /*return*/];
+                case 2:
                     ac = e.target.closest('[data-alt]');
                     if (ac) {
                         n = noteOf();
@@ -1100,10 +1422,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         }
                         if (sa.dataset.a === 'syledit') {
                             menu_1.syl = { mode: 'b', ws: phraseOf_1(menu_1.sel.s, menu_1.sel.e).split(' ').map(function (w) { var r = sylParts(w); if (r && r.parts && !r.one) {
-                                    var c_1 = [];
+                                    var c_2 = [];
                                     var a_2 = 0;
-                                    r.parts.slice(0, -1).forEach(function (x) { a_2 += x.length; c_1.push(a_2); });
-                                    return { w: w, c: c_1, p: r.pri };
+                                    r.parts.slice(0, -1).forEach(function (x) { a_2 += x.length; c_2.push(a_2); });
+                                    return { w: w, c: c_2, p: r.pri };
                                 } return { w: w, c: [], p: 0 }; }) };
                             renderMenu();
                             place();
@@ -1202,7 +1524,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                             c.focus();
                         return [2 /*return*/];
                     }
-                    if (!(p === 'st')) return [3 /*break*/, 4];
+                    if (!(p === 'st')) return [3 /*break*/, 6];
                     n = ensureNote();
                     if (n.st && menu_1.panel === 'st') {
                         n.st = false;
@@ -1215,22 +1537,22 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     n.st = true;
                     menu_1.panel = 'st';
                     return [4 /*yield*/, loadCMU()];
-                case 1:
+                case 3:
                     _a.sent();
                     save();
                     render();
                     renderMenu();
-                    if (!!n.ipa) return [3 /*break*/, 3];
+                    if (!!n.ipa) return [3 /*break*/, 5];
                     return [4 /*yield*/, fetchIPA(n)];
-                case 2:
+                case 4:
                     _a.sent();
                     save();
                     renderGloss();
                     if (menu_1.sel && menu_1.sel.id === n.id)
                         renderMenu();
-                    _a.label = 3;
-                case 3: return [2 /*return*/];
-                case 4:
+                    _a.label = 5;
+                case 5: return [2 /*return*/];
+                case 6:
                     if (p === 'tr') {
                         n = ensureNote();
                         menu_1.panel = 'tr';
@@ -1299,10 +1621,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     $_1('#mNext').onclick = function () { return extend(1); };
     $_1('#mShrinkL').onclick = function () { return extend(-1, true); };
     $_1('#mShrinkR').onclick = function () { return extend(1, true); };
-    onPtr(document, 'down', function (e) { if (menu_1.sel && !M_1.contains(e.target) && !TX_1.contains(e.target))
+    onPtr(document, 'down', function (e) { if ((menu_1.sel || menu_1.bulk) && !M_1.contains(e.target) && !TX_1.contains(e.target) && !e.target.closest('#allBtn'))
         closeMenu(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') {
-        if (menu_1.sel)
+        if (menu_1.sel || menu_1.bulk)
             closeMenu();
         else
             $_1('#lib').classList.add('hide');
@@ -1312,8 +1634,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var lp_1 = null, lastOpen_1 = 0;
     function selRange() { var sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount)
         return null; var r = sel.getRangeAt(0); var ws = __spreadArray([], __read(TX_1.querySelectorAll('.w')), false).filter(function (w) { return r.intersectsNode(w); }); if (!ws.length)
-        return null; var a = +ws[0].dataset.i, b = +ws[ws.length - 1].dataset.i; if (words_1[a].p !== words_1[b].p)
-        return null; return [a, b]; }
+        return null; var a = +ws[0].dataset.i, b = +ws[ws.length - 1].dataset.i; return [a, b, words_1[a].p !== words_1[b].p]; }
     function openAt(el, x, y) { if (Date.now() - lastOpen_1 < 700)
         return; lastOpen_1 = Date.now(); if (menu_1.sel)
         closeMenu(); var g = el.closest('.g'); if (g) {
@@ -1327,7 +1648,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         lastOpen_1 = 0;
         if (menu_1.sel)
             closeMenu();
-        openMenu(r[0], r[1], e.clientX, e.clientY);
+        if (r[2])
+            openBulk(r[0], r[1], e.clientX, e.clientY);
+        else
+            openMenu(r[0], r[1], e.clientX, e.clientY);
         lastOpen_1 = Date.now();
         getSelection().removeAllRanges();
         return;
@@ -1349,7 +1673,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     } }); });
     TX_1.addEventListener('click', function (e) { if (Date.now() - lastOpen_1 < 700)
         return; var g = e.target.closest('.g'); if (!g) {
-        if (menu_1.sel)
+        if (menu_1.sel || menu_1.bulk)
             closeMenu();
         return;
     } var s = getSelection(); if (s && !s.isCollapsed)
@@ -1363,6 +1687,212 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var editing_1 = false;
     function showPaste(edit) { editing_1 = !!edit; $_1('#workView').classList.add('hide'); $_1('#pasteView').classList.remove('hide'); $_1('#pCancel').classList.toggle('hide', !cur_1); $_1('#pTitle').value = edit && cur_1 ? cur_1.title : ''; $_1('#pText').value = edit && cur_1 ? cur_1.paras.join('\n\n') : ''; $_1('#pWarn').textContent = ''; if (!edit)
         $_1('#pText').focus(); }
+    function langName(t) { return (TARGETS_1.find(function (x) { return x[0] === t; }) || [t, t])[1]; }
+    /* ---------- translation of the whole text, in a box under it ---------- */
+    var wholeBusy_1 = null;
+    function renderWhole() {
+        if (!cur_1)
+            return;
+        var tr = cur_1.trans, show = !!(wholeBusy_1 || (tr && !tr.hidden));
+        $_1('#wt').classList.toggle('hide', !show);
+        if (!show)
+            return;
+        $_1('#wtTitle').textContent = T_1('wholeTitle', { lang: langName(tr && tr.lang && !wholeBusy_1 ? tr.lang : target_1) });
+        var body = $_1('#wtBody');
+        if (wholeBusy_1) {
+            $_1('#wtSrc').textContent = T_1('trPara', { i: wholeBusy_1.i, n: wholeBusy_1.n });
+            body.innerHTML = '';
+        }
+        else if (tr.paras) {
+            body.innerHTML = tr.paras.map(function (p) { return '<p>' + esc_1(p) + '</p>'; }).join('');
+            $_1('#wtSrc').textContent = (tr.lang !== target_1 ? T_1('wholeStale', { lang: langName(tr.lang) }) + ' ' : '') + T_1('src_' + tr.src);
+        }
+        else {
+            body.innerHTML = '';
+            $_1('#wtSrc').textContent = T_1('wholeOffline');
+        }
+        $_1('#wtAgain').disabled = !!wholeBusy_1;
+        $_1('#wtCopy').classList.toggle('hide', !(tr && tr.paras) || !!wholeBusy_1);
+    }
+    function chunks(p, max) { var ss = p.match(/[^.!?]+[.!?]*["”’)]?\s*/g) || [p]; var out = []; var c = ''; ss.forEach(function (x) { if ((c + x).length > max && c) {
+        out.push(c);
+        c = '';
+    } c += x; }); if (c)
+        out.push(c); return out; }
+    function trPara(p) {
+        return __awaiter(this, void 0, void 0, function () {
+            var o, _a, _b, c, j, t, e_13_1, e_14, o, _c, _d, c, j, t, e_15_1, e_16;
+            var e_13, _e, e_15, _f;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        _g.trys.push([0, 9, , 10]);
+                        o = '';
+                        _g.label = 1;
+                    case 1:
+                        _g.trys.push([1, 6, 7, 8]);
+                        _a = __values(chunks(p, 4500)), _b = _a.next();
+                        _g.label = 2;
+                    case 2:
+                        if (!!_b.done) return [3 /*break*/, 5];
+                        c = _b.value;
+                        return [4 /*yield*/, tfetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + target_1 + '&dt=t&dj=1&q=' + encodeURIComponent(c), 12000)];
+                    case 3:
+                        j = _g.sent();
+                        t = (j.sentences || []).map(function (x) { return x.trans || ''; }).join('');
+                        if (!t)
+                            throw 0;
+                        o += t;
+                        _g.label = 4;
+                    case 4:
+                        _b = _a.next();
+                        return [3 /*break*/, 2];
+                    case 5: return [3 /*break*/, 8];
+                    case 6:
+                        e_13_1 = _g.sent();
+                        e_13 = { error: e_13_1 };
+                        return [3 /*break*/, 8];
+                    case 7:
+                        try {
+                            if (_b && !_b.done && (_e = _a.return)) _e.call(_a);
+                        }
+                        finally { if (e_13) throw e_13.error; }
+                        return [7 /*endfinally*/];
+                    case 8: return [2 /*return*/, { t: o.trim(), src: 'google' }];
+                    case 9:
+                        e_14 = _g.sent();
+                        return [3 /*break*/, 10];
+                    case 10:
+                        _g.trys.push([10, 19, , 20]);
+                        o = '';
+                        _g.label = 11;
+                    case 11:
+                        _g.trys.push([11, 16, 17, 18]);
+                        _c = __values(chunks(p, 450)), _d = _c.next();
+                        _g.label = 12;
+                    case 12:
+                        if (!!_d.done) return [3 /*break*/, 15];
+                        c = _d.value;
+                        return [4 /*yield*/, tfetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(c) + '&langpair=en|' + target_1, 10000)];
+                    case 13:
+                        j = _g.sent();
+                        t = j && j.responseData && j.responseData.translatedText;
+                        if (!t || j.responseStatus != 200)
+                            throw 0;
+                        o += t + ' ';
+                        _g.label = 14;
+                    case 14:
+                        _d = _c.next();
+                        return [3 /*break*/, 12];
+                    case 15: return [3 /*break*/, 18];
+                    case 16:
+                        e_15_1 = _g.sent();
+                        e_15 = { error: e_15_1 };
+                        return [3 /*break*/, 18];
+                    case 17:
+                        try {
+                            if (_d && !_d.done && (_f = _c.return)) _f.call(_c);
+                        }
+                        finally { if (e_15) throw e_15.error; }
+                        return [7 /*endfinally*/];
+                    case 18: return [2 /*return*/, { t: o.trim(), src: 'online' }];
+                    case 19:
+                        e_16 = _g.sent();
+                        return [3 /*break*/, 20];
+                    case 20: return [2 /*return*/, null];
+                }
+            });
+        });
+    }
+    function translateWhole() {
+        return __awaiter(this, void 0, void 0, function () {
+            var d, ps, n, out, src, lang, v, e_17, i, r;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (wholeBusy_1 || !cur_1)
+                            return [2 /*return*/];
+                        d = cur_1, ps = d.paras.slice(), n = ps.length;
+                        wholeBusy_1 = { i: 1, n: n };
+                        renderWhole();
+                        out = null, src = '';
+                        if (!sample_1) return [3 /*break*/, 4];
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, 3, , 4]);
+                        lang = langName(target_1);
+                        return [4 /*yield*/, sample_1.json('Translate these English paragraphs into ' + lang + ' for a language learner: natural ' + lang + ', same meaning and tone, one translation per paragraph, same order. Reply with JSON only: an array of ' + n + ' strings.\n\n' + JSON.stringify(ps), { modelTier: 'default' })];
+                    case 2:
+                        v = _a.sent();
+                        if (Array.isArray(v) && v.length === n) {
+                            out = v.map(String);
+                            src = 'claude';
+                        }
+                        return [3 /*break*/, 4];
+                    case 3:
+                        e_17 = _a.sent();
+                        return [3 /*break*/, 4];
+                    case 4:
+                        if (!!out) return [3 /*break*/, 8];
+                        out = [];
+                        i = 0;
+                        _a.label = 5;
+                    case 5:
+                        if (!(i < n)) return [3 /*break*/, 8];
+                        wholeBusy_1 = { i: i + 1, n: n };
+                        if (cur_1 === d)
+                            renderWhole();
+                        return [4 /*yield*/, trPara(ps[i])];
+                    case 6:
+                        r = _a.sent();
+                        if (!r) {
+                            out = null;
+                            return [3 /*break*/, 8];
+                        }
+                        out.push(r.t);
+                        src = r.src;
+                        _a.label = 7;
+                    case 7:
+                        i++;
+                        return [3 /*break*/, 5];
+                    case 8:
+                        wholeBusy_1 = null;
+                        if (menu_1.bulk)
+                            renderBulk();
+                        d.trans = out ? { lang: target_1, src: src, paras: out } : { lang: target_1, fail: true };
+                        save();
+                        if (cur_1 === d) {
+                            renderWhole();
+                            $_1('#wt').scrollIntoView({ behavior: RM_1() ? 'auto' : 'smooth', block: 'nearest' });
+                        }
+                        return [2 /*return*/];
+                }
+            });
+        });
+    }
+    $_1('#wtAgain').onclick = function () { return translateWhole(); };
+    $_1('#wtHide').onclick = function () { if (cur_1 && cur_1.trans) {
+        cur_1.trans.hidden = true;
+        save();
+        renderWhole();
+        if (menu_1.bulk)
+            renderBulk();
+    } };
+    $_1('#wtCopy').onclick = function () { return __awaiter(void 0, void 0, void 0, function () { var e_18; return __generator(this, function (_a) {
+        switch (_a.label) {
+            case 0:
+                _a.trys.push([0, 2, , 3]);
+                return [4 /*yield*/, navigator.clipboard.writeText(cur_1.trans.paras.join('\n\n'))];
+            case 1:
+                _a.sent();
+                toast(T_1('copiedTr'));
+                return [3 /*break*/, 3];
+            case 2:
+                e_18 = _a.sent();
+                return [3 /*break*/, 3];
+            case 3: return [2 /*return*/];
+        }
+    }); }); };
     function showWork() { $_1('#pasteView').classList.add('hide'); $_1('#workView').classList.remove('hide'); $_1('#rTitle').value = cur_1.title || ''; tokenize(); render(); ls_1.set('wl-active', cur_1.id); loadCMU().then(function () { return render(); }); }
     $_1('#pText').addEventListener('input', function () { if (editing_1 && cur_1 && cur_1.notes.length) {
         $_1('#pWarn').textContent = cleanText($_1('#pText').value).join('\n') !== cur_1.paras.join('\n') ? T_1('editWarn', { n: cur_1.notes.length }) : '';
@@ -1380,6 +1910,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             if (!same) {
                 cur_1.paras = ps;
                 cur_1.notes = [];
+                cur_1.trans = null;
             }
         }
         else {
@@ -1393,6 +1924,36 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     $_1('#pCancel').onclick = function () { if (cur_1)
         showWork(); };
     $_1('#editBtn').onclick = function () { return showPaste(true); };
+    var resetT_1 = 0;
+    $_1('#resetBtn').onclick = function () {
+        var b = $_1('#resetBtn');
+        if (!b.classList.contains('armed')) {
+            if (!cur_1.notes.length && !cur_1.trans)
+                return;
+            b.classList.add('armed');
+            b.textContent = T_1('resetSure');
+            clearTimeout(resetT_1);
+            resetT_1 = setTimeout(function () { b.classList.remove('armed'); b.textContent = T_1('resetAnn'); }, 4000);
+            return;
+        }
+        clearTimeout(resetT_1);
+        b.classList.remove('armed');
+        b.textContent = T_1('resetAnn');
+        if (menu_1.sel || menu_1.bulk)
+            closeMenu();
+        cur_1.notes = [];
+        cur_1.trans = null;
+        pulseId_1 = null;
+        save();
+        render();
+        toast(T_1('resetDone'));
+    };
+    {
+        var h_1 = $_1('#howto');
+        if (ls_1.get('wl-howto', true) === false)
+            h_1.open = false;
+        h_1.addEventListener('toggle', function () { return ls_1.set('wl-howto', h_1.open); });
+    }
     $_1('#rTitle').addEventListener('input', function (e) { cur_1.title = e.target.value; save(); });
     function setFs(v) { fs_1 = Math.max(.85, Math.min(1.6, v)); document.documentElement.style.setProperty('--fs', fs_1); ls_1.set('wl-fs', fs_1); }
     $_1('#fsUp').onclick = function () { return setFs(fs_1 + .1); };
@@ -1439,12 +2000,12 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }
     });
     $_1('#newBtn').onclick = function () { $_1('#lib').classList.add('hide'); showPaste(false); };
-    $_1('#target').onchange = function (e) { target_1 = e.target.value; ls_1.set('wl-target', target_1); };
+    $_1('#target').onchange = function (e) { target_1 = e.target.value; ls_1.set('wl-target', target_1); renderWhole(); };
     var downloads_1 = null;
     if (window.claude && claude.use)
         claude.use('downloads').then(function (d) { downloads_1 = d; }).catch(function () { });
     $_1('#expBtn').onclick = function () { return __awaiter(void 0, void 0, void 0, function () {
-        var data, name, e_12, a, e_13;
+        var data, name, e_19, a, e_20;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
@@ -1467,7 +2028,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     toast(T_1('exported'));
                     return [2 /*return*/];
                 case 3:
-                    e_12 = _a.sent();
+                    e_19 = _a.sent();
                     return [3 /*break*/, 4];
                 case 4:
                     if (!window.claude) {
@@ -1490,7 +2051,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     toast(T_1('copied'));
                     return [3 /*break*/, 8];
                 case 7:
-                    e_13 = _a.sent();
+                    e_20 = _a.sent();
                     return [3 /*break*/, 8];
                 case 8: return [2 /*return*/];
             }
@@ -1501,8 +2062,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var j = JSON.parse(r.result);
         var k = 0;
         if (j.syl) {
-            for (var k_1 in j.syl)
-                SYL_1[k_1] = j.syl[k_1];
+            for (var k_2 in j.syl)
+                SYL_1[k_2] = j.syl[k_2];
             ls_1.set('wl-syl', SYL_1);
         }
         for (var id in j.docs) {
@@ -1521,7 +2082,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     } e.target.value = ''; }; r.readAsText(f); };
     function toast(m) { var t = $_1('#toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(function () { return t.classList.add('hide'); }, 2600); }
     /* ---------- flashcards: picking ---------- */
-    var picked_1 = function () { return cur_1 ? cur_1.notes.filter(function (n) { return n.pick; }).sort(function (a, b) { return a.s - b.s; }) : []; };
+    var picked_1 = function () { if (!cur_1)
+        return []; var seen = new Set(); return cur_1.notes.filter(function (n) { return n.pick; }).sort(function (a, b) { return a.s - b.s; }).filter(function (n) { var k = phraseOf_1(n.s, n.e).toLowerCase(); if (seen.has(k))
+        return false; seen.add(k); return true; }); };
     function updFoot() { if (!cur_1)
         return; var k = picked_1().length; $_1('#mkCards').textContent = T_1('mkCards', { n: k }); $_1('#mkCards').disabled = !k; var all = cur_1.notes.length && cur_1.notes.every(function (n) { return n.pick; }); $_1('#pickAll').textContent = T_1(all ? 'pickNone' : 'pickAll'); $_1('#pickAll').disabled = !cur_1.notes.length; }
     $_1('#pickAll').onclick = function () { var all = cur_1.notes.every(function (n) { return n.pick; }); cur_1.notes.forEach(function (n) { return n.pick = !all; }); save(); renderGloss(); };
@@ -1715,7 +2278,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         return res(); var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
     function openDeck() {
         return __awaiter(this, void 0, void 0, function () {
-            var ns, from, e_14;
+            var ns, from, e_21;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
@@ -1759,7 +2322,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         initThree();
                         return [3 /*break*/, 7];
                     case 6:
-                        e_14 = _a.sent();
+                        e_21 = _a.sent();
                         D_1.three = null;
                         return [3 /*break*/, 7];
                     case 7:
@@ -1978,15 +2541,15 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         D_1.queue.push(D_1.queue.shift());
         if (D_1.three) {
             var X = D_1.three, THREE_1 = X.THREE;
-            var n_1 = D_1.queue.length;
+            var n_2 = D_1.queue.length;
             var m_1 = X.meshes[i];
-            var p_1 = slotPos(n_1 - 1, n_1);
+            var p_1 = slotPos(n_2 - 1, n_2);
             var side = new THREE_1.Vector3(-2.4, .4, .2);
             layStack(350, true);
             anim(i, side, tableQ(i + 3), 1, 380, .3);
             m_1.userData.after = function () { m_1.position.y = -.02; anim(i, p_1, tableQ(i + 1), 1, 420, 0); };
             D_1.queue.forEach(function (ci, k) { if (ci !== i)
-                anim(ci, new THREE_1.Vector3(0, .008 + (n_1 - 1 - k) * .016, .15), tableQ(ci + 1), 1, 350, 0); });
+                anim(ci, new THREE_1.Vector3(0, .008 + (n_2 - 1 - k) * .016, .15), tableQ(ci + 1), 1, 350, 0); });
         }
         prog();
         setTimeout(nextCard, RM_1() ? 0 : 820);
@@ -2085,7 +2648,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     /* ---------- downloads: PDF fold cards + CSV ---------- */
     function saveFile(name, mime, data) {
         return __awaiter(this, void 0, void 0, function () {
-            var blob, b64, e_15, a;
+            var blob, b64, e_22, a;
             return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
@@ -2111,7 +2674,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         toast(T_1('exported'));
                         return [2 /*return*/, true];
                     case 5:
-                        e_15 = _a.sent();
+                        e_22 = _a.sent();
                         return [2 /*return*/, false];
                     case 6:
                         if (!window.claude) {
@@ -2151,7 +2714,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         });
     }); };
     var fontsB64_1 = null;
-    $_1('#dPdf').onclick = function () { return __awaiter(void 0, void 0, void 0, function () { var b, e_16; return __generator(this, function (_a) {
+    $_1('#dPdf').onclick = function () { return __awaiter(void 0, void 0, void 0, function () { var b, e_23; return __generator(this, function (_a) {
         switch (_a.label) {
             case 0:
                 b = $_1('#dPdf');
@@ -2173,7 +2736,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 _a.sent();
                 return [3 /*break*/, 8];
             case 7:
-                e_16 = _a.sent();
+                e_23 = _a.sent();
                 toast(T_1('dlFail'));
                 return [3 /*break*/, 8];
             case 8:
