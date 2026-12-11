@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="legacy.js"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Emerald"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#49B190"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past simple or present perfect? · Emerald Language Learning</title>
+<meta name="claude:search" content="Interactive English grammar explainer comparing the past simple and the present perfect on two timeline lanes ending at NOW. Learners open chapter cards, switch between positive, negative and question forms, and drag NOW to see closed boxes stay behind while open windows follow. Includes an already/yet/just/never/ever table and an exercises tab with gap-fills, timeline placement, sentence transformations and time-clue sorting, in English with a French interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --emerald:#49B190; --emerald-link:#53AC90; --emerald-dark:#457865; --emerald-soft:#72B1A0;
+  --text-strong:#323232; --text:#777777; --bg:#FFFFFF; --bg-soft:#F9F9F9;
+  --line:#DADADA; --line-strong:#BBBBBB; --hover:#3f9c7e;
+  --surface:#FFFFFF; --halo:#FFFFFF; --hover-soft:#eef7f3; --ref:#b7b7b7; --muted-dot:#9a9a9a; --map-ocean:#eef6f3; --map-land:#e2e2e2;
+  --font-head:'Montserrat',sans-serif; --font-body:'Open Sans',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.9}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+
+/* header */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 5%;border-bottom:1px solid var(--line);background:var(--surface);position:-webkit-sticky;position:sticky;top:0;z-index:10}
+header.top img{height:60px;width:auto;display:block}
+.lang{display:flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden}
+.lang button{border:0;background:var(--surface);color:var(--emerald-dark);font-weight:600;font-size:.85rem;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--emerald);color:#fff}
+.lang button+button{border-left:1px solid var(--emerald)}
+@media (max-width:600px){header.top img{height:44px}}
+
+main{width:90%;max-width:1080px;margin:0 auto;padding-bottom:60px}
+h1.section{font-family:var(--font-head);font-weight:300;text-transform:uppercase;color:var(--emerald-dark);text-align:center;font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin:56px 0 8px;letter-spacing:.02em}
+p.lede{text-align:center;max-width:720px;margin:0 auto 36px}
+h2.sub{font-family:var(--font-head);font-weight:400;text-transform:uppercase;color:var(--emerald-dark);text-align:center;font-size:clamp(1.3rem,3vw,1.9rem);margin:56px 0 20px;letter-spacing:.03em}
+
+/* figure card (anima-style frame) */
+.card{position:relative;background:var(--bg-soft);border:1px solid var(--line);border-radius:4px;padding:48px 20px 52px}
+.card .fig{position:absolute;top:12px;left:16px;font-family:var(--font-head);font-weight:700;font-size:.8rem;color:var(--emerald-dark);letter-spacing:.08em;text-transform:uppercase}
+.card .ttl{position:absolute;top:12px;right:16px;font-family:var(--font-head);font-weight:400;font-size:.8rem;color:var(--text-strong);letter-spacing:.06em;text-transform:uppercase;text-align:right;max-width:60%}
+.card .hint{position:absolute;bottom:12px;left:16px;font-size:.75rem;max-width:48%;line-height:1.4}
+.card .readout{position:absolute;bottom:12px;right:16px;font-size:.8rem;color:var(--text-strong);font-weight:600;text-align:right;max-width:50%;line-height:1.4;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.card{padding-top:12px}.card .fig,.card .ttl{position:static;display:block;max-width:none;text-align:left;margin-bottom:6px}.card .hint{display:none}.card .readout{max-width:90%}}
+
+.controls{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin:4px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--emerald);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--surface);color:var(--emerald-dark);font-size:.8rem;font-weight:600;padding:5px 11px;cursor:pointer;line-height:1.5}
+.seg button+button{border-left:1px solid var(--emerald)}
+.seg button[aria-pressed="true"]{background:var(--emerald);color:#fff}
+.ctl-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-right:8px;color:var(--text)}
+.btn{background:var(--emerald);color:#fff;border:0;border-radius:4px;padding:6px 14px;font-weight:600;font-size:.85rem;cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.outline{background:var(--surface);color:var(--emerald-dark);border:1px solid var(--emerald)}
+.btn.outline:hover{background:var(--hover-soft)}
+
+.timeline{display:flex;align-items:center;gap:14px;max-width:720px;margin:6px auto 0}
+.timeline .yr{font-family:var(--font-head);font-weight:700;color:var(--emerald-dark);font-size:1.6rem;min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--emerald);height:28px}
+.ticks{display:flex;justify-content:space-between;max-width:720px;margin:-4px auto 0;padding-left:124px;padding-right:2px;font-size:.7rem}
+@media (max-width:600px){.timeline .yr{min-width:80px;font-size:1.25rem}.ticks{padding-left:94px}}
+
+svg#chart{display:block;width:100%;max-width:760px;height:auto;margin:6px auto 0;overflow:visible}
+.ax{fill:none;stroke:var(--line-strong);stroke-width:1.2}
+.grid{stroke:var(--line);stroke-width:1;stroke-dasharray:0}
+.axlab{font-family:var(--font-body);font-size:calc(12px * var(--k,1));fill:var(--text)}
+.ref{font-family:var(--font-body);font-size:calc(13px * var(--k,1));fill:var(--ref)}
+.path{fill:none;stroke-width:1.4;stroke-linecap:round;opacity:.35}
+.glide{fill:none;stroke-width:2.6;stroke-linecap:round}
+.dot{stroke:var(--halo);stroke-width:2;cursor:pointer}
+.wlab{font-family:var(--font-head);font-weight:700;font-size:calc(13px * var(--k,1));pointer-events:none}
+.ipa{font-family:var(--font-body);font-size:calc(12px * var(--k,1));fill:var(--text-strong);pointer-events:none}
+.order{font-family:var(--font-head);font-weight:700;font-size:calc(11px * var(--k,1));fill:#fff;pointer-events:none}
+g.v.dim{opacity:.18}
+g.v.off{opacity:.12}
+
+.info{min-height:3.4em;max-width:760px;margin:6px auto 0;text-align:center;font-size:.9rem;line-height:1.6;color:var(--text-strong)}
+.modelnote{max-width:760px;margin:4px auto 0;text-align:center;font-size:.8rem;line-height:1.6}
+
+/* word cards */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:22px}
+.w{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px 10px 10px;text-align:center;cursor:pointer;line-height:1.5;transition:border-color .2s}
+.w:hover,.w.sel{border-color:var(--emerald)}
+.w .wd{font-family:var(--font-head);font-weight:700;font-size:1.15rem;color:var(--text-strong)}
+.w .now{font-size:1.05rem;color:var(--emerald-dark);font-weight:600;margin-top:2px}
+.w .was{font-size:.72rem;margin-top:4px}
+.w .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.w.off{opacity:.45}
+
+/* established vs debated */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.feat{position:relative;background:var(--bg-soft);border-radius:4px;padding:64px 22px 22px;margin-top:46px;text-align:center}
+.feat .circ{position:absolute;top:-44px;left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;background:var(--emerald);display:flex;align-items:center;justify-content:center}
+.feat h3{font-family:var(--font-head);font-weight:700;color:var(--text-strong);margin:0 0 10px;font-size:1.05rem}
+.feat ul{text-align:left;margin:0;padding-left:18px}
+.feat li{margin:6px 0;line-height:1.7}
+
+.src{font-size:.85rem;line-height:1.7}
+.src ol{padding-left:20px}
+.src li{margin:6px 0}
+.src a{color:var(--emerald-link)}
+.note{border-left:3px solid var(--emerald);padding:6px 14px;background:var(--bg-soft);font-size:.85rem;line-height:1.7;margin-top:18px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:.75rem;padding:18px;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Dark theme: follows the system setting (same palette as the Emerald app pages) */
+@media screen and (prefers-color-scheme: dark){
+  :root{color-scheme:dark;--emerald-dark:#7fcbb0;--emerald-link:#6cc8a6;--emerald-soft:#7fcbb0;--text-strong:#edf2f0;--text:#b6c2bd;--bg:#121816;--bg-soft:#1a2320;--line:#2f3b37;--line-strong:#4b5a55;
+    --surface:#161e1b;--halo:#1a2320;--hover-soft:#1d3a31;--ref:#5d6b66;--muted-dot:#7d8a85;--map-ocean:#17211e;--map-land:#2e3935}
+  header.top img{background:#fff;border-radius:6px;padding:4px 8px;box-sizing:content-box}
+  .btn:hover{background:#5cc4a3}
+}
+
+/* Fig 10 */
+:root{--ps:#8a6d3b;--pp:#2f6b57;--ps-tint:#f6ecdc;--pp-tint:#dff1ea;--ok-bg:#dff1ea;--ok:#1f5e4b;--bad-bg:#f8e6d4;--bad:#7a4a12}
+@media screen and (prefers-color-scheme: dark){:root{--ps:#c29a5c;--pp:#5fb79a;--ps-tint:#2a2418;--pp-tint:#163028;--ok-bg:#163028;--ok:#8fd6bd;--bad-bg:#2f2216;--bad:#e8b47a}}
+.tabs{display:flex;justify-content:center;gap:34px;border-bottom:1px solid var(--line);margin:0 0 26px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:12px 2px 10px;min-height:44px;font:600 1rem var(--font-body);color:var(--text);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--emerald-link);border-bottom-color:var(--emerald)}
+.duo{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.duo{grid-template-columns:1fr}.duo .figcol{order:-1}}
+svg#lanes{display:block;width:100%;height:auto;overflow:visible}
+.duo>*{min-width:0}
+.lanewrap{max-width:100%;overflow-x:auto;padding:0 4px 6px}
+.swipe{display:none;font-size:.78rem;text-align:center}
+@media (max-width:600px){svg#lanes{min-width:640px}.swipe{display:block}}
+.lane-t{font-family:var(--font-head);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rowlab{font-family:var(--font-body);fill:var(--text)}
+.base{stroke:var(--line-strong);stroke-width:1.5}
+.it{cursor:pointer;transition:opacity .35s}
+.it.dim{opacity:.38}
+.box{stroke-width:2}
+.win{stroke-width:2;stroke-dasharray:6 4}
+.wlab2{font-family:var(--font-body);font-weight:600}
+.dt{stroke-width:2.5;transition:fill .3s}
+.dt.hollow{fill:var(--surface)!important;stroke-dasharray:3 2}
+.qm{font-family:var(--font-head);font-weight:700;pointer-events:none}
+.nowl{stroke:var(--text-strong);stroke-width:3}
+.nowt{font-family:var(--font-head);font-weight:700;letter-spacing:.08em;fill:var(--text-strong)}
+.pastt{font-family:var(--font-body);font-weight:600;letter-spacing:.08em;fill:var(--text)}
+.formrow{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:center;margin:6px 0 4px}
+.seg.big button{min-width:52px;font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+details.ch{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:0 0 8px;transition:border-color .3s}
+details.ch[open]{border-color:var(--emerald)}
+details.ch summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:44px;box-sizing:border-box;display:flex;gap:10px;align-items:center;font-size:.92rem}
+details.ch summary::-webkit-details-marker{display:none}
+details.ch summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--line-strong);border-bottom:2px solid var(--line-strong);transform:rotate(45deg);transition:transform .25s;flex:none}
+details.ch[open] summary::after{transform:rotate(-135deg)}
+.ch .num{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font:700 .8rem/26px var(--font-head);text-align:center}
+.ch .nm{font-weight:600;color:var(--text-strong)}
+.ch .body{padding:0 16px 14px;font-size:.92rem;line-height:1.75}
+.ch .sent{font-family:var(--font-head);font-size:1.1rem;color:var(--text-strong);margin:2px 0 8px;line-height:1.5}
+.ch .tip{font-size:.82rem;color:var(--emerald-dark);margin-top:6px}
+mark.clue{padding:0 2px;border-radius:3px;font-weight:700;background:var(--pp-tint);color:var(--pp)}
+mark.clue.ps{background:var(--ps-tint);color:var(--ps)}
+.info{min-height:3.2em}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface);font-size:.95rem;min-width:560px}
+.t th,.t td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-strong)}
+.t thead th{background:var(--bg-soft);color:var(--emerald-dark);font-weight:600}
+.t tbody th{color:var(--pp)}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.warn{max-width:760px;margin:14px auto 0;text-align:center;font-size:.92rem;line-height:1.8}
+.warn b{color:var(--ps)}
+/* exercises */
+.ex{max-width:640px;margin:0 auto}
+.ex .top{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:10px}
+.ex .kind{font-weight:600;color:var(--emerald-dark)}
+.pdots{display:flex;gap:5px;margin-bottom:18px}
+.pdots span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.pdots span.ok{background:var(--emerald)}.pdots span.no{background:var(--ps)}.pdots span.cur{background:var(--emerald-dark)}
+.ex .q{font-family:var(--font-head);font-size:1.35rem;color:var(--text-strong);text-align:center;line-height:1.5;margin:6px 0 8px}
+.ex .ins{text-align:center;font-size:.92rem;margin:0 0 16px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.opt{min-height:48px;min-width:150px;padding:8px 18px;border-radius:4px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--text-strong);font:600 1rem var(--font-body);cursor:pointer}
+.opt.closed{border-color:var(--ps);color:var(--ps)}.opt.open{border-color:var(--pp);color:var(--pp);border-style:dashed}
+.opt[aria-pressed="true"]{background:var(--emerald-dark);border-color:var(--emerald-dark);color:#fff;border-style:solid}
+.ex input[type=text]{width:100%;box-sizing:border-box;min-height:50px;border:1.5px solid var(--line-strong);border-radius:4px;padding:0 14px;font:400 1.05rem var(--font-body);background:var(--surface);color:var(--text-strong)}
+.ex label.lb{display:block;font-weight:600;color:var(--text-strong);margin-bottom:6px}
+.fb{margin:16px 0 0;padding:12px 16px;border-radius:4px;line-height:1.75;font-size:.95rem;color:var(--text-strong)}
+.fb.ok{background:var(--ok-bg)}.fb.ok b{color:var(--ok)}
+.fb.no{background:var(--bad-bg)}.fb.no b{color:var(--bad)}
+.exbtns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.exbtns .btn{min-height:46px;min-width:150px}
+.done{text-align:center;font-size:1.05rem;line-height:1.8}
+.done .big{font:300 3rem var(--font-head);color:var(--emerald-dark)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<script>/* Theme helper: ELL.c(colour) returns a lighter version of the darker data colours when the system is in dark mode. */
+var ELL = (function () {
+    var m = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)"), dark = !!(m && m.matches), L = { "#457865": "#7fcbb0", "#2f6b57": "#5fb79a", "#8a6d3b": "#c29a5c" };
+    if (m) {
+        var r = function () { location.reload(); };
+        if (m.addEventListener)
+            m.addEventListener("change", r);
+        else if (m.addListener)
+            m.addListener(r);
+    }
+    return { dark: dark, c: function (x) { return dark && L[x.toLowerCase()] || x; } };
+})();
+</script>
+<header class="top">
+  <a href="index.html" title="Home" aria-label="Emerald Language Learning – Home"><img alt="Emerald Language Learning" width="306" height="90" src="data:image/png;base64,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"></a>
+  <div class="lang" role="group" aria-label="Language / Langue">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+  </div>
+</header>
+
+<main>
+  <h1 class="section" data-i18n="h1"></h1>
+  <p class="lede" data-i18n-html="lede"></p>
+
+  <div class="tabs" role="tablist" data-i18n-aria="tabsAria">
+    <button type="button" role="tab" id="tab-x" aria-selected="true" aria-controls="pane-x" data-i18n="tabX"></button>
+    <button type="button" role="tab" id="tab-e" aria-selected="false" aria-controls="pane-e" data-i18n="tabE"></button>
+  </div>
+
+  <div id="pane-x" role="tabpanel" aria-labelledby="tab-x">
+  <section class="card" aria-labelledby="figttl">
+    <div class="fig" data-i18n="fig"></div>
+    <div class="ttl" id="figttl" data-i18n="figTitle"></div>
+
+    <div class="duo">
+      <div class="chcol" id="chapters"></div>
+      <div class="figcol">
+        <div class="formrow">
+          <span class="ctl-label" data-i18n="form"></span>
+          <span class="seg big" id="formSeg" role="group" data-i18n-aria="formAria">
+            <button type="button" data-v="pos" aria-pressed="true" data-i18n-aria="posAria">+</button>
+            <button type="button" data-v="neg" aria-pressed="false" data-i18n-aria="negAria">−</button>
+            <button type="button" data-v="q" aria-pressed="false" data-i18n-aria="qAria">?</button>
+          </span>
+        </div>
+        <div class="lanewrap"><svg id="lanes" viewBox="0 0 900 350" role="img" data-i18n-aria="chartAria"></svg></div>
+        <div class="swipe" data-i18n="swipe"></div>
+        <div class="timeline">
+          <div class="yr" id="nowlab" data-i18n="nowlab"></div>
+          <input type="range" id="slider" min="74" max="96" step="0.1" value="88" data-i18n-aria="sliderAria">
+          <button type="button" class="btn outline" id="play" data-i18n-aria="playAria">▶</button>
+        </div>
+        <div class="info" id="info" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="hint" data-i18n="hint"></div>
+    <div class="readout" id="readout"></div>
+  </section>
+
+  <h2 class="sub" data-i18n="tblTitle"></h2>
+  <div class="tw">
+  <table class="t">
+    <thead><tr><th scope="col" style="width:16%" data-i18n="cWord"></th><th scope="col" style="width:28%" data-i18n="cPos"></th><th scope="col" style="width:28%" data-i18n="cNeg"></th><th scope="col" style="width:28%" data-i18n="cQ"></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">already / yet</th><td>I’ve <b>already</b> sent it.</td><td>I haven’t sent it <b>yet</b>.</td><td>Have you sent it <b>yet</b>?</td></tr>
+      <tr><th scope="row">just</th><td>She’s <b>just</b> left.</td><td>She hasn’t left <b>yet</b>.</td><td>Has she <b>just</b> left?</td></tr>
+      <tr><th scope="row">never / ever</th><td>I’ve <b>never</b> been to Kourou.</td><td>I haven’t <b>ever</b> been to Kourou.</td><td>Have you <b>ever</b> been to Kourou?</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="warn" data-i18n-html="warn"></p>
+
+  <h2 class="sub" data-i18n="howSure"></h2>
+  <div class="two">
+    <div class="feat">
+      <div class="circ" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 data-i18n="estTitle"></h3>
+      <ul id="estList"></ul>
+    </div>
+    <div class="feat">
+      <div class="circ" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></div>
+      <h3 data-i18n="debTitle"></h3>
+      <ul id="debList"></ul>
+    </div>
+  </div>
+
+  <h2 class="sub" data-i18n="srcTitle"></h2>
+  <div class="src">
+    <ol>
+      <li><a href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect">British Council LearnEnglish, “Present perfect”</a>. <span data-i18n="s1"></span></li>
+      <li><a href="https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-just-yet-still-already">British Council LearnEnglish, “Present perfect: just, yet, still and already”</a>. <span data-i18n="s2"></span></li>
+      <li><a href="https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect">Cambridge Dictionary, English Grammar Today, “Past simple or present perfect?”</a>. <span data-i18n="s3"></span></li>
+    </ol>
+    <h3 style="font-family:var(--font-head);color:var(--text-strong);font-size:1rem;margin:22px 0 4px" data-i18n="simpTitle"></h3>
+    <ul id="simpList"></ul>
+    <div class="note" data-i18n-html="recon"></div>
+  </div>
+  </div>
+
+  <div id="pane-e" role="tabpanel" aria-labelledby="tab-e" hidden>
+    <section class="card ex" id="ex" aria-live="polite"></section>
+  </div>
+</main>
+<footer>Emerald Language Learning · <span data-i18n="footer"></span></footer>
+
+<script>(function () {
+    "use strict";
+    var STR = {
+        en: {
+            h1: "Past simple or present perfect?",
+            lede: "Both talk about the past. The difference is <b>the time window</b>: is it closed, or is it still open up to now?",
+            tabsAria: "Sections", tabX: "Explainer", tabE: "Exercises",
+            fig: "Fig 10", figTitle: "Is the time window still open?",
+            form: "Form", formAria: "Sentence form", posAria: "Positive", negAria: "Negative", qAria: "Question",
+            chartAria: "Two lanes ending at NOW. Past simple actions sit in closed boxes with a gap before NOW. Present perfect actions sit in windows that stay open up to NOW.",
+            sliderAria: "Move NOW", playAria: "Play or pause the tour (Space)",
+            nowlab: "NOW", now: "NOW", swipe: "Swipe the chart sideways to go further back.", past: "PAST",
+            laneps: "Past simple", lanepp: "Present perfect",
+            r_recent: "recent", r_since: "still true", r_check: "checklist", r_exp: "experience",
+            w_thales: "2012–2016", w_london: "in 2019", w_yest: "yesterday", w_recent: "today", w_since: "since 2015", w_check: "this week", w_exp: "my life so far",
+            hint: "Open a chapter, switch + / − / ?, or drag NOW: boxes stay where they are, open windows follow NOW. Hover or tab to a shape for details.",
+            ch_finished: "Finished past", ch_recent: "Recent past, result now", ch_since: "Began in the past, still true", ch_check: "Checklist: done or not yet", ch_exp: "Life experience",
+            x_finished: "The action and its time are both over. A finished time word (<i>yesterday, in 2019, last week, two days ago</i>) closes the box and locks the past simple. Ask: <i>When?</i>",
+            x_recent: "It happened a moment ago and the result is here now. <i>just</i> = a short time before now.",
+            x_since: "It started in the past and is still true today. <i>since</i> + a starting point, <i>for</i> + a length of time.",
+            x_check: "A to-do list for a period that isn’t over: some items done (<i>already</i>), some not (<i>not … yet</i>). What counts is the list now.",
+            x_exp: "Life experience: <i>when</i> doesn’t matter, only that it happened between your birth and now. <i>ever</i> in questions, <i>never</i> for zero times.",
+            t_finished: "Add the date and you need the past simple: <i>I’ve visited London in 2019</i> is wrong.",
+            t_recent: "In French: « je viens d’envoyer… ». In American English “I just sent…” is also common.",
+            t_since: "French uses the present (« elle travaille au CNES depuis 2015 »). English needs the present perfect.",
+            t_check: "<i>already</i> goes before the participle; <i>yet</i> goes at the end.",
+            t_exp: "<i>never</i> is already negative: I’ve never been, not <s>I haven’t never</s>.",
+            ro_finished: "Past simple · box closed, gap before NOW",
+            ro_recent: "Present perfect · just before NOW, result visible",
+            ro_since: "Present perfect · the line reaches NOW",
+            ro_check: "Present perfect · window open until the period ends",
+            ro_exp: "Present perfect · dates not needed",
+            rf_pos: "positive", rf_neg: "negative", rf_q: "question",
+            m_thales: "<b>She worked at Thalès from 2012 to 2016.</b> A whole period, but it has ended: she doesn’t work there now. Closed box, so past simple, even for a long time.",
+            m_london: "<b>I visited London in 2019.</b> The time word <i>in 2019</i> names a finished time. Closed box.",
+            m_yest: "<b>I sent the slides yesterday.</b> Very recent, but <i>yesterday</i> is over. Compare: <i>I’ve sent the slides</i> (no time word: the result is what matters).",
+            m_recent: "<b>I’ve just sent you the slides.</b> The arrow lands on NOW: the slides are in your inbox. Drag NOW and the action stays just behind it.",
+            m_since: "<b>She’s worked at CNES since 2015.</b> The bar starts in 2015 and stretches to NOW. Move NOW: it keeps growing because it is still true.",
+            m_check: "<b>We’ve already tested the antenna, but not the batteries yet.</b> Two items ticked, one still open. The week isn’t over.",
+            m_exp: "<b>I’ve been to Kourou three times.</b> Three dots somewhere in your life. No dates: the window is your whole life up to NOW.",
+            tblTitle: "already · yet · just · never · ever", cWord: "Word", cPos: "+ Positive", cNeg: "− Negative", cQ: "? Question",
+            warn: "<b>Watch out:</b> in the negative, <i>already</i> becomes <i>not … yet</i>. <i>Have you already…?</i> also exists, but sounds surprised (“so soon?”). <i>never</i> is negative in meaning with a positive verb.",
+            howSure: "How sure are we?",
+            estTitle: "Well established",
+            est: ["A finished time word (yesterday, ago, in 2019, last week) takes the past simple, not the present perfect.", "The present perfect links the past to now: a result now, something still true, an unfinished period, or life experience.", "just, already go between have and the past participle; yet goes at the end, in negatives and questions."],
+            debTitle: "Still debated",
+            deb: ["<b>US vs UK:</b> American English often uses the past simple with just, already and yet (“Did you eat yet?”). Both are correct in their variety.", "<b>this morning, today:</b> the choice depends on whether the speaker sees the period as over. Before noon, “I’ve had two coffees this morning”; in the evening, “I had two coffees this morning”.", "<b>News style:</b> headlines often start with the present perfect and continue in the past simple once the time is given."],
+            srcTitle: "Sources",
+            s1: "Uses of the present perfect: still true, result now, unfinished time; past simple for finished time.",
+            s2: "Meaning and position of just, already and yet; British vs American use with just.",
+            s3: "Choosing between the two tenses with time expressions.",
+            simpTitle: "What this figure simplifies",
+            simp: ["The model is British English; American English uses the past simple more often (see “Still debated”).", "The timeline is not to scale: it shows open or closed windows, not real dates.", "The present perfect continuous (I’ve been working…) and the past perfect are left out."],
+            recon: "<b>A teaching model.</b> The open/closed window is a way to decide, not a full grammar. Context and the speaker’s point of view can change the choice.",
+            footer: "Educational illustration of English grammar.",
+            ex_choose: "Choose the tense", ex_place: "Place it on the timeline", ex_transform: "Transform + / − / ?", ex_clue: "Spot the time clue",
+            score: "{n} / {t} · {c} correct",
+            i_choose: "Pick the right form. The time clue is highlighted.",
+            i_place: "Where does this action sit?", optClosed: "Closed box in the past", optOpen: "Open window up to NOW",
+            i_clue: "This time word goes with…", optPS: "Past simple (closed)", optPP: "Present perfect (open)",
+            toNeg: "Make it negative (−)", toQ: "Make it a question (?)", toPos: "Rewrite with never (+)", typeHere: "Your sentence",
+            check: "Check", next: "Next", see: "See it in the explainer", restart: "Start again",
+            ok: "Correct!", no: "Not quite.", answer: "Answer: ",
+            doneT: "Well done!", doneS: "You got {c} out of {t}. Try again to beat your score, or go back to the explainer."
+        },
+        fr: {
+            h1: "Past simple ou present perfect ?",
+            lede: "Les deux parlent du passé. La différence, c’est <b>la fenêtre de temps</b> : est-elle fermée, ou encore ouverte jusqu’à maintenant ?",
+            tabsAria: "Sections", tabX: "Explication", tabE: "Exercices",
+            fig: "Fig 10", figTitle: "La fenêtre est-elle encore ouverte ?",
+            form: "Forme", formAria: "Forme de la phrase", posAria: "Affirmative", negAria: "Négative", qAria: "Question",
+            chartAria: "Deux voies qui se terminent à MAINTENANT. Les actions au past simple sont dans des boîtes fermées, séparées de MAINTENANT. Les actions au present perfect sont dans des fenêtres ouvertes jusqu’à MAINTENANT.",
+            sliderAria: "Déplacer MAINTENANT", playAria: "Lecture ou pause de la visite (Espace)",
+            nowlab: "MAINTENANT", now: "MAINTENANT", swipe: "Faites glisser la frise pour remonter dans le passé.", past: "PASSÉ",
+            laneps: "Past simple", lanepp: "Present perfect",
+            r_recent: "récent", r_since: "toujours vrai", r_check: "liste", r_exp: "expérience",
+            w_thales: "2012–2016", w_london: "en 2019", w_yest: "hier", w_recent: "aujourd’hui", w_since: "depuis 2015", w_check: "cette semaine", w_exp: "ma vie jusqu’ici",
+            hint: "Ouvrez un chapitre, changez + / − / ? ou déplacez MAINTENANT : les boîtes restent en place, les fenêtres ouvertes suivent. Survolez une forme, ou utilisez Tab, pour le détail.",
+            ch_finished: "Passé révolu", ch_recent: "Passé récent, résultat visible", ch_since: "Commencé dans le passé, toujours vrai", ch_check: "Liste : fait ou pas encore", ch_exp: "Expérience de vie",
+            x_finished: "L’action et son moment sont terminés. Un repère de temps révolu (<i>yesterday, in 2019, last week, two days ago</i>) ferme la boîte et impose le past simple. Question à se poser : <i>When ?</i>",
+            x_recent: "C’est arrivé il y a un instant et le résultat est là maintenant. <i>just</i> = il y a très peu de temps.",
+            x_since: "Ça a commencé dans le passé et c’est toujours vrai aujourd’hui. <i>since</i> + point de départ, <i>for</i> + durée.",
+            x_check: "Une liste de tâches pour une période qui n’est pas finie : certaines faites (<i>already</i>), d’autres pas (<i>not … yet</i>). Ce qui compte, c’est l’état de la liste maintenant.",
+            x_exp: "Expérience de vie : <i>quand</i> n’a pas d’importance, seulement que c’est arrivé entre votre naissance et maintenant. <i>ever</i> dans les questions, <i>never</i> pour zéro fois.",
+            t_finished: "Avec une date, il faut le past simple : <i>I’ve visited London in 2019</i> est faux.",
+            t_recent: "En français : « je viens d’envoyer… ». En anglais américain, « I just sent… » est aussi courant.",
+            t_since: "Le français utilise le présent (« elle travaille au CNES depuis 2015 »). L’anglais exige le present perfect.",
+            t_check: "<i>already</i> se place avant le participe ; <i>yet</i> se place à la fin.",
+            t_exp: "<i>never</i> est déjà négatif : I’ve never been, et non <s>I haven’t never</s>.",
+            ro_finished: "Past simple · boîte fermée, écart avant MAINTENANT",
+            ro_recent: "Present perfect · juste avant MAINTENANT, résultat visible",
+            ro_since: "Present perfect · la ligne touche MAINTENANT",
+            ro_check: "Present perfect · fenêtre ouverte jusqu’à la fin de la période",
+            ro_exp: "Present perfect · pas besoin de date",
+            rf_pos: "affirmative", rf_neg: "négative", rf_q: "question",
+            m_thales: "<b>She worked at Thalès from 2012 to 2016.</b> Une période entière, mais terminée : elle n’y travaille plus. Boîte fermée, donc past simple, même pour une longue durée.",
+            m_london: "<b>I visited London in 2019.</b> Le repère <i>in 2019</i> désigne un moment révolu. Boîte fermée.",
+            m_yest: "<b>I sent the slides yesterday.</b> Très récent, mais <i>yesterday</i> est fini. Comparez : <i>I’ve sent the slides</i> (sans repère : c’est le résultat qui compte).",
+            m_recent: "<b>I’ve just sent you the slides.</b> La flèche arrive à MAINTENANT : les diapos sont dans votre boîte mail. Déplacez MAINTENANT : l’action reste juste derrière.",
+            m_since: "<b>She’s worked at CNES since 2015.</b> La barre part de 2015 et s’étire jusqu’à MAINTENANT. Déplacez MAINTENANT : elle continue de grandir, car c’est toujours vrai.",
+            m_check: "<b>We’ve already tested the antenna, but not the batteries yet.</b> Deux éléments cochés, un encore ouvert. La semaine n’est pas finie.",
+            m_exp: "<b>I’ve been to Kourou three times.</b> Trois points quelque part dans votre vie. Pas de date : la fenêtre, c’est toute votre vie jusqu’à MAINTENANT.",
+            tblTitle: "already · yet · just · never · ever", cWord: "Mot", cPos: "+ Affirmative", cNeg: "− Négative", cQ: "? Question",
+            warn: "<b>Attention :</b> à la forme négative, <i>already</i> devient <i>not … yet</i>. <i>Have you already… ?</i> existe aussi, mais exprime la surprise (« déjà ? »). <i>never</i> a un sens négatif avec un verbe à la forme affirmative.",
+            howSure: "Quel est notre degré de certitude ?",
+            estTitle: "Bien établi",
+            est: ["Un repère de temps révolu (yesterday, ago, in 2019, last week) entraîne le past simple, pas le present perfect.", "Le present perfect relie le passé au présent : un résultat visible, une situation toujours vraie, une période non terminée ou une expérience de vie.", "just et already se placent entre have et le participe passé ; yet se place à la fin, dans les négations et les questions."],
+            debTitle: "Encore débattu",
+            deb: ["<b>US / UK :</b> l’anglais américain emploie souvent le past simple avec just, already et yet (« Did you eat yet? »). Les deux sont corrects dans leur variété.", "<b>this morning, today :</b> le choix dépend de la façon dont on voit la période. Avant midi, « I’ve had two coffees this morning » ; le soir, « I had two coffees this morning ».", "<b>Style journalistique :</b> un titre commence souvent au present perfect, puis la suite passe au past simple dès que le moment est précisé."],
+            srcTitle: "Sources",
+            s1: "Emplois du present perfect : toujours vrai, résultat présent, période non terminée ; past simple pour le temps révolu.",
+            s2: "Sens et place de just, already et yet ; usage britannique et américain avec just.",
+            s3: "Choisir entre les deux temps selon les expressions de temps.",
+            simpTitle: "Ce que cette figure simplifie",
+            simp: ["Le modèle est l’anglais britannique ; l’anglais américain utilise plus souvent le past simple (voir « Encore débattu »).", "La frise n’est pas à l’échelle : elle montre des fenêtres ouvertes ou fermées, pas des dates réelles.", "Le present perfect continu (I’ve been working…) et le past perfect ne sont pas traités."],
+            recon: "<b>Un modèle pédagogique.</b> La fenêtre ouverte ou fermée aide à choisir, ce n’est pas une grammaire complète. Le contexte et le point de vue du locuteur peuvent changer le choix.",
+            footer: "Illustration pédagogique de la grammaire anglaise.",
+            ex_choose: "Choisissez le temps", ex_place: "Placez sur la frise", ex_transform: "Transformez + / − / ?", ex_clue: "Trouvez l’indice de temps",
+            score: "{n} / {t} · {c} correctes",
+            i_choose: "Choisissez la bonne forme. L’indice de temps est surligné.",
+            i_place: "Où se situe cette action ?", optClosed: "Boîte fermée dans le passé", optOpen: "Fenêtre ouverte jusqu’à MAINTENANT",
+            i_clue: "Ce repère de temps va avec…", optPS: "Past simple (fermé)", optPP: "Present perfect (ouvert)",
+            toNeg: "Mettez à la forme négative (−)", toQ: "Transformez en question (?)", toPos: "Réécrivez avec never (+)", typeHere: "Votre phrase",
+            check: "Vérifier", next: "Suivant", see: "Voir dans l’explication", restart: "Recommencer",
+            ok: "Bravo !", no: "Pas tout à fait.", answer: "Réponse : ",
+            doneT: "Bien joué !", doneS: "{c} bonnes réponses sur {t}. Recommencez pour battre votre score, ou revenez à l’explication."
+        }
+    };
+    var lang = "en";
+    try {
+        var s = localStorage.getItem("ell-lang");
+        if (s === "en" || s === "fr")
+            lang = s;
+    }
+    catch (e) { }
+    function T(k, v) { var _a, _b; var s = ((_b = (_a = STR[lang][k]) !== null && _a !== void 0 ? _a : STR.en[k]) !== null && _b !== void 0 ? _b : k); if (v)
+        s = s.replace(/\{(\w+)\}/g, function (m, n) { return v[n] !== undefined ? v[n] : m; }); return s; }
+    function applyStatic() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { return el.textContent = T(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) { return el.innerHTML = T(el.dataset.i18nHtml); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { return el.setAttribute("aria-label", T(el.dataset.i18nAria)); });
+        var list = function (id, k) { document.getElementById(id).innerHTML = STR[lang][k].map(function (x) { return "<li>" + x + "</li>"; }).join(""); };
+        list("estList", "est");
+        list("debList", "deb");
+        list("simpList", "simp");
+        document.querySelectorAll(".lang button").forEach(function (b) { return b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    }
+    /* ---------- the model: chapters, their sentences in 3 forms, and the shapes on the lanes ---------- */
+    var PS = ELL.c("#8a6d3b"), PP = ELL.c("#2f6b57");
+    // [clue] marks the time clue in each sentence (English stays English in both languages)
+    var CH = [
+        { id: "finished", tense: "ps", forms: { pos: "I visited London [in 2019].", neg: "I didn’t visit London [in 2019].", q: "Did you visit London [in 2019]?" } },
+        { id: "recent", tense: "pp", forms: { pos: "I’ve [just] sent you the slides.", neg: "I haven’t sent you the slides [yet].", q: "Have you sent me the slides [yet]?" } },
+        { id: "since", tense: "pp", forms: { pos: "She’s worked at CNES [since 2015].", neg: "She hasn’t changed jobs [since 2015].", q: "How long has she worked at CNES?" } },
+        { id: "check", tense: "pp", forms: { pos: "We’ve [already] tested the antenna.", neg: "We haven’t tested the batteries [yet].", q: "Have we tested the batteries [yet]?" } },
+        { id: "exp", tense: "pp", forms: { pos: "I’ve [never] been to Kourou.", neg: "I haven’t [ever] been to Kourou.", q: "Have you [ever] been to Kourou?" } }
+    ];
+    // shapes: x in 0..100 (not to scale); "N" means follows NOW
+    var IT = [
+        { id: "thales", ch: "finished", row: "ps", kind: "box", a: 3, b: 15, dots: [], bar: true },
+        { id: "london", ch: "finished", row: "ps", kind: "box", a: 24, b: 34, dots: [29] },
+        { id: "yest", ch: "finished", row: "ps", kind: "box", a: 58, b: 67, dots: [62.5] },
+        { id: "recent", ch: "recent", row: 0, kind: "win", a: -9, b: 0, dots: [-3], arrow: true },
+        { id: "since", ch: "since", row: 1, kind: "win", a: 30, b: 0, dots: [30], bar: true },
+        { id: "check", ch: "check", row: 2, kind: "win", a: 46, b: 0, dots: [52, 60, -4], open: [2] },
+        { id: "exp", ch: "exp", row: 3, kind: "win", a: 2, b: 0, dots: [18, 40, 62] }
+    ];
+    var ROWS = ["recent", "since", "check", "exp"];
+    /* ---------- drawing ---------- */
+    var svg = document.getElementById("lanes"), NS = "http://www.w3.org/2000/svg";
+    var XA = 165, XB = 880, YPS = 74, YPP = [160, 208, 256, 304];
+    var xOf = function (u) { return XA + u / 100 * (XB - XA); };
+    function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a)
+        e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; }
+    var K = 1, form = "pos", chap = "finished", hover = null;
+    var R = {};
+    function build() {
+        svg.innerHTML = "";
+        R.lps = el("text", { class: "lane-t", x: 0, y: YPS + 5, fill: PS });
+        R.lpp = el("text", { class: "lane-t", x: 0, y: 126, fill: PP });
+        el("line", { class: "base", x1: XA, y1: YPS, x2: XB, y2: YPS });
+        R.rl = {};
+        YPP.forEach(function (y, i) { el("line", { class: "base", x1: XA, y1: y, x2: XB, y2: y }); R.rl[ROWS[i]] = el("text", { class: "rowlab", "text-anchor": "end", x: XA - 12, y: y + 5 }); });
+        R.past = el("text", { class: "pastt", x: XA, y: 342 });
+        R.nowl = el("line", { class: "nowl", x1: 0, y1: 34, x2: 0, y2: 322 });
+        R.nowt = el("text", { class: "nowt", "text-anchor": "middle", x: 0, y: 342 });
+        R.it = {};
+        IT.forEach(function (it) {
+            var g = el("g", { class: "it", tabindex: "0", role: "button" });
+            g.dataset.id = it.id;
+            var col = it.row === "ps" ? PS : PP;
+            var o = { g: g, it: it, col: col };
+            o.rect = el("rect", { class: it.kind === "box" ? "box" : "win", rx: 4, stroke: col, fill: it.row === "ps" ? "var(--ps-tint)" : "var(--pp-tint)" }, g);
+            if (it.kind === "win")
+                o.cover = el("rect", { fill: "var(--pp-tint)" }, g);
+            if (it.bar)
+                o.bar = el("rect", { rx: 6, fill: col }, g);
+            if (it.arrow) {
+                o.arr = el("line", { stroke: col, "stroke-width": 3 }, g);
+                o.head = el("path", { fill: col }, g);
+            }
+            o.lab = el("text", { class: "wlab2", "text-anchor": "middle", fill: col }, g);
+            o.dots = it.dots.map(function () { return ({ c: el("circle", { class: "dt", stroke: col, fill: col }, g), q: el("text", { class: "qm", "text-anchor": "middle", fill: col }, g) }); });
+            ["pointerenter", "focus", "click"].forEach(function (ev) { return g.addEventListener(ev, function () { hover = it.id; if (ev === "click" && chap !== it.ch)
+                openChapter(it.ch, true); updateInfo(); }); });
+            g.addEventListener("pointerleave", function () { hover = null; updateInfo(); });
+            g.addEventListener("keydown", function (e) { if (e.key === "Enter")
+                openChapter(it.ch, true); });
+            R.it[it.id] = o;
+        });
+        labels();
+    }
+    function labels() {
+        R.lps.textContent = T("laneps");
+        R.lpp.textContent = T("lanepp");
+        R.past.textContent = "← " + T("past");
+        R.nowt.textContent = T("now");
+        ROWS.forEach(function (r) { return R.rl[r].textContent = T("r_" + r); });
+        Object.values(R.it).forEach(function (o) { return o.lab.textContent = T("w_" + o.it.id); });
+    }
+    function draw(n) {
+        var xN = xOf(n), fs = function (v) { return (v * K) + "px"; };
+        R.nowl.setAttribute("x1", xN);
+        R.nowl.setAttribute("x2", xN);
+        R.nowt.setAttribute("x", xN);
+        svg.querySelectorAll(".lane-t").forEach(function (t) { return t.style.fontSize = fs(13); });
+        svg.querySelectorAll(".rowlab").forEach(function (t) { return t.style.fontSize = fs(12); });
+        R.past.style.fontSize = R.nowt.style.fontSize = fs(12);
+        var rel = function (v) { return v <= 0 ? n + v : v; };
+        Object.values(R.it).forEach(function (o) {
+            var it = o.it, y = it.row === "ps" ? YPS : YPP[it.row], h = it.row === "ps" ? 50 : 30;
+            var a = rel(it.a), b = it.kind === "box" ? it.b : n, x1 = xOf(a), x2 = xOf(b);
+            o.rect.setAttribute("x", x1);
+            o.rect.setAttribute("y", y - h / 2);
+            o.rect.setAttribute("width", Math.max(4, x2 - x1 + (it.kind === "win" ? 8 : 0)));
+            o.rect.setAttribute("height", h);
+            if (o.cover) {
+                o.cover.setAttribute("x", x2 - 2);
+                o.cover.setAttribute("y", y - h / 2 + 2);
+                o.cover.setAttribute("width", 12);
+                o.cover.setAttribute("height", h - 4);
+            }
+            if (o.bar) {
+                o.bar.setAttribute("x", x1 + (it.kind === "box" ? 6 : 0));
+                o.bar.setAttribute("y", y - 6);
+                o.bar.setAttribute("width", Math.max(4, x2 - x1 - (it.kind === "box" ? 12 : 0)));
+                o.bar.setAttribute("height", 12);
+            }
+            if (o.arr) {
+                var xs = xOf(rel(it.dots[0]));
+                o.arr.setAttribute("x1", xs);
+                o.arr.setAttribute("y1", y);
+                o.arr.setAttribute("x2", xN - 9);
+                o.arr.setAttribute("y2", y);
+                o.head.setAttribute("d", "M".concat(xN - 1, ",").concat(y, "L").concat(xN - 11, ",").concat(y - 6, "L").concat(xN - 11, ",").concat(y + 6, "Z"));
+            }
+            var ly = it.row === "ps" ? y - h / 2 - 8 : y - h / 2 - 6;
+            o.lab.setAttribute("x", it.kind === "box" ? (x1 + x2) / 2 : Math.min((x1 + x2) / 2, xN - 60));
+            o.lab.setAttribute("y", ly);
+            o.lab.style.fontSize = fs(it.row === "ps" ? 12 : 11);
+            if (it.row !== "ps" && it.id !== "recent") {
+                o.lab.setAttribute("x", x1 + 6);
+                o.lab.setAttribute("text-anchor", "start");
+            }
+            var active = chap === it.ch;
+            o.g.classList.toggle("dim", !active && hover !== it.id);
+            o.dots.forEach(function (d, i) {
+                var cx = xOf(rel(it.dots[i])), r = 9 * Math.min(K, 1.5);
+                d.c.setAttribute("cx", cx);
+                d.c.setAttribute("cy", y);
+                d.c.setAttribute("r", r);
+                // the form switch changes the dots of the open chapter: + filled, − empty, ? question mark
+                var hol = (active && form !== "pos") || (it.open && it.open.includes(i));
+                d.c.classList.toggle("hollow", !!hol);
+                d.q.textContent = active && form === "q" ? "?" : "";
+                d.q.setAttribute("x", cx);
+                d.q.setAttribute("y", y + 4.5 * Math.min(K, 1.5));
+                d.q.style.fontSize = fs(12);
+            });
+        });
+    }
+    function rescale() { var w = svg.getBoundingClientRect().width || 900; K = Math.max(1, Math.min(1.6, 900 / w)); }
+    /* ---------- chapters (collapsible cards), info, readout ---------- */
+    var chEl = document.getElementById("chapters"), info = document.getElementById("info"), readout = document.getElementById("readout");
+    function markup(s, ps) { return s.replace(/\[([^\]]+)\]/g, "<mark class=\"clue".concat(ps ? " ps" : "", "\">$1</mark>")); }
+    function buildChapters() {
+        chEl.innerHTML = "";
+        CH.forEach(function (c, i) {
+            var d = document.createElement("details");
+            d.className = "ch";
+            d.dataset.id = c.id;
+            d.innerHTML = "<summary><span class=\"num\" style=\"background:".concat(c.tense === "ps" ? PS : PP, "\">").concat(i + 1, "</span><span class=\"nm\"></span></summary><div class=\"body\"><div class=\"sent\"></div><div class=\"x\"></div><div class=\"tip\"></div></div>");
+            d.querySelector("summary").addEventListener("click", function (e) { e.preventDefault(); stopTour(); openChapter(c.id, chap !== c.id || !d.open); });
+            chEl.appendChild(d);
+        });
+        fillChapters();
+    }
+    function fillChapters() {
+        chEl.querySelectorAll("details").forEach(function (d) {
+            var c = CH.find(function (x) { return x.id === d.dataset.id; });
+            d.querySelector(".nm").textContent = T("ch_" + c.id);
+            d.querySelector(".sent").innerHTML = markup(c.forms[form], c.tense === "ps");
+            d.querySelector(".x").innerHTML = T("x_" + c.id);
+            d.querySelector(".tip").innerHTML = T("t_" + c.id);
+        });
+    }
+    function openChapter(id, open) {
+        chEl.querySelectorAll("details").forEach(function (d) { d.open = open && d.dataset.id === id; });
+        if (open)
+            chap = id;
+        updateInfo();
+        draw(shown);
+    }
+    function updateInfo() {
+        var id = hover || (IT.find(function (i) { return i.ch === chap; }) || {}).id;
+        info.innerHTML = id ? T("m_" + id) : "";
+        readout.textContent = T("ro_" + chap) + " · " + T("rf_" + form);
+    }
+    /* ---------- motion: NOW drifts forward, the tour opens the next chapter ---------- */
+    var slider = document.getElementById("slider"), nowlab = document.getElementById("nowlab"), playBtn = document.getElementById("play");
+    var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var target = 82, shown = 82, playing = !reduced, onscreen = true, last = performance.now(), raf = 0, dwell = 0;
+    var setPlay = function () { playBtn.textContent = playing ? "❚❚" : "▶"; playBtn.setAttribute("aria-pressed", String(playing)); };
+    function stopTour() { if (playing) {
+        playing = false;
+        setPlay();
+    } }
+    function frame(now) {
+        raf = 0;
+        var dt = Math.min(.1, (now - last) / 1000);
+        last = now;
+        if (playing) {
+            target = Math.min(96, target + dt * 2.2);
+            dwell += dt;
+            if (dwell > 5.5) {
+                dwell = 0;
+                var k = (CH.findIndex(function (c) { return c.id === chap; }) + 1) % CH.length;
+                openChapter(CH[k].id, true);
+                if (k === 0)
+                    target = shown = 78;
+            }
+            slider.value = target.toFixed(1);
+        }
+        shown += (target - shown) * (1 - Math.exp(-dt * 6));
+        if (Math.abs(target - shown) < .02)
+            shown = target;
+        draw(shown);
+        if (onscreen && (playing || shown !== target))
+            raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && onscreen) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+    } }
+    slider.addEventListener("input", function () { stopTour(); target = +slider.value; if (reduced) {
+        shown = target;
+        draw(shown);
+    }
+    else
+        kick(); });
+    playBtn.addEventListener("click", function () { playing = !playing; dwell = 0; if (playing && target >= 96)
+        target = shown = 78; setPlay(); kick(); });
+    document.addEventListener("keydown", function (e) { if (e.code === "Space" && !paneX.hidden && !/INPUT|BUTTON|TEXTAREA|SUMMARY/.test(document.activeElement.tagName) && !(document.activeElement.closest && document.activeElement.closest("svg"))) {
+        e.preventDefault();
+        playBtn.click();
+    } });
+    if ("IntersectionObserver" in window)
+        new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; if (onscreen)
+            kick(); }).observe(svg);
+    document.getElementById("formSeg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b)
+        return; stopTour(); document.querySelectorAll("#formSeg button").forEach(function (x) { return x.setAttribute("aria-pressed", String(x === b)); }); form = b.dataset.v; fillChapters(); updateInfo(); draw(shown); });
+    /* ---------- tabs ---------- */
+    var tabX = document.getElementById("tab-x"), tabE = document.getElementById("tab-e"), paneX = document.getElementById("pane-x"), paneE = document.getElementById("pane-e");
+    function showTab(x) { tabX.setAttribute("aria-selected", String(x)); tabE.setAttribute("aria-selected", String(!x)); paneX.hidden = !x; paneE.hidden = x; if (!x)
+        stopTour();
+    else {
+        rescale();
+        draw(shown);
+        kick();
+    } }
+    tabX.addEventListener("click", function () { return showTab(true); });
+    tabE.addEventListener("click", function () { return showTab(false); });
+    [tabX, tabE].forEach(function (t) { return t.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var o = t === tabX ? tabE : tabX;
+        o.focus();
+        o.click();
+    } }); });
+    /* ---------- exercises ---------- */
+    var EX = [
+        { k: "choose", q: "We ___ the satellite [last March].", opts: ["launched", "have launched"], a: 0, ch: "finished",
+            fb: { en: "<i>last March</i> is a finished time: closed box, so past simple.", fr: "<i>last March</i> est un moment révolu : boîte fermée, donc past simple." } },
+        { k: "place", q: "I’ve lived in Toulouse for six years.", a: "open", ch: "since",
+            fb: { en: "I still live there: the line reaches NOW. <i>for six years</i> = a length of time up to today.", fr: "J’y habite encore : la ligne touche MAINTENANT. <i>for six years</i> = une durée jusqu’à aujourd’hui (« depuis six ans »)." } },
+        { k: "transform", from: "I’ve already booked the room.", to: "neg", acc: ["i have not booked the room yet"], show: "I haven’t booked the room yet.", ch: "check",
+            fb: { en: "In the negative, <i>already</i> becomes <i>yet</i>, at the end.", fr: "À la forme négative, <i>already</i> devient <i>yet</i>, en fin de phrase." } },
+        { k: "clue", q: "[yesterday]", a: "ps", ch: "finished",
+            fb: { en: "<i>yesterday</i> is over, so the box is closed: past simple.", fr: "<i>yesterday</i> est terminé, la boîte est fermée : past simple." } },
+        { k: "choose", q: "___ you [ever] ___ with ESA?", opts: ["Have … worked", "Did … work"], a: 0, ch: "exp",
+            fb: { en: "<i>ever</i> = at any time in your life up to now: present perfect.", fr: "<i>ever</i> = à un moment quelconque de votre vie jusqu’à maintenant : present perfect." } },
+        { k: "transform", from: "I’ve been to Japan.", to: "q", acc: ["have you ever been to japan", "have you been to japan"], show: "Have you ever been to Japan?", ch: "exp",
+            fb: { en: "Question: <i>have</i> goes first, <i>ever</i> before the participle.", fr: "Question : <i>have</i> passe devant, <i>ever</i> se place avant le participe." } },
+        { k: "place", q: "He left the company two years ago.", a: "closed", ch: "finished",
+            fb: { en: "<i>ago</i> always points to a finished time: closed box.", fr: "<i>ago</i> renvoie toujours à un moment révolu : boîte fermée." } },
+        { k: "clue", q: "[so far]", a: "pp", ch: "check",
+            fb: { en: "<i>so far</i> = up to now, the window is still open: present perfect.", fr: "<i>so far</i> = jusqu’à présent, la fenêtre est encore ouverte : present perfect." } },
+        { k: "transform", from: "I haven’t ever seen a launch.", to: "pos", acc: ["i have never seen a launch"], show: "I’ve never seen a launch.", ch: "exp",
+            fb: { en: "<i>never</i> replaces <i>not … ever</i>, and the verb becomes positive.", fr: "<i>never</i> remplace <i>not … ever</i>, et le verbe repasse à l’affirmative." } }
+    ];
+    var exEl = document.getElementById("ex");
+    var ei = 0, res = [], pick = null, checked = false, typed = "";
+    function norm(s) { return s.toLowerCase().replace(/[’‘`]/g, "'").replace(/n't\b/g, " not").replace(/'ve\b/g, " have").replace(/'s\b/g, " has").replace(/'m\b/g, " am").replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim(); }
+    function renderEx() {
+        var t = EX.length, c = res.filter(Boolean).length;
+        if (ei >= t) {
+            exEl.innerHTML = "<div class=\"done\"><div class=\"big\">".concat(c, " / ").concat(t, "</div><h3 style=\"font-family:var(--font-head);color:var(--text-strong)\">").concat(T("doneT"), "</h3><p>").concat(T("doneS", { c: c, t: t }), "</p></div><div class=\"exbtns\"><button type=\"button\" class=\"btn\" id=\"exRe\">").concat(T("restart"), "</button><button type=\"button\" class=\"btn outline\" id=\"exSee\">").concat(T("see"), "</button></div>");
+            document.getElementById("exRe").onclick = function () { ei = 0; res = []; pick = null; checked = false; typed = ""; renderEx(); };
+            document.getElementById("exSee").onclick = function () { showTab(true); };
+            return;
+        }
+        var x = EX[ei];
+        var h = "<div class=\"top\"><span class=\"kind\">".concat(T("ex_" + x.k), "</span><span>").concat(T("score", { n: ei + 1, t: t, c: c }), "</span></div><div class=\"pdots\" aria-hidden=\"true\">").concat(EX.map(function (_, i) { return "<span class=\"".concat(i < res.length ? (res[i] ? "ok" : "no") : (i === ei ? "cur" : ""), "\"></span>"); }).join(""), "</div>");
+        if (x.k === "choose") {
+            h += "<p class=\"q\">".concat(markup(x.q, x.ch === "finished"), "</p><p class=\"ins\">").concat(T("i_choose"), "</p><div class=\"opts\">").concat(x.opts.map(function (o, i) { return "<button type=\"button\" class=\"opt\" data-v=\"".concat(i, "\" aria-pressed=\"").concat(pick === i, "\">").concat(o, "</button>"); }).join(""), "</div>");
+        }
+        else if (x.k === "place") {
+            h += "<p class=\"q\">\u201C".concat(x.q, "\u201D</p><p class=\"ins\">").concat(T("i_place"), "</p><div class=\"opts\"><button type=\"button\" class=\"opt closed\" data-v=\"closed\" aria-pressed=\"").concat(pick === "closed", "\">").concat(T("optClosed"), "</button><button type=\"button\" class=\"opt open\" data-v=\"open\" aria-pressed=\"").concat(pick === "open", "\">").concat(T("optOpen"), "</button></div>");
+        }
+        else if (x.k === "clue") {
+            h += "<p class=\"q\">".concat(markup(x.q, false), "</p><p class=\"ins\">").concat(T("i_clue"), "</p><div class=\"opts\"><button type=\"button\" class=\"opt closed\" data-v=\"ps\" aria-pressed=\"").concat(pick === "ps", "\">").concat(T("optPS"), "</button><button type=\"button\" class=\"opt open\" data-v=\"pp\" aria-pressed=\"").concat(pick === "pp", "\">").concat(T("optPP"), "</button></div>");
+        }
+        else {
+            var sym = { neg: "−", q: "?", pos: "+" }[x.to], src = x.to === "pos" ? "−" : "+";
+            h += "<p class=\"q\"><b style=\"color:var(--emerald-dark)\">".concat(src, "</b> ").concat(x.from, "</p><label class=\"lb\" for=\"exIn\">").concat(sym, " ").concat(T(x.to === "neg" ? "toNeg" : x.to === "q" ? "toQ" : "toPos"), "</label><input type=\"text\" id=\"exIn\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"").concat(T("typeHere"), "\">");
+        }
+        if (checked) {
+            var ok = res[ei];
+            h += "<div class=\"fb ".concat(ok ? "ok" : "no", "\" role=\"status\"><b>").concat(T(ok ? "ok" : "no"), "</b> ").concat(!ok && x.k === "transform" ? T("answer") + "<i>" + x.show + "</i> " : "").concat(!ok && x.k === "choose" ? T("answer") + "<i>" + x.opts[x.a] + "</i>. " : "").concat(x.fb[lang], "</div>");
+        }
+        h += "<div class=\"exbtns\">".concat(checked ? "<button type=\"button\" class=\"btn outline\" id=\"exSee\">".concat(T("see"), "</button><button type=\"button\" class=\"btn\" id=\"exNext\">").concat(T("next"), "</button>") : "<button type=\"button\" class=\"btn\" id=\"exCheck\">".concat(T("check"), "</button>"), "</div>");
+        exEl.innerHTML = h;
+        var inp = document.getElementById("exIn");
+        if (inp) {
+            inp.value = typed;
+            inp.disabled = checked;
+            inp.addEventListener("input", function () { typed = inp.value; });
+            inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !checked)
+                doCheck(); });
+            if (!checked)
+                inp.focus({ preventScroll: true });
+        }
+        exEl.querySelectorAll(".opt").forEach(function (b) { b.disabled = checked; b.onclick = function () { pick = x.k === "choose" ? +b.dataset.v : b.dataset.v; renderEx(); }; });
+        var ck = document.getElementById("exCheck");
+        if (ck)
+            ck.onclick = doCheck;
+        var nx = document.getElementById("exNext");
+        if (nx) {
+            nx.onclick = function () { ei++; pick = null; checked = false; typed = ""; renderEx(); };
+            nx.focus({ preventScroll: true });
+        }
+        var se = document.getElementById("exSee");
+        if (se)
+            se.onclick = function () { showTab(true); openChapter(x.ch, true); document.getElementById("figttl").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); };
+    }
+    function doCheck() {
+        var x = EX[ei];
+        var ok;
+        if (x.k === "transform") {
+            if (!typed.trim())
+                return;
+            ok = x.acc.includes(norm(typed));
+        }
+        else {
+            if (pick === null)
+                return;
+            ok = pick === x.a;
+        }
+        res[ei] = ok;
+        checked = true;
+        renderEx();
+    }
+    document.querySelectorAll(".lang button").forEach(function (b) { return b.addEventListener("click", function () { lang = b.dataset.lang; try {
+        localStorage.setItem("ell-lang", lang);
+    }
+    catch (e) { } applyStatic(); labels(); fillChapters(); updateInfo(); renderEx(); draw(shown); }); });
+    window.addEventListener("resize", function () { rescale(); draw(shown); });
+    applyStatic();
+    build();
+    buildChapters();
+    rescale();
+    renderEx();
+    if (reduced) {
+        target = shown = 90;
+        slider.value = 90;
+    }
+    openChapter("finished", true);
+    setPlay();
+    var lw = document.querySelector(".lanewrap");
+    lw.scrollLeft = lw.scrollWidth;
+    draw(shown);
+    kick();
+})();
+</script>
+</body>
+</html>
