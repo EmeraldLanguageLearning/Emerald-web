@@ -1,18 +1,3 @@
-var __extends = (this && this.__extends) || (function () {
-    var extendStatics = function (d, b) {
-        extendStatics = Object.setPrototypeOf ||
-            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
-        return extendStatics(d, b);
-    };
-    return function (d, b) {
-        if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-})();
 var __values = (this && this.__values) || function(o) {
     var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
     if (m) return m.call(o);
@@ -61,66 +46,67 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var OUTLINE_W = 0.022;
     var rnd = (function () { var s = 1234567; return function () { return (s = (s * 16807) % 2147483647) / 2147483647; }; })();
     /* ================= geometry helpers ================= */
-    var RoundedBox = /** @class */ (function (_super) {
-        __extends(RoundedBox, _super);
-        function RoundedBox(w, h, d, r, seg) {
-            if (w === void 0) { w = 1; }
-            if (h === void 0) { h = 1; }
-            if (d === void 0) { d = 1; }
-            if (r === void 0) { r = 0.05; }
-            if (seg === void 0) { seg = 2; }
-            var _this = this;
-            var s = seg * 2 + 1;
-            r = Math.min(w / 2, h / 2, d / 2, r);
-            _this = _super.call(this, 1, 1, 1, s, s, s) || this;
-            var g2 = _this.toNonIndexed();
-            _this.index = null;
-            _this.setAttribute('position', g2.getAttribute('position'));
-            _this.setAttribute('normal', g2.getAttribute('normal'));
-            _this.setAttribute('uv', g2.getAttribute('uv'));
-            var p = new T.Vector3(), n = new T.Vector3();
-            var box = new T.Vector3(w, h, d).divideScalar(2).subScalar(r);
-            var pos = _this.attributes.position.array, nor = _this.attributes.normal.array, uv = _this.attributes.uv.array;
-            var half = 0.5 / s;
-            var faceTris = pos.length / 6;
-            for (var i = 0, j = 0; i < pos.length; i += 3, j += 2) {
-                p.fromArray(pos, i);
-                n.copy(p);
-                n.x -= Math.sign(n.x) * half;
-                n.y -= Math.sign(n.y) * half;
-                n.z -= Math.sign(n.z) * half;
-                n.normalize();
-                pos[i] = box.x * Math.sign(p.x) + n.x * r;
-                pos[i + 1] = box.y * Math.sign(p.y) + n.y * r;
-                pos[i + 2] = box.z * Math.sign(p.z) + n.z * r;
-                nor[i] = n.x;
-                nor[i + 1] = n.y;
-                nor[i + 2] = n.z;
-                // planar UVs in metres for the face this vertex belongs to
-                var side = Math.floor(i / faceTris);
-                if (side < 2) {
-                    uv[j] = pos[i + 2];
-                    uv[j + 1] = pos[i + 1];
-                }
-                else if (side < 4) {
-                    uv[j] = pos[i];
-                    uv[j + 1] = pos[i + 2];
-                }
-                else {
-                    uv[j] = pos[i];
-                    uv[j + 1] = pos[i + 1];
-                }
+    /* rounded box built from a plain BoxGeometry (no subclass, so it survives
+       down-compiling to ES5 for older browsers) */
+    function RoundedBox(w, h, d, r, seg) {
+        if (w === undefined)
+            w = 1;
+        if (h === undefined)
+            h = 1;
+        if (d === undefined)
+            d = 1;
+        if (r === undefined)
+            r = 0.05;
+        if (seg === undefined)
+            seg = 2;
+        var s = seg * 2 + 1;
+        r = Math.min(w / 2, h / 2, d / 2, r);
+        var geo = new T.BoxGeometry(1, 1, 1, s, s, s);
+        var g2 = geo.toNonIndexed();
+        geo.setIndex(null);
+        geo.setAttribute('position', g2.getAttribute('position'));
+        geo.setAttribute('normal', g2.getAttribute('normal'));
+        geo.setAttribute('uv', g2.getAttribute('uv'));
+        var p = new T.Vector3(), n = new T.Vector3();
+        var box = new T.Vector3(w, h, d).divideScalar(2).subScalar(r);
+        var pos = geo.attributes.position.array, nor = geo.attributes.normal.array, uv = geo.attributes.uv.array;
+        var half = 0.5 / s;
+        var faceTris = pos.length / 6;
+        for (var i = 0, j = 0; i < pos.length; i += 3, j += 2) {
+            p.fromArray(pos, i);
+            n.copy(p);
+            n.x -= Math.sign(n.x) * half;
+            n.y -= Math.sign(n.y) * half;
+            n.z -= Math.sign(n.z) * half;
+            n.normalize();
+            pos[i] = box.x * Math.sign(p.x) + n.x * r;
+            pos[i + 1] = box.y * Math.sign(p.y) + n.y * r;
+            pos[i + 2] = box.z * Math.sign(p.z) + n.z * r;
+            nor[i] = n.x;
+            nor[i + 1] = n.y;
+            nor[i + 2] = n.z;
+            var side = Math.floor(i / faceTris);
+            if (side < 2) {
+                uv[j] = pos[i + 2];
+                uv[j + 1] = pos[i + 1];
             }
-            return _this;
+            else if (side < 4) {
+                uv[j] = pos[i];
+                uv[j + 1] = pos[i + 2];
+            }
+            else {
+                uv[j] = pos[i];
+                uv[j + 1] = pos[i + 1];
+            }
         }
-        return RoundedBox;
-    }(T.BoxGeometry));
+        return geo;
+    }
     LG.RoundedBox = RoundedBox;
     var rbox = function (w, h, d, r, seg) {
         var mn = Math.min(w, h, d), mx = Math.max(w, h, d);
         if (mn < 0.045 || (r !== undefined && r < 0.004))
             return new T.BoxGeometry(w, h, d); // tiny parts: plain box (12 tris)
-        return new RoundedBox(w, h, d, r === undefined ? mn * 0.12 : r, seg || (mx < 0.6 ? 1 : 2));
+        return RoundedBox(w, h, d, r === undefined ? mn * 0.12 : r, seg || (mx < 0.6 ? 1 : 2));
     };
     var cylG = function (rt, rb, h, seg, open) { return new T.CylinderGeometry(rt, rb, h, seg || 32, 1, !!open); };
     var lathe = function (pts, seg) { return new T.LatheGeometry(pts.map(function (p) { return new T.Vector2(p[0], p[1]); }), seg || 40); };

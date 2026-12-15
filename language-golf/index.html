@@ -130,6 +130,14 @@
     <button type="button" class="btn-primary" id="hd-next"></button>
   </div>
 </div>
+<div class="overlay" id="crash" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="crash-title">
+    <button type="button" class="close" id="crash-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="crash-title">Something went wrong</h2>
+    <p class="small">Please take a screenshot of this message and send it to the developer.</p>
+    <pre id="crash-text" style="white-space:pre-wrap;font-size:12px;max-height:50vh;overflow:auto;background:var(--soft);padding:10px;margin:0"></pre>
+  </div>
+</div>
 <div class="overlay" id="menu" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="menu-title">
     <button type="button" class="close" id="menu-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
