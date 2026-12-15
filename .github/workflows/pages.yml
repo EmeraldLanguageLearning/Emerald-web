@@ -35,6 +35,10 @@ jobs:
           unzip -q /tmp/vosk/model.zip -d /tmp/vosk
           mv /tmp/vosk/vosk-model-small-en-us-0.15 /tmp/vosk/model
           tar -czf language-golf/models/vosk-model-small-en-us.tar.gz -C /tmp/vosk model
+      # Quiz Builder: light/dark button. Added here, not in the file itself, because the same file is also
+      # the Android app (a change to it would rebuild that app, which has no theme.js).
+      - name: Light/dark button in Quiz Builder
+        run: sed -i '0,/<head>/s//<head><script src="..\/theme.js"><\/script>/' quiz-builder/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
