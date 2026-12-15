@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="../theme.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -159,12 +159,24 @@ label.lb{display:block;font-weight:600;color:var(--text-strong);margin:16px 0 6p
   .gal figure img{height:160px}
   .tile,.aslot{width:40px;height:46px;line-height:44px;font-size:20px;margin:3px}
 }
+.hdr-r .bank-btn{margin-right:8px}@media (max-width:520px){.hdr{padding-left:12px;padding-right:8px}.hdr img{height:34px!important}.hdr-r .bank-btn{padding:8px 9px;font-size:14px;margin-right:2px;white-space:nowrap}}
+/* Dark version (theme.js). Photos and logos keep a white background. */
+@media screen and (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--emerald-dark:#8FD6BD;--emerald-link:#6CCBAA;--emerald-soft:#7FC2AF;--text-strong:#ECEFEE;--text:#A9B3AF;--bg:#121614;--bg-soft:#1B201E;--line:#2C3330;--line-strong:#46504C}
+  .hdr,.nav,.sheet,.fact{background:#181D1B}.hdr img{background:#fff;border-radius:6px;padding:4px 8px}
+  .bank-btn,.btn.out,.reveal{background:transparent}
+  .txt,.slot,.aslot{background:#121614}.slot.filled{background:var(--emerald)}.puz.solved .aslot{background:#2F8A6C;border-color:#2F8A6C}
+  .gal .lockbox{background:#232A27;color:#6F7A76}.gal .lock figcaption,.bankrow em,.clues li.done{color:#7F8A86}
+  .logos{background:#fff;border-radius:6px;padding:12px}
+  .cw,.cc.let{background:#181D1B}.cc.shd{background:#24483B}.cc.word{background:#1d3a31}.cc.shd.word{background:#2F6350}.cc.bad input{color:#F0937E}.clues li.on{background:#1d3a31}
+  .ov{background:rgba(0,0,0,.6)}
+}
 </style>
 </head>
 <body>
 <header class="hdr">
   <img src="data:image/png;base64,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" width="306" height="90" alt="Emerald Language Learning">
-  <div class="hdr-r"><button class="bank-btn" id="bankBtn" type="button">My letters<b id="bankCount">0</b></button></div>
+  <div class="hdr-r"><button class="bank-btn" id="bankBtn" type="button">My letters<b id="bankCount">0</b></button><button type="button" class="theme-btn" data-theme-toggle aria-label="Switch to dark mode"></button></div>
 </header>
 <div class="prog"><i id="progBar"></i></div>
 <main id="app"></main>
@@ -209,13 +221,13 @@ var STEPS=[
  ]},
 {id:'go',name:'Now, get going!'},
 {id:'bus',name:'Bonus bus question',title:'Bonus Bus Question',img:['image6'],
- body:'<p>As you travel towards the city centre, keep 20/20 vision on your surroundings.</p><p>There is something special you will see, bearing south, at these coordinates:</p><p class="center"><b style="color:#323232">43.58668, 1.46310</b><br><a class="btn out sm" href="https://maps.google.com/?q=43.58668492192596,1.4630963233536118" target="_blank" rel="noopener">Open in Maps</a></p>',
+ body:'<p>As you travel towards the city centre, keep 20/20 vision on your surroundings.</p><p>There is something special you will see, bearing south, at these coordinates:</p><p class="center"><b style="color:var(--text-strong)">43.58668, 1.46310</b><br><a class="btn out sm" href="https://maps.google.com/?q=43.58668492192596,1.4630963233536118" target="_blank" rel="noopener">Open in Maps</a></p>',
  subs:[{k:'bus',ask:'What do you see on the left-hand side?',slots:0,check:/(air|aero)?plane|aircraft|avion|airbus|jet|graff?it|mural|street ?art|\btags?\b/i,okMsg:'✔ Yes! An airplane, or a graffiti.'}]},
 {id:'q2',name:'Question 2 · Rue d’Alsace-Lorraine',title:'Question Two: Rue d’Alsace-Lorraine',icon:'clock',
- body:'<p>Once you get off the bus, walk along Rue d’Alsace-Lorraine, the main high street of Toulouse, in the direction of a French martyr.</p><p>Here’s a riddle for you:</p><p style="color:#323232"><i>I’m Toulouse’s Jack Bauer and I can tell you many an hour.<br>But unlike him, my timekeeping is a sin.</i></p>',
+ body:'<p>Once you get off the bus, walk along Rue d’Alsace-Lorraine, the main high street of Toulouse, in the direction of a French martyr.</p><p>Here’s a riddle for you:</p><p style="color:var(--text-strong)"><i>I’m Toulouse’s Jack Bauer and I can tell you many an hour.<br>But unlike him, my timekeeping is a sin.</i></p>',
  subs:[{k:'q2',ask:'What name can you see on me?',instr:'Circle the first initial and the last letter of the surname.',slots:2}]},
 {id:'q3',name:'Question 3 · Place du Capitole',title:'Question Three: Place du Capitole',img:['image7'],
- body:'<p>Here’s a riddle for you:</p><p style="color:#323232"><i>You can find me in the middle of the Place du Capitole.<br>I go from brown to red before you’re fed.<br>I have no spine, but I fight back all the time.</i></p>',
+ body:'<p>Here’s a riddle for you:</p><p style="color:var(--text-strong)"><i>You can find me in the middle of the Place du Capitole.<br>I go from brown to red before you’re fed.<br>I have no spine, but I fight back all the time.</i></p>',
  subs:[{k:'q3a',ask:'What am I?',instr:'Circle the second letter of this answer.',slots:1},{k:'q3b',ask:'And what time is my sign?',slots:0}],
  after:'<div class="fact"><b>Did you know?</b>The bronze Occitan cross in the middle of the square was designed by Raymond Moretti and installed in 1995. About 18&nbsp;metres across and weighing some 20&nbsp;tonnes, it also shows the twelve signs of the zodiac.<br><br>When Mayor Dominique Baudis commissioned Moretti to decorate the square, secularism was a hot topic, so depicting the twelve apostles under the windows of the town hall would have been inappropriate. Moretti instead filled the twelve balls at the tips of the cross with the 12 astrological signs, standing for the 12 months of the year and the 12 hours of the day.</div>'},
 {id:'q4',name:'Question 4 · Follow the photos',title:'Question Four: Follow the Photos',gal:['image20','image26','image14','image12','image15'],
@@ -315,7 +327,7 @@ function updBank(){var L=letters(),c=0;for(var i=0;i<L.length;i++)if(L[i].l)c++;
 function showBank(){
  var L=letters(),h='<h3>My letters</h3><p class="small">Letters you have circled, underlined or found in the crossword. You will unscramble them at the end.</p><table>';
  var grp={},order=[];for(var i=0;i<L.length;i++){if(!grp[L[i].src]){grp[L[i].src]=[];order.push(L[i].src);}grp[L[i].src].push(L[i].l);}
- for(var j=0;j<order.length;j++){var g=grp[order[j]],cells='';for(var k=0;k<g.length;k++)cells+=g[k]?'<span>'+esc(g[k])+'</span>':'<span style="background:#DADADA">&nbsp;</span>';
+ for(var j=0;j<order.length;j++){var g=grp[order[j]],cells='';for(var k=0;k<g.length;k++)cells+=g[k]?'<span>'+esc(g[k])+'</span>':'<span style="background:var(--line)">&nbsp;</span>';
   h+='<tr><td class="l">'+esc(order[j])+'</td><td><div class="bankrow" style="text-align:left">'+cells+'</div></td></tr>';}
  h+='</table><p class="center" style="margin-top:18px"><button class="btn" type="button" id="closeOv">Close</button></p>';
  $('sheet').innerHTML=h;$('ov').className='ov on';$('closeOv').onclick=function(){$('ov').className='ov';};
@@ -401,7 +413,7 @@ function bind(s){
  for(var j=0;j<sl.length;j++)sl[j].oninput=function(){var v=this.value.replace(/[^A-Za-zÀ-ÿ]/g,'').slice(-1).toUpperCase();this.value=v;this.className='slot'+(v?' filled':'');state.a[this.getAttribute('data-k')]=v;save();updBank();if(v){this.blur();}};
  var ck=document.querySelectorAll('[data-chk]');
  for(var c2=0;c2<ck.length;c2++)ck[c2].onclick=function(){var x=this.getAttribute('data-chk').split('|'),st=null;for(var q=0;q<STEPS.length;q++)if(STEPS[q].id===x[0])st=STEPS[q];var sb=st.subs[+x[1]],v=state.a[sb.k]||'',m=$('m_'+sb.k);
-  if(!v.replace(/\s/g,'')){m.style.color='#777777';m.innerHTML='Type an answer first.';}else if(sb.check.test(v)){m.style.color='#457865';m.innerHTML=sb.okMsg;}else{m.style.color='#c0392b';m.innerHTML='Not quite. Keep looking on the left!';}};
+  if(!v.replace(/\s/g,'')){m.style.color='var(--text)';m.innerHTML='Type an answer first.';}else if(sb.check.test(v)){m.style.color='var(--emerald-dark)';m.innerHTML=sb.okMsg;}else{m.style.color='#c0392b';m.innerHTML='Not quite. Keep looking on the left!';}};
  var nx=document.querySelectorAll('[data-next]');
  for(var n2=0;n2<nx.length;n2++)nx[n2].onclick=function(){var id=this.getAttribute('data-next');state.g[id+'_n']=(state.g[id+'_n']||1)+1;save();var y=window.pageYOffset;render();window.scrollTo(0,y);};
  var rv=document.querySelectorAll('.reveal');
@@ -417,7 +429,7 @@ function cellSize(){var w=Math.min(document.documentElement.clientWidth*0.9,760)
 function renderCW(){
  var cs=cellSize(),fs=Math.max(16,Math.round(cs*0.5));
  var h='<p class="stepname">Final task · over a coffee at the Jardin des Plantes</p><h2 class="sec">The Crossword</h2>'+
-  '<div class="card c small" style="padding:14px 18px 6px"><p>Tap a square to start typing. Tap it again to switch between across and down. The <b style="color:#457865">shaded squares</b> hold letters for your letter bank.</p></div>'+
+  '<div class="card c small" style="padding:14px 18px 6px"><p>Tap a square to start typing. Tap it again to switch between across and down. The <b style="color:var(--emerald-dark)">shaded squares</b> hold letters for your letter bank.</p></div>'+
   '<div class="cluebar" id="clueBar">Tap a square or a clue to begin.</div><div class="cw-wrap"><div class="cw" id="cw">';
  for(var r=0;r<R;r++){h+='<div class="cw-row">';
   for(var c=0;c<C;c++){var key=r+','+c,st='width:'+cs+'px;height:'+cs+'px';

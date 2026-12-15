@@ -118,13 +118,15 @@ h1{margin:0;font:300 20px var(--font-head);letter-spacing:.08em;text-transform:u
 #tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--text-strong);border:1px solid var(--line);border-radius:4px;padding:4px 10px;font:600 13px var(--font-body);z-index:20;box-shadow:var(--shadow)}
 #tip[hidden]{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:861px) and (max-width:1320px){header.top{gap:12px;padding:12px 20px}.sets .pill,#barsBtn{padding:0 11px}h1{font-size:17px;letter-spacing:.05em}.theme-btn{margin-left:0!important}}
+@media (min-width:861px) and (max-width:1160px){h1{display:none}}
 @media (max-width:860px){
  header.top{position:relative;padding:8px 14px;gap:10px}
  .logo img{height:40px}
  h1{display:none}
  .sets{order:3;width:100%;margin:0;flex-wrap:nowrap;overflow-x:auto}
  .sets .pill{flex:1 0 auto;padding:0 12px}
- .lang{margin-left:auto}
+ .theme-btn+.lang{margin-left:0}
  .layout{display:flex;flex-direction:column}
  #stage{order:-1;top:0;height:54vh;width:100%;border-left:0;border-bottom:1px solid var(--line);z-index:4;background:var(--bg)}
  #story{padding:0 18px}
