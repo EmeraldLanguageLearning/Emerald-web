@@ -278,9 +278,37 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             ];
         return Array.from({ length: S.count }, function (_, i) { return ({ name: names(i), team: false, members: [names(i)], color: COLORS[i] }); });
     }
-    function startGame() {
-        SFX.unlock();
+    /* visible error report, so a problem on a learner's device can be photographed and sent */
+    function showCrash(err, where) {
+        var box = $('crash');
+        if (!box)
+            return;
+        var msg = (err && (err.stack || err.message)) || String(err);
+        $('crash-text').textContent = "[".concat(where || 'game', "] ").concat(msg, "\n\n").concat(navigator.userAgent);
+        box.hidden = false;
+        try {
+            console.error(err);
+        }
+        catch (e) { }
+    }
+    window.addEventListener('error', function (e) { return showCrash(e.error || e.message, 'window'); });
+    window.addEventListener('unhandledrejection', function (e) { var r = e.reason; if (r && /model missing|unsupported/.test(String(r.message || r)))
+        return; showCrash(r, 'promise'); });
+    $('crash-close').onclick = function () { $('crash').hidden = true; };
+    function startGame() { try {
+        startGame_();
+    }
+    catch (e) {
+        showCrash(e, 'start');
+    } }
+    function startGame_() {
+        try {
+            SFX.unlock();
+        }
+        catch (e) { /* audio is optional */ }
         var holes = S.courses.map(function (id) { return LG.HOLES.find(function (h) { return h.id === id; }); }).filter(Boolean);
+        if (!holes.length)
+            holes = LG.HOLES.slice();
         G = { holes: holes, hi: 0, entrants: buildEntrants(), used: new Set(), t0: performance.now() / 1000 };
         G.entrants.forEach(function (e) { e.scores = []; e.memberTurn = 0; });
         document.querySelectorAll('.screen').forEach(function (s) { return s.classList.toggle('active', s.id === 'game'); });
@@ -949,6 +977,15 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         lastT = now;
         if (!G || !G.hole || !$('game').classList.contains('active'))
             return;
+        try {
+            step(now, dt, ts);
+        }
+        catch (e) {
+            G = null;
+            showCrash(e, 'frame');
+        }
+    }
+    function step(now, dt, ts) {
         var t = now / 1000 - G.t0;
         G.hole.update(t);
         G.world.snapshot(dt);
